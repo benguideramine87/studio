@@ -1,0 +1,105 @@
+
+"use client";
+
+import { useState } from 'react';
+import Image from "next/image";
+import { CheckCircle, Edit, MapPin, Calendar, Gem } from "lucide-react";
+import AppShell from "@/components/app-shell";
+import { Button } from "@/components/ui/button";
+import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
+import PostCard from "@/components/post-card";
+import { mockPosts, mockUser } from "@/lib/mock-data";
+import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
+import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
+
+export default function AccountPage() {
+  const user = mockUser;
+  const [userPosts] = useState(mockPosts.filter(p => p.user.id === user.id));
+
+  return (
+    <AppShell>
+      <div className="w-full">
+        <div className="h-48 bg-muted" data-ai-hint="header background">
+          <Image
+            src="https://placehold.co/1500x500.png"
+            alt="Profile banner"
+            width={1500}
+            height={500}
+            className="h-full w-full object-cover"
+          />
+        </div>
+        <div className="container mx-auto max-w-4xl p-4">
+          <div className="relative -mt-20 flex justify-between">
+            <Avatar className="h-32 w-32 border-4 border-background">
+              <AvatarImage src={user.avatarUrl} alt={user.name} />
+              <AvatarFallback>{user.name.charAt(0)}</AvatarFallback>
+            </Avatar>
+            <Button variant="outline" className="mt-24">تعديل الملف الشخصي <Edit className="mr-2 h-4 w-4" /></Button>
+          </div>
+          <div className="mt-4">
+            <div className="flex items-center gap-1">
+                <h2 className="text-2xl font-bold">{user.name}</h2>
+                {user.isPremium && <CheckCircle className="h-5 w-5 text-primary" />}
+            </div>
+            <p className="text-muted-foreground">{user.handle}</p>
+          </div>
+          <div className="mt-4 text-foreground">
+            <p>مواطن يهتم بتطوير مدينته. أبلغ عن المشاكل وأساهم في الحلول.</p>
+          </div>
+          <div className="mt-4 flex flex-wrap gap-x-4 gap-y-2 text-muted-foreground">
+            <div className="flex items-center gap-1">
+              <MapPin className="h-4 w-4" />
+              <span>الرياض, السعودية</span>
+            </div>
+            <div className="flex items-center gap-1">
+              <Calendar className="h-4 w-4" />
+              <span>انضم في يونيو 2023</span>
+            </div>
+          </div>
+          <div className="mt-4 flex gap-4">
+            <p><span className="font-bold text-foreground">134</span> <span className="text-muted-foreground">متابع</span></p>
+            <p><span className="font-bold text-foreground">88</span> <span className="text-muted-foreground">متابَع</span></p>
+          </div>
+          
+          {!user.isPremium && (
+            <Card className="mt-6 bg-accent/30 border-accent">
+                <CardHeader>
+                    <CardTitle className="flex items-center gap-2"><Gem className="text-primary"/> الترقية إلى حساب مميز</CardTitle>
+                    <CardDescription>
+                        احصل على علامة التوثيق وميزة "تم" على المنشورات للمساعدة في تتبع حل المشاكل.
+                    </CardDescription>
+                </CardHeader>
+                <CardContent>
+                    <Button>اشترك الآن (شهرياً)</Button>
+                </CardContent>
+            </Card>
+          )}
+
+          <Tabs defaultValue="posts" className="mt-6">
+            <TabsList className="grid w-full grid-cols-3">
+              <TabsTrigger value="posts">المنشورات</TabsTrigger>
+              <TabsTrigger value="replies">الردود</TabsTrigger>
+              <TabsTrigger value="likes">الإعجابات</TabsTrigger>
+            </TabsList>
+            <TabsContent value="posts" className="mt-4">
+              <div className="flex flex-col gap-4">
+                {userPosts.length > 0 ? (
+                  userPosts.map(post => <PostCard key={post.id} post={post} isPremiumUser={user.isPremium} />)
+                ) : (
+                  <p className="text-center text-muted-foreground py-8">لا توجد منشورات حتى الآن.</p>
+                )}
+              </div>
+            </TabsContent>
+            <TabsContent value="replies">
+              <p className="text-center text-muted-foreground py-8">لا توجد ردود حتى الآن.</p>
+            </TabsContent>
+            <TabsContent value="likes">
+               <p className="text-center text-muted-foreground py-8">لا توجد إعجابات حتى الآن.</p>
+            </TabsContent>
+          </Tabs>
+
+        </div>
+      </div>
+    </AppShell>
+  );
+}

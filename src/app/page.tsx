@@ -1,3 +1,63 @@
-export default function Home() {
-  return <></>;
+
+"use client";
+
+import { useState } from "react";
+import AppShell from "@/components/app-shell";
+import PostCard from "@/components/post-card";
+import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
+import { mockPosts, mockUser } from "@/lib/mock-data";
+import type { Post } from "@/lib/types";
+import Link from "next/link";
+import { Button } from "@/components/ui/button";
+
+function PostFeed({ posts }: { posts: Post[] }) {
+  // A simple simulation of a logged-in user.
+  // In a real app, this would come from an auth context.
+  const [isLoggedIn, setIsLoggedIn] = useState(true);
+  
+  if (!isLoggedIn) {
+     return (
+       <div className="flex flex-col items-center justify-center gap-4 p-8 text-center">
+         <h2 className="text-2xl font-bold">مرحباً بك في Mawtini Radar</h2>
+         <p className="text-muted-foreground">
+           سجل الدخول أو أنشئ حسابًا جديدًا لمشاركة التقارير والتفاعل مع مجتمعك.
+         </p>
+         <div className="flex gap-4">
+           <Button asChild>
+             <Link href="/auth">تسجيل الدخول</Link>
+           </Button>
+         </div>
+       </div>
+     );
+  }
+
+  return (
+    <div className="flex flex-col gap-3 p-2 sm:p-4">
+      {posts.map((post) => (
+        <PostCard key={post.id} post={post} isPremiumUser={mockUser.isPremium} />
+      ))}
+    </div>
+  );
+}
+
+export default function HomePage() {
+  const [allPosts] = useState<Post[]>(mockPosts);
+  const [cityPosts] = useState<Post[]>(mockPosts.filter(p => p.location?.includes('الرياض')));
+
+  return (
+    <AppShell>
+      <Tabs defaultValue="all" className="w-full">
+        <TabsList className="sticky top-14 z-[9] grid w-full grid-cols-2 rounded-none border-b bg-background/80 backdrop-blur-md">
+          <TabsTrigger value="all">الكل</TabsTrigger>
+          <TabsTrigger value="my-city">مدينتي</TabsTrigger>
+        </TabsList>
+        <TabsContent value="all">
+          <PostFeed posts={allPosts} />
+        </TabsContent>
+        <TabsContent value="my-city">
+          <PostFeed posts={cityPosts} />
+        </TabsContent>
+      </Tabs>
+    </AppShell>
+  );
 }
