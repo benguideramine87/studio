@@ -22,18 +22,18 @@ export default function BottomNav() {
         {navItems.map((item) => {
           const isActive = pathname === item.href;
           return (
-            <Link key={item.href} href={item.href} legacyBehavior passHref>
-              <a
-                className={cn(
-                  "flex flex-col items-center gap-1 rounded-md p-2 text-sm font-medium transition-colors",
-                  isActive
-                    ? "text-primary"
-                    : "text-muted-foreground hover:bg-accent hover:text-accent-foreground"
-                )}
-              >
-                <item.icon className="h-6 w-6" />
-                <span>{item.label}</span>
-              </a>
+            <Link
+              key={item.href}
+              href={item.href}
+              className={cn(
+                "flex flex-col items-center gap-1 rounded-md p-2 text-sm font-medium transition-colors",
+                isActive
+                  ? "text-primary"
+                  : "text-muted-foreground hover:bg-accent hover:text-accent-foreground"
+              )}
+            >
+              <item.icon className="h-6 w-6" />
+              <span>{item.label}</span>
             </Link>
           );
         })}

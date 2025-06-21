@@ -82,12 +82,12 @@ export default function Header() {
       </div>
       <div className="flex items-center gap-2">
         <SearchDialog />
-        <Link href="/notifications" legacyBehavior passHref>
+        <Link href="/notifications">
           <Button variant="ghost" size="icon" aria-label="Notifications">
             <Bell className="h-6 w-6" />
           </Button>
         </Link>
-        <Link href="/settings" legacyBehavior passHref>
+        <Link href="/settings">
           <Button variant="ghost" size="icon" aria-label="Settings">
             <Settings className="h-6 w-6" />
           </Button>
