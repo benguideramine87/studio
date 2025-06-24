@@ -1,7 +1,7 @@
 
 "use client";
 
-import { useState } from "react";
+import { useState, useRef } from "react";
 import AppShell from "@/components/app-shell";
 import PostCard from "@/components/post-card";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
@@ -43,21 +43,71 @@ function PostFeed({ posts }: { posts: Post[] }) {
 export default function HomePage() {
   const [allPosts] = useState<Post[]>(mockPosts);
   const [cityPosts] = useState<Post[]>(mockPosts.filter(p => p.location?.includes('الرياض')));
+  const [activeTab, setActiveTab] = useState("all");
+
+  const touchStartX = useRef(0);
+  const touchStartY = useRef(0);
+  const touchEndX = useRef(0);
+  const touchEndY = useRef(0);
+  const minSwipeDistance = 50;
+
+  const onTouchStart = (e: React.TouchEvent) => {
+    touchStartX.current = e.targetTouches[0].clientX;
+    touchStartY.current = e.targetTouches[0].clientY;
+    touchEndX.current = 0; 
+    touchEndY.current = 0; 
+  };
+
+  const onTouchMove = (e: React.TouchEvent) => {
+    touchEndX.current = e.targetTouches[0].clientX;
+    touchEndY.current = e.targetTouches[0].clientY;
+  };
+
+  const onTouchEnd = () => {
+    if (!touchStartX.current || !touchEndX.current) return;
+
+    const xDistance = touchStartX.current - touchEndX.current;
+    const yDistance = touchStartY.current - touchEndY.current;
+
+    if (Math.abs(xDistance) < Math.abs(yDistance)) {
+      return;
+    }
+    
+    const isLeftSwipe = xDistance > minSwipeDistance;
+    const isRightSwipe = xDistance < -minSwipeDistance;
+
+    if (activeTab === 'all' && isLeftSwipe) {
+      setActiveTab('my-city');
+    }
+
+    if (activeTab === 'my-city' && isRightSwipe) {
+      setActiveTab('all');
+    }
+    
+    touchStartX.current = 0;
+    touchStartY.current = 0;
+  };
 
   return (
     <AppShell>
-      <Tabs defaultValue="all" className="w-full">
-        <TabsList className="sticky top-14 z-[9] grid w-full grid-cols-2 rounded-none border-b bg-background/80 backdrop-blur-md">
-          <TabsTrigger value="all">الكل</TabsTrigger>
-          <TabsTrigger value="my-city">مدينتي</TabsTrigger>
-        </TabsList>
-        <TabsContent value="all" className="p-4">
-          <PostFeed posts={allPosts} />
-        </TabsContent>
-        <TabsContent value="my-city" className="p-4">
-          <PostFeed posts={cityPosts} />
-        </TabsContent>
-      </Tabs>
+      <div 
+        onTouchStart={onTouchStart}
+        onTouchMove={onTouchMove}
+        onTouchEnd={onTouchEnd}
+      >
+        <Tabs value={activeTab} onValueChange={setActiveTab} className="w-full">
+          <TabsList className="sticky top-14 z-[9] grid w-full grid-cols-2 rounded-none border-b bg-background/80 backdrop-blur-md">
+            <TabsTrigger value="all">الكل</TabsTrigger>
+            <TabsTrigger value="my-city">مدينتي</TabsTrigger>
+          </TabsList>
+          <TabsContent value="all" className="p-4">
+            <PostFeed posts={allPosts} />
+          </TabsContent>
+          <TabsContent value="my-city" className="p-4">
+            <PostFeed posts={cityPosts} />
+          </TabsContent>
+        </Tabs>
+      </div>
     </AppShell>
   );
 }
