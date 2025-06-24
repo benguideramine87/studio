@@ -17,7 +17,13 @@ import {
   DropdownMenuItem, 
   DropdownMenuLabel, 
   DropdownMenuSeparator, 
-  DropdownMenuTrigger 
+  DropdownMenuTrigger,
+  DropdownMenuSub,
+  DropdownMenuSubContent,
+  DropdownMenuSubTrigger,
+  DropdownMenuPortal,
+  DropdownMenuRadioGroup,
+  DropdownMenuRadioItem
 } from "@/components/ui/dropdown-menu";
 import { Switch } from "@/components/ui/switch";
 
@@ -86,6 +92,7 @@ function SearchDialog() {
 
 export default function Header({ className }: { className?: string }) {
   const [isDarkMode, setIsDarkMode] = useState(false);
+  const [language, setLanguage] = useState("arabic");
 
   useEffect(() => {
     const savedTheme = localStorage.getItem('theme');
@@ -134,10 +141,21 @@ export default function Header({ className }: { className?: string }) {
             <DropdownMenuContent align="end" className="w-56">
                 <DropdownMenuLabel>الإعدادات</DropdownMenuLabel>
                 <DropdownMenuSeparator />
-                <DropdownMenuItem>
-                    <Languages />
-                    <span>اختيار اللغة</span>
-                </DropdownMenuItem>
+                <DropdownMenuSub>
+                    <DropdownMenuSubTrigger>
+                        <Languages />
+                        <span>اختيار اللغة</span>
+                    </DropdownMenuSubTrigger>
+                    <DropdownMenuPortal>
+                        <DropdownMenuSubContent>
+                             <DropdownMenuRadioGroup value={language} onValueChange={setLanguage}>
+                                <DropdownMenuRadioItem value="arabic">العربية</DropdownMenuRadioItem>
+                                <DropdownMenuRadioItem value="english">English</DropdownMenuRadioItem>
+                                <DropdownMenuRadioItem value="french">Français</DropdownMenuRadioItem>
+                            </DropdownMenuRadioGroup>
+                        </DropdownMenuSubContent>
+                    </DropdownMenuPortal>
+                </DropdownMenuSub>
                 <DropdownMenuItem asChild>
                     <Link href="/account">
                         <User />
