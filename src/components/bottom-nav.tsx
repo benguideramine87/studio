@@ -1,4 +1,3 @@
-
 "use client";
 
 import Link from "next/link";
@@ -35,7 +34,7 @@ export default function BottomNav({ className }: { className?: string }) {
                 "flex flex-col items-center rounded-md p-3 text-sm font-medium transition-colors",
                 isActive
                   ? "text-primary"
-                  : "text-black/60 dark:text-neutral-400 hover:text-primary"
+                  : "text-black/60 dark:text-neutral-400"
               )}
             >
               <item.icon className="h-7 w-7" />
