@@ -26,9 +26,11 @@ import {
   DropdownMenuRadioItem
 } from "@/components/ui/dropdown-menu";
 import { Switch } from "@/components/ui/switch";
+import { useLanguage } from "@/context/language-context";
 
 function SearchDialog() {
   const form = useForm();
+  const { t } = useLanguage();
   
   const onSubmit = (data: any) => {
     console.log(data);
@@ -43,25 +45,25 @@ function SearchDialog() {
       </DialogTrigger>
       <DialogContent className="sm:max-w-[425px]">
         <DialogHeader>
-          <DialogTitle>بحث متقدم</DialogTitle>
+          <DialogTitle>{t('search_advanced')}</DialogTitle>
         </DialogHeader>
         <Form {...form}>
           <form onSubmit={form.handleSubmit(onSubmit)} className="grid gap-4 py-4">
             <div className="grid grid-cols-4 items-center gap-4">
               <Label htmlFor="country" className="text-right">
-                الدولة
+                {t('country')}
               </Label>
               <Input id="country" placeholder="مثال: السعودية" className="col-span-3" />
             </div>
             <div className="grid grid-cols-4 items-center gap-4">
               <Label htmlFor="city" className="text-right">
-                المدينة
+                {t('city')}
               </Label>
               <Input id="city" placeholder="مثال: الرياض" className="col-span-3" />
             </div>
             <div className="grid grid-cols-4 items-center gap-4">
               <Label htmlFor="report-type" className="text-right">
-                نوع التقرير
+                {t('report_type')}
               </Label>
                <Select>
                   <SelectTrigger className="col-span-3">
@@ -78,11 +80,11 @@ function SearchDialog() {
             </div>
              <div className="grid grid-cols-4 items-center gap-4">
               <Label htmlFor="keywords" className="text-right">
-                كلمات مفتاحية
+                {t('keywords')}
               </Label>
               <Input id="keywords" placeholder="مثال: حفرة, انقطاع ماء" className="col-span-3" />
             </div>
-            <Button type="submit">بحث</Button>
+            <Button type="submit">{t('search')}</Button>
           </form>
         </Form>
       </DialogContent>
@@ -92,7 +94,7 @@ function SearchDialog() {
 
 export default function Header({ className }: { className?: string }) {
   const [isDarkMode, setIsDarkMode] = useState(false);
-  const [language, setLanguage] = useState("arabic");
+  const { language, setLanguage, t } = useLanguage();
 
   useEffect(() => {
     const savedTheme = localStorage.getItem('theme');
@@ -123,35 +125,35 @@ export default function Header({ className }: { className?: string }) {
       className
     )}>
       <div className="flex items-center gap-2">
-        <h1 className="text-xl font-bold text-primary">Mawtini Radar</h1>
+        <h1 className="text-xl font-bold text-primary">{t('app_name')}</h1>
       </div>
       <div className="flex items-center gap-2">
         <SearchDialog />
         <Link href="/notifications">
-          <Button variant="ghost" size="icon" aria-label="Notifications">
+          <Button variant="ghost" size="icon" aria-label={t('notifications')}>
             <Bell className="h-6 w-6" />
           </Button>
         </Link>
         <DropdownMenu>
             <DropdownMenuTrigger asChild>
-                <Button variant="ghost" size="icon" aria-label="Settings">
+                <Button variant="ghost" size="icon" aria-label={t('settings')}>
                     <Settings className="h-6 w-6" />
                 </Button>
             </DropdownMenuTrigger>
             <DropdownMenuContent align="end" className="w-56">
-                <DropdownMenuLabel>الإعدادات</DropdownMenuLabel>
+                <DropdownMenuLabel>{t('settings')}</DropdownMenuLabel>
                 <DropdownMenuSeparator />
                 <DropdownMenuSub>
                     <DropdownMenuSubTrigger>
                         <Languages />
-                        <span>اختيار اللغة</span>
+                        <span>{t('choose_language')}</span>
                     </DropdownMenuSubTrigger>
                     <DropdownMenuPortal>
                         <DropdownMenuSubContent>
-                             <DropdownMenuRadioGroup value={language} onValueChange={setLanguage}>
-                                <DropdownMenuRadioItem value="arabic">العربية</DropdownMenuRadioItem>
-                                <DropdownMenuRadioItem value="english">English</DropdownMenuRadioItem>
-                                <DropdownMenuRadioItem value="french">Français</DropdownMenuRadioItem>
+                             <DropdownMenuRadioGroup value={language} onValueChange={(value) => setLanguage(value as any)}>
+                                <DropdownMenuRadioItem value="arabic">{t('arabic')}</DropdownMenuRadioItem>
+                                <DropdownMenuRadioItem value="english">{t('english')}</DropdownMenuRadioItem>
+                                <DropdownMenuRadioItem value="french">{t('french')}</DropdownMenuRadioItem>
                             </DropdownMenuRadioGroup>
                         </DropdownMenuSubContent>
                     </DropdownMenuPortal>
@@ -159,12 +161,12 @@ export default function Header({ className }: { className?: string }) {
                 <DropdownMenuItem asChild>
                     <Link href="/account">
                         <User />
-                        <span>إعدادات الحساب</span>
+                        <span>{t('account_settings_link')}</span>
                     </Link>
                 </DropdownMenuItem>
                 <DropdownMenuItem onSelect={(e) => e.preventDefault()}>
                     {isDarkMode ? <Sun /> : <Moon />}
-                    <span>{isDarkMode ? "الوضع النهاري" : "الوضع الليلي"}</span>
+                    <span>{isDarkMode ? t('day_mode') : t('night_mode')}</span>
                     <Switch
                         className="mr-auto"
                         checked={isDarkMode}
@@ -175,7 +177,7 @@ export default function Header({ className }: { className?: string }) {
                 <DropdownMenuSeparator />
                 <DropdownMenuItem>
                     <LogOut />
-                    <span>تسجيل الخروج</span>
+                    <span>{t('logout')}</span>
                 </DropdownMenuItem>
             </DropdownMenuContent>
         </DropdownMenu>

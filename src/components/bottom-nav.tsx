@@ -6,15 +6,17 @@ import { usePathname } from "next/navigation";
 import { Home, PlusSquare, User } from "lucide-react";
 import { cn } from "@/lib/utils";
 import type { NavItem } from "@/lib/types";
-
-const navItems: NavItem[] = [
-  { href: "/", label: "الرئيسية", icon: Home },
-  { href: "/new", label: "إضافة منشور", icon: PlusSquare },
-  { href: "/account", label: "حسابي", icon: User },
-];
+import { useLanguage } from "@/context/language-context";
 
 export default function BottomNav({ className }: { className?: string }) {
   const pathname = usePathname();
+  const { t } = useLanguage();
+
+  const navItems: NavItem[] = [
+    { href: "/", label: t("home"), icon: Home },
+    { href: "/new", label: t("add_post"), icon: PlusSquare },
+    { href: "/account", label: t("my_account"), icon: User },
+  ];
 
   return (
     <nav className={cn(
