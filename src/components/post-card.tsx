@@ -27,15 +27,15 @@ export default function PostCard({ post, isPremiumUser }: PostCardProps) {
             <AvatarImage src={post.user.avatarUrl} alt={post.user.name} data-ai-hint="person avatar" />
             <AvatarFallback>{post.user.name.charAt(0)}</AvatarFallback>
           </Avatar>
-          <div className="flex-1">
-            <div className="flex items-center justify-between">
-              <div className="flex items-center gap-2">
-                <span className="font-bold">{post.user.name}</span>
+          <div className="flex-1 min-w-0">
+            <div className="flex items-start justify-between">
+              <div className="flex items-center gap-2 flex-wrap text-sm">
+                <span className="font-bold text-base">{post.user.name}</span>
                 {post.user.isPremium && <CheckCircle2 className="h-4 w-4 text-primary" />}
-                <span className="text-sm text-muted-foreground">{post.user.handle}</span>
-                <span className="text-sm text-muted-foreground">· {post.createdAt}</span>
+                <span className="text-muted-foreground">{post.user.handle}</span>
+                <span className="text-muted-foreground">· {post.createdAt}</span>
               </div>
-              <Button variant="ghost" size="icon" className="h-8 w-8">
+              <Button variant="ghost" size="icon" className="h-8 w-8 flex-shrink-0">
                 <MoreHorizontal className="h-4 w-4" />
               </Button>
             </div>
@@ -58,7 +58,7 @@ export default function PostCard({ post, isPremiumUser }: PostCardProps) {
                 />
               </div>
             )}
-            <div className="mt-4 flex justify-between text-muted-foreground">
+            <div className="mt-4 flex flex-wrap justify-around text-muted-foreground">
               <Button variant="ghost" size="sm" className="flex items-center gap-2">
                 <Heart className="h-5 w-5" />
                 <span>{post.stats.likes}</span>
