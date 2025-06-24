@@ -13,11 +13,14 @@ const navItems: NavItem[] = [
   { href: "/account", label: "حسابي", icon: User },
 ];
 
-export default function BottomNav() {
+export default function BottomNav({ className }: { className?: string }) {
   const pathname = usePathname();
 
   return (
-    <nav className="fixed bottom-0 z-10 w-full border-t bg-background/80 backdrop-blur-md">
+    <nav className={cn(
+      "fixed bottom-0 z-10 w-full border-t bg-background/80 backdrop-blur-md",
+      className
+    )}>
       <div className="mx-auto flex h-16 max-w-md items-center justify-around px-4">
         {navItems.map((item) => {
           const isActive = pathname === item.href;

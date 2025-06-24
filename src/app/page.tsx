@@ -1,3 +1,4 @@
+
 "use client";
 
 import { useState, useRef } from "react";
@@ -97,7 +98,7 @@ export default function HomePage() {
         onTouchEnd={onTouchEnd}
       >
         <Tabs value={activeTab} onValueChange={setActiveTab} className="w-full">
-          <TabsList className="sticky top-14 z-[9] grid w-full grid-cols-2 rounded-none border-b bg-background/80 backdrop-blur-md">
+          <TabsList className="sticky top-[calc(theme(spacing.14)+var(--header-offset,0px))] z-[9] grid w-full grid-cols-2 rounded-none border-b bg-background/80 backdrop-blur-md transition-all duration-300 ease-in-out">
             <TabsTrigger value="all" className={activeTabTriggerStyle}>الكل</TabsTrigger>
             <TabsTrigger value="my-city" className={activeTabTriggerStyle}>مدينتي</TabsTrigger>
           </TabsList>

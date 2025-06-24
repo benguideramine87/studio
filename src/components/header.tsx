@@ -10,6 +10,7 @@ import { Label } from "@/components/ui/label";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import { Form, FormControl, FormField, FormItem, FormLabel } from "./ui/form";
 import { useForm } from "react-hook-form";
+import { cn } from "@/lib/utils";
 
 function SearchDialog() {
   const form = useForm();
@@ -74,9 +75,12 @@ function SearchDialog() {
   );
 }
 
-export default function Header() {
+export default function Header({ className }: { className?: string }) {
   return (
-    <header className="sticky top-0 z-10 flex h-14 items-center justify-between border-b bg-background/80 px-4 backdrop-blur-md">
+    <header className={cn(
+      "sticky top-0 z-10 flex h-14 items-center justify-between border-b bg-background/80 px-4 backdrop-blur-md",
+      className
+    )}>
       <div className="flex items-center gap-2">
         <h1 className="text-xl font-bold text-primary">Mawtini Radar</h1>
       </div>
