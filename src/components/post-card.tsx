@@ -23,19 +23,7 @@ export default function PostCard({ post, isPremiumUser }: PostCardProps) {
       className={cn("w-full overflow-hidden transition-colors", post.isDone && "bg-done border-green-200 dark:border-green-800")}
       data-done={post.isDone}
     >
-        {post.mediaUrl && (
-          <div className="relative">
-            <Image
-              src={post.mediaUrl}
-              alt="Post media"
-              width={600}
-              height={400}
-              className="h-auto w-full object-cover"
-              data-ai-hint="pothole street"
-            />
-          </div>
-        )}
-      <CardContent className="p-4">
+      <CardContent className="p-4 pb-4">
         <div className="flex items-start gap-3">
           <Avatar className="h-12 w-12">
             <AvatarImage src={post.user.avatarUrl} alt={post.user.name} data-ai-hint="person avatar" />
@@ -62,7 +50,23 @@ export default function PostCard({ post, isPremiumUser }: PostCardProps) {
             )}
           </div>
         </div>
-        <div className="mt-4 flex items-center justify-between text-muted-foreground">
+      </CardContent>
+
+      {post.mediaUrl && (
+        <div className="relative">
+          <Image
+            src={post.mediaUrl}
+            alt="Post media"
+            width={600}
+            height={400}
+            className="h-auto w-full object-cover"
+            data-ai-hint="pothole street"
+          />
+        </div>
+      )}
+
+      <CardContent className="p-4 pt-4">
+        <div className="flex flex-nowrap items-center justify-between text-muted-foreground">
           <Button variant="ghost" size="sm" className="gap-1 px-2">
             <Heart className="h-5 w-5" />
             <span>{post.stats.likes}</span>
