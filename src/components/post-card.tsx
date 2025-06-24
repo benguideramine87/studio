@@ -1,4 +1,3 @@
-
 "use client";
 
 import Image from "next/image";
@@ -24,6 +23,18 @@ export default function PostCard({ post, isPremiumUser }: PostCardProps) {
       className={cn("w-full overflow-hidden transition-colors", post.isDone && "bg-done border-green-200 dark:border-green-800")}
       data-done={post.isDone}
     >
+        {post.mediaUrl && (
+          <div className="relative">
+            <Image
+              src={post.mediaUrl}
+              alt="Post media"
+              width={600}
+              height={400}
+              className="h-auto w-full object-cover"
+              data-ai-hint="pothole street"
+            />
+          </div>
+        )}
       <CardContent className="p-4">
         <div className="flex items-start gap-3">
           <Avatar className="h-12 w-12">
@@ -51,37 +62,25 @@ export default function PostCard({ post, isPremiumUser }: PostCardProps) {
             )}
           </div>
         </div>
-        {post.mediaUrl && (
-          <div className="mt-3 -mx-4">
-            <Image
-              src={post.mediaUrl}
-              alt="Post media"
-              width={600}
-              height={400}
-              className="h-auto w-full object-cover"
-              data-ai-hint="pothole street"
-            />
-          </div>
-        )}
-        <div className="mt-4 flex flex-wrap justify-around text-muted-foreground">
-          <Button variant="ghost" size="sm" className="flex items-center gap-2">
+        <div className="mt-4 flex items-center justify-between text-muted-foreground">
+          <Button variant="ghost" size="sm" className="gap-1 px-2">
             <Heart className="h-5 w-5" />
             <span>{post.stats.likes}</span>
           </Button>
-          <Button variant="ghost" size="sm" className="flex items-center gap-2">
+          <Button variant="ghost" size="sm" className="gap-1 px-2">
             <MessageCircle className="h-5 w-5" />
             <span>{post.stats.comments}</span>
           </Button>
-          <Button variant="ghost" size="sm" className="flex items-center gap-2">
+          <Button variant="ghost" size="sm" className="gap-1 px-2">
             <Eye className="h-5 w-5" />
             <span>{post.stats.views}</span>
           </Button>
-           <Button variant="ghost" size="sm" className="flex items-center gap-2">
+           <Button variant="ghost" size="sm" className="gap-1 px-2">
             <Share2 className="h-5 w-5" />
             <span>{post.stats.shares}</span>
           </Button>
           {isPremiumUser && post.type === 'problem' && !post.isDone && (
-            <Button variant="ghost" size="sm" className="flex items-center gap-2 text-green-600 hover:text-green-700">
+            <Button variant="ghost" size="sm" className="gap-1 px-2 text-green-600 hover:text-green-700">
               <CheckCircle2 className="h-5 w-5" />
               <span>{t('done')}</span>
             </Button>
