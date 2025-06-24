@@ -1,8 +1,7 @@
 
 "use client";
 
-import { useState } from "react";
-import { useForm, Controller } from "react-hook-form";
+import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import * as z from "zod";
 import { Image as ImageIcon, Video, MapPin } from "lucide-react";
@@ -17,34 +16,36 @@ import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@
 import { Input } from "@/components/ui/input";
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
 import { mockUser } from "@/lib/mock-data";
+import { useLanguage } from "@/context/language-context";
 
-const postSchema = z.object({
-  content: z.string().min(10, { message: "الرجاء كتابة وصف لا يقل عن 10 أحرف." }),
-  postType: z.enum(["news", "problem"], { required_error: "الرجاء اختيار نوع المنشور." }),
-  problemType: z.string().optional(),
-  location: z.string().optional(),
-  media: z.any().optional(),
-}).refine(data => {
-    if (data.postType === "problem") {
-      return !!data.problemType;
-    }
-    return true;
-  }, {
-    message: "نوع المشكل إجباري.",
-    path: ["problemType"],
-  })
-  .refine(data => {
-    if (data.postType === "problem") {
-      return !!data.location && data.location.length > 0;
-    }
-    return true;
-  }, {
-    message: "تحديد المكان إجباري.",
-    path: ["location"],
-  });
 
 export default function NewPostPage() {
-  const [postType, setPostType] = useState<"news" | "problem">("news");
+  const { t } = useLanguage();
+
+  const postSchema = z.object({
+    content: z.string().min(10, { message: t('content_min_length', 10) }),
+    postType: z.enum(["news", "problem"], { required_error: t('post_type_required') }),
+    problemType: z.string().optional(),
+    location: z.string().optional(),
+    media: z.any().optional(),
+  }).refine(data => {
+      if (data.postType === "problem") {
+        return !!data.problemType;
+      }
+      return true;
+    }, {
+      message: t('problem_type_required_err'),
+      path: ["problemType"],
+    })
+    .refine(data => {
+      if (data.postType === "problem") {
+        return !!data.location && data.location.length > 0;
+      }
+      return true;
+    }, {
+      message: t('location_required_err'),
+      path: ["location"],
+    });
 
   const form = useForm<z.infer<typeof postSchema>>({
     resolver: zodResolver(postSchema),
@@ -66,7 +67,7 @@ export default function NewPostPage() {
       <div className="container mx-auto max-w-2xl p-4">
         <Card>
           <CardHeader>
-            <CardTitle>إنشاء منشور جديد</CardTitle>
+            <CardTitle>{t('create_new_post')}</CardTitle>
           </CardHeader>
           <CardContent>
             <div className="flex items-center gap-3 mb-4">
@@ -87,7 +88,7 @@ export default function NewPostPage() {
                   render={({ field }) => (
                     <FormItem>
                       <FormControl>
-                        <Textarea placeholder="ما الذي يحدث؟" rows={5} {...field} />
+                        <Textarea placeholder={t('what_happening')} rows={5} {...field} />
                       </FormControl>
                       <FormMessage />
                     </FormItem>
@@ -95,8 +96,8 @@ export default function NewPostPage() {
                 />
                 
                 <div className="flex gap-4">
-                    <Button variant="outline" type="button"><ImageIcon className="mr-2 h-4 w-4"/> إضافة صورة</Button>
-                    <Button variant="outline" type="button"><Video className="mr-2 h-4 w-4"/> إضافة فيديو</Button>
+                    <Button variant="outline" type="button"><ImageIcon className="mr-2 h-4 w-4"/> {t('add_image')}</Button>
+                    <Button variant="outline" type="button"><Video className="mr-2 h-4 w-4"/> {t('add_video')}</Button>
                 </div>
 
                 <FormField
@@ -104,7 +105,7 @@ export default function NewPostPage() {
                   name="postType"
                   render={({ field }) => (
                     <FormItem className="space-y-3">
-                      <FormLabel>نوع المنشور</FormLabel>
+                      <FormLabel>{t('post_type')}</FormLabel>
                       <FormControl>
                         <RadioGroup
                           onValueChange={field.onChange}
@@ -115,13 +116,13 @@ export default function NewPostPage() {
                             <FormControl>
                               <RadioGroupItem value="news" />
                             </FormControl>
-                            <FormLabel className="font-normal">أخبار</FormLabel>
+                            <FormLabel className="font-normal">{t('news')}</FormLabel>
                           </FormItem>
                           <FormItem className="flex items-center space-x-2 space-x-reverse">
                             <FormControl>
                               <RadioGroupItem value="problem" />
                             </FormControl>
-                            <FormLabel className="font-normal">مشكلة</FormLabel>
+                            <FormLabel className="font-normal">{t('problem')}</FormLabel>
                           </FormItem>
                         </RadioGroup>
                       </FormControl>
@@ -137,18 +138,18 @@ export default function NewPostPage() {
                       name="problemType"
                       render={({ field }) => (
                         <FormItem>
-                          <FormLabel>نوع المشكلة (إجباري)</FormLabel>
+                          <FormLabel>{t('problem_type')}</FormLabel>
                           <Select onValueChange={field.onChange} defaultValue={field.value}>
                             <FormControl>
                               <SelectTrigger>
-                                <SelectValue placeholder="اختر نوع المشكلة" />
+                                <SelectValue placeholder={t('choose_problem_type')} />
                               </SelectTrigger>
                             </FormControl>
                             <SelectContent>
-                              <SelectItem value="infrastructure">بنية تحتية</SelectItem>
-                              <SelectItem value="health">خدمات صحية</SelectItem>
-                              <SelectItem value="municipal">خدمات بلدية</SelectItem>
-                              <SelectItem value="administrative">خدمات ادارية</SelectItem>
+                              <SelectItem value="infrastructure">{t('infrastructure')}</SelectItem>
+                              <SelectItem value="health">{t('health')}</SelectItem>
+                              <SelectItem value="municipal">{t('municipal')}</SelectItem>
+                              <SelectItem value="administrative">{t('administrative')}</SelectItem>
                             </SelectContent>
                           </Select>
                           <FormMessage />
@@ -161,11 +162,11 @@ export default function NewPostPage() {
                       name="location"
                       render={({ field }) => (
                         <FormItem>
-                          <FormLabel>الموقع (إجباري)</FormLabel>
+                          <FormLabel>{t('location_required_field')}</FormLabel>
                           <FormControl>
                             <div className="relative">
                                 <MapPin className="absolute right-3 top-1/2 -translate-y-1/2 h-4 w-4 text-muted-foreground" />
-                                <Input placeholder="مثال: الرياض, حي الملز" className="pr-10" {...field} />
+                                <Input placeholder={t('location_example')} className="pr-10" {...field} />
                             </div>
                           </FormControl>
                           <FormMessage />
@@ -175,7 +176,7 @@ export default function NewPostPage() {
                   </>
                 )}
 
-                <Button type="submit" className="w-full">نشر</Button>
+                <Button type="submit" className="w-full">{t('publish')}</Button>
               </form>
             </Form>
           </CardContent>

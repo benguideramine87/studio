@@ -16,7 +16,7 @@ export type Post = {
   mediaUrl?: string;
   mediaType?: 'image' | 'video';
   type: 'news' | 'problem';
-  problemType?: 'بنية تحتية' | 'خدمات صحية' | 'خدمات بلدية' | 'خدمات ادارية';
+  problemType?: 'infrastructure' | 'health' | 'municipal' | 'administrative';
   location?: string;
   stats: {
     likes: number;

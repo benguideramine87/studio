@@ -11,8 +11,10 @@ import PostCard from "@/components/post-card";
 import { mockPosts, mockUser } from "@/lib/mock-data";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
+import { useLanguage } from '@/context/language-context';
 
 export default function AccountPage() {
+  const { t } = useLanguage();
   const user = mockUser;
   const [userPosts] = useState(mockPosts.filter(p => p.user.id === user.id));
 
@@ -34,7 +36,7 @@ export default function AccountPage() {
               <AvatarImage src={user.avatarUrl} alt={user.name} />
               <AvatarFallback>{user.name.charAt(0)}</AvatarFallback>
             </Avatar>
-            <Button variant="outline" className="mt-24">تعديل الملف الشخصي <Edit className="mr-2 h-4 w-4" /></Button>
+            <Button variant="outline" className="mt-24">{t('edit_profile')} <Edit className="mr-2 h-4 w-4" /></Button>
           </div>
           <div className="mt-4">
             <div className="flex items-center gap-1">
@@ -44,57 +46,57 @@ export default function AccountPage() {
             <p className="text-muted-foreground">{user.handle}</p>
           </div>
           <div className="mt-4 text-foreground">
-            <p>مواطن يهتم بتطوير مدينته. أبلغ عن المشاكل وأساهم في الحلول.</p>
+            <p>{t('premium_user_bio')}</p>
           </div>
           <div className="mt-4 flex flex-wrap gap-x-4 gap-y-2 text-muted-foreground">
             <div className="flex items-center gap-1">
               <MapPin className="h-4 w-4" />
-              <span>الرياض, السعودية</span>
+              <span>{t('location_riyadh')}</span>
             </div>
             <div className="flex items-center gap-1">
               <Calendar className="h-4 w-4" />
-              <span>انضم في يونيو 2023</span>
+              <span>{t('joined_at')} 2023</span>
             </div>
           </div>
           <div className="mt-4 flex gap-4">
-            <p><span className="font-bold text-foreground">134</span> <span className="text-muted-foreground">متابع</span></p>
-            <p><span className="font-bold text-foreground">88</span> <span className="text-muted-foreground">متابَع</span></p>
+            <p><span className="font-bold text-foreground">134</span> <span className="text-muted-foreground">{t('followers')}</span></p>
+            <p><span className="font-bold text-foreground">88</span> <span className="text-muted-foreground">{t('following')}</span></p>
           </div>
           
           {!user.isPremium && (
             <Card className="mt-6 bg-accent/30 border-accent">
                 <CardHeader>
-                    <CardTitle className="flex items-center gap-2"><Gem className="text-primary"/> الترقية إلى حساب مميز</CardTitle>
+                    <CardTitle className="flex items-center gap-2"><Gem className="text-primary"/> {t('upgrade_premium')}</CardTitle>
                     <CardDescription>
-                        احصل على علامة التوثيق وميزة "تم" على المنشورات للمساعدة في تتبع حل المشاكل.
+                        {t('upgrade_premium_desc')}
                     </CardDescription>
                 </CardHeader>
                 <CardContent>
-                    <Button>اشترك الآن (شهرياً)</Button>
+                    <Button>{t('subscribe_now')}</Button>
                 </CardContent>
             </Card>
           )}
 
           <Tabs defaultValue="posts" className="mt-6">
             <TabsList className="grid w-full grid-cols-3">
-              <TabsTrigger value="posts">المنشورات</TabsTrigger>
-              <TabsTrigger value="replies">الردود</TabsTrigger>
-              <TabsTrigger value="likes">الإعجابات</TabsTrigger>
+              <TabsTrigger value="posts">{t('posts')}</TabsTrigger>
+              <TabsTrigger value="replies">{t('replies')}</TabsTrigger>
+              <TabsTrigger value="likes">{t('likes')}</TabsTrigger>
             </TabsList>
             <TabsContent value="posts" className="mt-4">
               <div className="flex flex-col gap-4">
                 {userPosts.length > 0 ? (
                   userPosts.map(post => <PostCard key={post.id} post={post} isPremiumUser={user.isPremium} />)
                 ) : (
-                  <p className="text-center text-muted-foreground py-8">لا توجد منشورات حتى الآن.</p>
+                  <p className="text-center text-muted-foreground py-8">{t('no_posts_yet')}</p>
                 )}
               </div>
             </TabsContent>
             <TabsContent value="replies">
-              <p className="text-center text-muted-foreground py-8">لا توجد ردود حتى الآن.</p>
+              <p className="text-center text-muted-foreground py-8">{t('no_replies_yet')}</p>
             </TabsContent>
             <TabsContent value="likes">
-               <p className="text-center text-muted-foreground py-8">لا توجد إعجابات حتى الآن.</p>
+               <p className="text-center text-muted-foreground py-8">{t('no_likes_yet')}</p>
             </TabsContent>
           </Tabs>
 

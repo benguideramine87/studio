@@ -9,37 +9,23 @@ import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Form, FormControl, FormField, FormItem, FormLabel, FormMessage } from "@/components/ui/form";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
-import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
-import { Separator } from "@/components/ui/separator";
-
-const loginSchema = z.object({
-  email: z.string().email({ message: "البريد الإلكتروني غير صالح" }),
-  password: z.string().min(1, { message: "كلمة المرور مطلوبة" }),
-});
-
-const registerSchema = z.object({
-  email: z.string().email({ message: "البريد الإلكتروني غير صالح" }),
-  password: z.string().min(8, { message: "يجب أن تكون كلمة المرور 8 أحرف على الأقل" }),
-  confirmPassword: z.string(),
-}).refine((data) => data.password === data.confirmPassword, {
-  message: "كلمتا المرور غير متطابقتين",
-  path: ["confirmPassword"],
-});
-
+import { Card, CardContent } from "@/components/ui/card";
+import { useLanguage } from "@/context/language-context";
 
 function SocialButtons() {
+    const { t } = useLanguage();
     return (
         <>
             <div className="grid grid-cols-2 gap-4">
-                <Button variant="outline">فيسبوك</Button>
-                <Button variant="outline">Google</Button>
+                <Button variant="outline">{t('facebook')}</Button>
+                <Button variant="outline">{t('google')}</Button>
             </div>
             <div className="relative my-4">
                 <div className="absolute inset-0 flex items-center">
                     <span className="w-full border-t" />
                 </div>
                 <div className="relative flex justify-center text-xs uppercase">
-                    <span className="bg-background px-2 text-muted-foreground">أو أكمل بـ</span>
+                    <span className="bg-background px-2 text-muted-foreground">{t('or_continue_with')}</span>
                 </div>
             </div>
         </>
@@ -48,6 +34,13 @@ function SocialButtons() {
 
 
 function LoginForm() {
+  const { t } = useLanguage();
+  
+  const loginSchema = z.object({
+    email: z.string().email({ message: t('invalid_email') }),
+    password: z.string().min(1, { message: t('password_required') }),
+  });
+
   const form = useForm<z.infer<typeof loginSchema>>({
     resolver: zodResolver(loginSchema),
     defaultValues: { email: "", password: "" },
@@ -67,7 +60,7 @@ function LoginForm() {
           name="email"
           render={({ field }) => (
             <FormItem>
-              <FormLabel>البريد الإلكتروني</FormLabel>
+              <FormLabel>{t('email')}</FormLabel>
               <FormControl>
                 <Input placeholder="name@example.com" {...field} />
               </FormControl>
@@ -80,7 +73,7 @@ function LoginForm() {
           name="password"
           render={({ field }) => (
             <FormItem>
-              <FormLabel>كلمة المرور</FormLabel>
+              <FormLabel>{t('password')}</FormLabel>
               <FormControl>
                 <Input type="password" {...field} />
               </FormControl>
@@ -88,10 +81,10 @@ function LoginForm() {
             </FormItem>
           )}
         />
-        <Button type="submit" className="w-full">تسجيل الدخول</Button>
+        <Button type="submit" className="w-full">{t('login')}</Button>
         <div className="text-center text-sm">
             <Link href="#" className="underline">
-                هل نسيت كلمة المرور؟
+                {t('forgot_password')}
             </Link>
         </div>
       </form>
@@ -100,6 +93,17 @@ function LoginForm() {
 }
 
 function RegisterForm() {
+  const { t } = useLanguage();
+  
+  const registerSchema = z.object({
+    email: z.string().email({ message: t('invalid_email') }),
+    password: z.string().min(8, { message: t('password_min_length', 8) }),
+    confirmPassword: z.string(),
+  }).refine((data) => data.password === data.confirmPassword, {
+    message: t('passwords_no_match'),
+    path: ["confirmPassword"],
+  });
+
   const form = useForm<z.infer<typeof registerSchema>>({
     resolver: zodResolver(registerSchema),
     defaultValues: { email: "", password: "", confirmPassword: "" },
@@ -119,7 +123,7 @@ function RegisterForm() {
           name="email"
           render={({ field }) => (
             <FormItem>
-              <FormLabel>البريد الإلكتروني</FormLabel>
+              <FormLabel>{t('email')}</FormLabel>
               <FormControl>
                 <Input placeholder="name@example.com" {...field} />
               </FormControl>
@@ -132,7 +136,7 @@ function RegisterForm() {
           name="password"
           render={({ field }) => (
             <FormItem>
-              <FormLabel>كلمة المرور</FormLabel>
+              <FormLabel>{t('password')}</FormLabel>
               <FormControl>
                 <Input type="password" {...field} />
               </FormControl>
@@ -145,7 +149,7 @@ function RegisterForm() {
           name="confirmPassword"
           render={({ field }) => (
             <FormItem>
-              <FormLabel>تأكيد كلمة المرور</FormLabel>
+              <FormLabel>{t('confirm_password')}</FormLabel>
               <FormControl>
                 <Input type="password" {...field} />
               </FormControl>
@@ -153,7 +157,7 @@ function RegisterForm() {
             </FormItem>
           )}
         />
-        <Button type="submit" className="w-full">إنشاء حساب</Button>
+        <Button type="submit" className="w-full">{t('create_account')}</Button>
       </form>
     </Form>
   );
@@ -161,17 +165,19 @@ function RegisterForm() {
 
 
 export default function AuthPage() {
+  const { t } = useLanguage();
+
   return (
     <div className="flex min-h-screen items-center justify-center bg-background p-4">
       <div className="w-full max-w-md">
          <div className="text-center mb-6">
-            <h1 className="text-3xl font-bold text-primary">Mawtini Radar</h1>
-            <p className="text-muted-foreground">أهلاً بك. لنبدأ.</p>
+            <h1 className="text-3xl font-bold text-primary">{t('app_name')}</h1>
+            <p className="text-muted-foreground">{t('welcome_message')}</p>
         </div>
         <Tabs defaultValue="login" className="w-full">
             <TabsList className="grid w-full grid-cols-2">
-                <TabsTrigger value="login">تسجيل الدخول</TabsTrigger>
-                <TabsTrigger value="register">حساب جديد</TabsTrigger>
+                <TabsTrigger value="login">{t('login')}</TabsTrigger>
+                <TabsTrigger value="register">{t('register')}</TabsTrigger>
             </TabsList>
             <TabsContent value="login">
                 <Card>
@@ -189,13 +195,13 @@ export default function AuthPage() {
             </TabsContent>
         </Tabs>
         <p className="mt-4 px-8 text-center text-xs text-muted-foreground">
-            بالنقر على "متابعة"، فإنك توافق على{" "}
+            {t('terms_agreement_prefix')}{" "}
             <Link href="#" className="underline underline-offset-4 hover:text-primary">
-                شروط الخدمة
+                {t('terms_of_service')}
             </Link>{" "}
-            و{" "}
+            {t('and')}{" "}
             <Link href="#" className="underline underline-offset-4 hover:text-primary">
-                سياسة الخصوصية
+                {t('privacy_policy')}
             </Link>
             .
         </p>

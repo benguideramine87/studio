@@ -10,7 +10,7 @@ interface LanguageContextType {
   language: Language;
   direction: Direction;
   setLanguage: (language: Language) => void;
-  t: (key: string) => string; 
+  t: (key: string, ...args: (string | number)[]) => string; 
 }
 
 // Simple dictionary for translations
@@ -38,6 +38,81 @@ const translations: Record<string, Record<Language, string>> = {
     'home': { arabic: 'الرئيسية', english: 'Home', french: 'Accueil' },
     'add_post': { arabic: 'إضافة منشور', english: 'Add Post', french: 'Ajouter' },
     'my_account': { arabic: 'حسابي', english: 'My Account', french: 'Mon Compte' },
+    
+    // Account Page
+    'edit_profile': { arabic: 'تعديل الملف الشخصي', english: 'Edit Profile', french: 'Modifier le profil' },
+    'premium_user_bio': { arabic: 'مواطن يهتم بتطوير مدينته. أبلغ عن المشاكل وأساهم في الحلول.', english: 'A citizen who cares about developing his city. I report problems and contribute to solutions.', french: 'Un citoyen soucieux de développer sa ville. Je signale les problèmes et contribue aux solutions.' },
+    'location_riyadh': { arabic: 'الرياض, السعودية', english: 'Riyadh, Saudi Arabia', french: 'Riyad, Arabie Saoudite' },
+    'joined_at': { arabic: 'انضم في', english: 'Joined', french: 'A rejoint en' },
+    'followers': { arabic: 'متابع', english: 'Followers', french: 'Abonnés' },
+    'following': { arabic: 'متابَع', english: 'Following', french: 'Abonnements' },
+    'upgrade_premium': { arabic: 'الترقية إلى حساب مميز', english: 'Upgrade to Premium', french: 'Passer à Premium' },
+    'upgrade_premium_desc': { arabic: 'احصل على علامة التوثيق وميزة "تم" على المنشورات للمساعدة في تتبع حل المشاكل.', english: 'Get the verification badge and "Done" feature on posts to help track problem resolution.', french: 'Obtenez le badge de vérification et la fonction "Terminé" sur les publications pour aider à suivre la résolution des problèmes.' },
+    'subscribe_now': { arabic: 'اشترك الآن (شهرياً)', english: 'Subscribe Now (Monthly)', french: 'Abonnez-vous (Mensuel)' },
+    'posts': { arabic: 'المنشورات', english: 'Posts', french: 'Publications' },
+    'replies': { arabic: 'الردود', english: 'Replies', french: 'Réponses' },
+    'likes': { arabic: 'الإعجابات', english: 'Likes', french: 'J\'aime' },
+    'no_posts_yet': { arabic: 'لا توجد منشورات حتى الآن.', english: 'No posts yet.', french: 'Aucune publication pour le moment.' },
+    'no_replies_yet': { arabic: 'لا توجد ردود حتى الآن.', english: 'No replies yet.', french: 'Aucune réponse pour le moment.' },
+    'no_likes_yet': { arabic: 'لا توجد إعجابات حتى الآن.', english: 'No likes yet.', french: 'Aucun "J\'aime" pour le moment.' },
+    
+    // Auth Page
+    'login': { arabic: 'تسجيل الدخول', english: 'Login', french: 'Connexion' },
+    'register': { arabic: 'حساب جديد', english: 'New Account', french: 'Nouveau Compte' },
+    'invalid_email': { arabic: 'البريد الإلكتروني غير صالح', english: 'Invalid email', french: 'Email invalide' },
+    'password_required': { arabic: 'كلمة المرور مطلوبة', english: 'Password is required', french: 'Mot de passe requis' },
+    'password_min_length': { arabic: 'يجب أن تكون كلمة المرور {0} أحرف على الأقل', english: 'Password must be at least {0} characters', french: 'Le mot de passe doit contenir au moins {0} caractères' },
+    'passwords_no_match': { arabic: 'كلمتا المرور غير متطابقتين', english: 'Passwords do not match', french: 'Les mots de passe ne correspondent pas' },
+    'facebook': { arabic: 'فيسبوك', english: 'Facebook', french: 'Facebook' },
+    'google': { arabic: 'Google', english: 'Google', french: 'Google' },
+    'or_continue_with': { arabic: 'أو أكمل بـ', english: 'Or continue with', french: 'Ou continuer avec' },
+    'email': { arabic: 'البريد الإلكتروني', english: 'Email', french: 'Email' },
+    'password': { arabic: 'كلمة المرور', english: 'Password', french: 'Mot de passe' },
+    'forgot_password': { arabic: 'هل نسيت كلمة المرور؟', english: 'Forgot password?', french: 'Mot de passe oublié ?' },
+    'confirm_password': { arabic: 'تأكيد كلمة المرور', english: 'Confirm Password', french: 'Confirmer le mot de passe' },
+    'create_account': { arabic: 'إنشاء حساب', english: 'Create Account', french: 'Créer un compte' },
+    'welcome_message': { arabic: 'أهلاً بك. لنبدأ.', english: 'Welcome. Let\'s get started.', french: 'Bienvenue. Commençons.' },
+    'terms_agreement_prefix': { arabic: 'بالنقر على "متابعة"، فإنك توافق على', english: 'By clicking continue, you agree to our', french: 'En cliquant sur continuer, vous acceptez nos' },
+    'terms_of_service': { arabic: 'شروط الخدمة', english: 'Terms of Service', french: 'Conditions d\'utilisation' },
+    'and': { arabic: 'و', english: 'and', french: 'et' },
+    'privacy_policy': { arabic: 'سياسة الخصوصية', english: 'Privacy Policy', french: 'Politique de confidentialité' },
+
+    // New Post Page
+    'create_new_post': { arabic: 'إنشاء منشور جديد', english: 'Create New Post', french: 'Créer une nouvelle publication' },
+    'what_happening': { arabic: 'ما الذي يحدث؟', english: 'What\'s happening?', french: 'Qu\'est-ce qui se passe ?' },
+    'add_image': { arabic: 'إضافة صورة', english: 'Add Image', french: 'Ajouter une image' },
+    'add_video': { arabic: 'إضافة فيديو', english: 'Add Video', french: 'Ajouter une vidéo' },
+    'post_type': { arabic: 'نوع المنشور', english: 'Post Type', french: 'Type de publication' },
+    'news': { arabic: 'أخبار', english: 'News', french: 'Actualités' },
+    'problem': { arabic: 'مشكلة', english: 'Problem', french: 'Problème' },
+    'post_type_required': { arabic: 'الرجاء اختيار نوع المنشور.', english: 'Please select a post type.', french: 'Veuillez sélectionner un type de publication.' },
+    'content_min_length': { arabic: 'الرجاء كتابة وصف لا يقل عن {0} أحرف.', english: 'Please enter a description of at least {0} characters.', french: 'Veuillez saisir une description d\'au moins {0} caractères.' },
+    'problem_type': { arabic: 'نوع المشكلة (إجباري)', english: 'Problem Type (Required)', french: 'Type de problème (Requis)' },
+    'choose_problem_type': { arabic: 'اختر نوع المشكلة', english: 'Choose problem type', french: 'Choisissez le type de problème' },
+    'infrastructure': { arabic: 'بنية تحتية', english: 'Infrastructure', french: 'Infrastructure' },
+    'health': { arabic: 'خدمات صحية', english: 'Health Services', french: 'Services de santé' },
+    'municipal': { arabic: 'خدمات بلدية', english: 'Municipal Services', french: 'Services municipaux' },
+    'administrative': { arabic: 'خدمات ادارية', english: 'Administrative Services', french: 'Services administratifs' },
+    'problem_type_required_err': { arabic: 'نوع المشكل إجباري.', english: 'Problem type is required.', french: 'Le type de problème est requis.' },
+    'location_required_field': { arabic: 'الموقع (إجباري)', english: 'Location (Required)', french: 'Emplacement (Requis)' },
+    'location_example': { arabic: 'مثال: الرياض, حي الملز', english: 'e.g. Riyadh, Al-Malaz District', french: 'Ex : Riyad, Quartier Al-Malaz' },
+    'location_required_err': { arabic: 'تحديد المكان إجباري.', english: 'Location is required.', french: 'L\'emplacement est requis.' },
+    'publish': { arabic: 'نشر', english: 'Publish', french: 'Publier' },
+
+    // Notifications Page
+    'no_new_notifications': { arabic: 'لا توجد إشعارات جديدة.', english: 'No new notifications.', french: 'Aucune nouvelle notification.' },
+
+    // Home Page
+    'all': { arabic: 'الكل', english: 'All', french: 'Tous' },
+    'my_city': { arabic: 'مدينتي', english: 'My City', french: 'Ma Ville' },
+    'welcome_to_app': { arabic: 'مرحباً بك في Mawtini Radar', english: 'Welcome to Mawtini Radar', french: 'Bienvenue à Mawtini Radar' },
+    'login_prompt': { arabic: 'سجل الدخول أو أنشئ حسابًا جديدًا لمشاركة التقارير والتفاعل مع مجتمعك.', english: 'Log in or create a new account to share reports and interact with your community.', french: 'Connectez-vous ou créez un nouveau compte pour partager des rapports et interagir avec votre communauté.' },
+    
+    // Settings Page
+    'settings_page_wip': { arabic: 'صفحة الإعدادات قيد الإنشاء.', english: 'Settings page is under construction.', french: 'La page des paramètres est en construction.' },
+
+    // Post Card
+    'done': { arabic: 'تم', english: 'Done', french: 'Terminé' },
 };
 
 const LanguageContext = createContext<LanguageContextType | undefined>(undefined);
@@ -63,8 +138,14 @@ export const LanguageProvider = ({ children }: { children: ReactNode }) => {
     localStorage.setItem('language', lang);
   };
 
-  const t = (key: string): string => {
-    return translations[key]?.[language] || key;
+  const t = (key: string, ...args: (string | number)[]): string => {
+    let translation = translations[key]?.[language] || key;
+    if (args.length) {
+      args.forEach((arg, i) => {
+        translation = translation.replace(`{${i}}`, String(arg));
+      });
+    }
+    return translation;
   };
 
   return (

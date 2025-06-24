@@ -9,8 +9,10 @@ import { mockPosts, mockUser } from "@/lib/mock-data";
 import type { Post } from "@/lib/types";
 import Link from "next/link";
 import { Button } from "@/components/ui/button";
+import { useLanguage } from "@/context/language-context";
 
 function PostFeed({ posts }: { posts: Post[] }) {
+  const { t } = useLanguage();
   // A simple simulation of a logged-in user.
   // In a real app, this would come from an auth context.
   const [isLoggedIn, setIsLoggedIn] = useState(true);
@@ -18,13 +20,13 @@ function PostFeed({ posts }: { posts: Post[] }) {
   if (!isLoggedIn) {
      return (
        <div className="flex flex-col items-center justify-center gap-4 p-8 text-center">
-         <h2 className="text-2xl font-bold">مرحباً بك في Mawtini Radar</h2>
+         <h2 className="text-2xl font-bold">{t('welcome_to_app')}</h2>
          <p className="text-muted-foreground">
-           سجل الدخول أو أنشئ حسابًا جديدًا لمشاركة التقارير والتفاعل مع مجتمعك.
+           {t('login_prompt')}
          </p>
          <div className="flex gap-4">
            <Button asChild>
-             <Link href="/auth">تسجيل الدخول</Link>
+             <Link href="/auth">{t('login')}</Link>
            </Button>
          </div>
        </div>
@@ -41,6 +43,7 @@ function PostFeed({ posts }: { posts: Post[] }) {
 }
 
 export default function HomePage() {
+  const { t } = useLanguage();
   const [allPosts] = useState<Post[]>(mockPosts);
   const [cityPosts] = useState<Post[]>(mockPosts.filter(p => p.location?.includes('الرياض')));
   const [activeTab, setActiveTab] = useState("all");
@@ -99,8 +102,8 @@ export default function HomePage() {
       >
         <Tabs value={activeTab} onValueChange={setActiveTab} className="w-full">
           <TabsList className="sticky top-[calc(theme(spacing.14)+var(--header-offset,0px))] z-[9] grid w-full grid-cols-2 rounded-none border-b bg-background/80 backdrop-blur-md transition-all duration-300 ease-in-out">
-            <TabsTrigger value="all" className={activeTabTriggerStyle}>الكل</TabsTrigger>
-            <TabsTrigger value="my-city" className={activeTabTriggerStyle}>مدينتي</TabsTrigger>
+            <TabsTrigger value="all" className={activeTabTriggerStyle}>{t('all')}</TabsTrigger>
+            <TabsTrigger value="my-city" className={activeTabTriggerStyle}>{t('my_city')}</TabsTrigger>
           </TabsList>
           <TabsContent value="all" className="p-4">
             <PostFeed posts={allPosts} />

@@ -42,7 +42,7 @@ export const mockPosts: Post[] = [
     mediaUrl: 'https://placehold.co/600x400.png',
     mediaType: 'image',
     type: 'problem',
-    problemType: 'بنية تحتية',
+    problemType: 'infrastructure',
     location: 'الرياض, السعودية',
     stats: {
       likes: 120,
@@ -75,7 +75,7 @@ export const mockPosts: Post[] = [
     mediaUrl: 'https://placehold.co/600x400.png',
     mediaType: 'image',
     type: 'problem',
-    problemType: 'خدمات بلدية',
+    problemType: 'municipal',
     location: 'جدة, السعودية',
     stats: {
       likes: 88,
@@ -91,7 +91,7 @@ export const mockPosts: Post[] = [
     user: mockUsers[0],
     content: 'انقطاع المياه مستمر في حي النسيم منذ الصباح الباكر. لا يوجد أي تجاوب من شركة المياه.',
     type: 'problem',
-    problemType: 'خدمات بلدية',
+    problemType: 'municipal',
     location: 'الدمام, السعودية',
     stats: {
       likes: 210,
