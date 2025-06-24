@@ -35,7 +35,7 @@ export default function BottomNav({ className }: { className?: string }) {
                 "flex flex-col items-center rounded-md p-3 text-sm font-medium transition-colors",
                 isActive
                   ? "text-primary"
-                  : "text-foreground/60 hover:text-foreground"
+                  : "text-black/60 dark:text-neutral-400 hover:text-primary"
               )}
             >
               <item.icon className="h-7 w-7" />
