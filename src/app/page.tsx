@@ -1,4 +1,3 @@
-
 "use client";
 
 import { useState, useRef } from "react";
@@ -88,6 +87,8 @@ export default function HomePage() {
     touchStartY.current = 0;
   };
 
+  const activeTabTriggerStyle = "rounded-none data-[state=active]:border-b-2 data-[state=active]:border-primary data-[state=active]:font-bold data-[state=active]:text-primary data-[state=active]:shadow-none data-[state=active]:text-base";
+
   return (
     <AppShell>
       <div 
@@ -97,8 +98,8 @@ export default function HomePage() {
       >
         <Tabs value={activeTab} onValueChange={setActiveTab} className="w-full">
           <TabsList className="sticky top-14 z-[9] grid w-full grid-cols-2 rounded-none border-b bg-background/80 backdrop-blur-md">
-            <TabsTrigger value="all">الكل</TabsTrigger>
-            <TabsTrigger value="my-city">مدينتي</TabsTrigger>
+            <TabsTrigger value="all" className={activeTabTriggerStyle}>الكل</TabsTrigger>
+            <TabsTrigger value="my-city" className={activeTabTriggerStyle}>مدينتي</TabsTrigger>
           </TabsList>
           <TabsContent value="all" className="p-4">
             <PostFeed posts={allPosts} />
