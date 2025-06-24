@@ -21,7 +21,7 @@ export default function PostCard({ post, isPremiumUser }: PostCardProps) {
 
   return (
     <Card className={cn("w-full overflow-hidden transition-colors")}>
-      <CardContent className="p-4 pb-4">
+      <CardContent className="p-4 pb-0">
         <div className="flex items-start gap-3">
           <Avatar className="h-12 w-12">
             <AvatarImage src={post.user.avatarUrl} alt={post.user.name} data-ai-hint="person avatar" />
@@ -39,21 +39,22 @@ export default function PostCard({ post, isPremiumUser }: PostCardProps) {
                 <MoreHorizontal className="h-4 w-4" />
               </Button>
             </div>
-
-            {post.type === 'problem' && post.problemType && (
-              <div className="mt-2 flex gap-2 flex-wrap">
-                 <Badge variant="destructive">{t(post.problemType as any)}</Badge>
+            
+            {post.type === 'problem' && (
+              <div className="mt-2 flex gap-2 flex-wrap items-center">
+                 {post.problemType && <Badge variant="destructive">{t(post.problemType as any)}</Badge>}
                  {post.location && <Badge variant="secondary">{post.location}</Badge>}
+                 {post.isDone && <Badge className="border-transparent bg-green-600 text-primary-foreground hover:bg-green-600/80">{t('done')}</Badge>}
               </div>
             )}
             
-            <p className="mt-1 whitespace-pre-wrap text-foreground">{post.content}</p>
+            <p className="mt-2 whitespace-pre-wrap text-foreground">{post.content}</p>
           </div>
         </div>
       </CardContent>
 
       {post.mediaUrl && (
-        <div className="relative">
+        <div className="relative mt-4">
           <Image
             src={post.mediaUrl}
             alt="Post media"

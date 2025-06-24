@@ -44,6 +44,7 @@ export const mockPosts: Post[] = [
     type: 'problem',
     problemType: 'infrastructure',
     location: 'الرياض, السعودية',
+    isDone: true,
     stats: {
       likes: 120,
       comments: 34,
@@ -75,6 +76,7 @@ export const mockPosts: Post[] = [
     type: 'problem',
     problemType: 'municipal',
     location: 'جدة, السعودية',
+    isDone: false,
     stats: {
       likes: 88,
       comments: 19,

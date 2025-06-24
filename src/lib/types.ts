@@ -18,6 +18,7 @@ export type Post = {
   type: 'news' | 'problem';
   problemType?: 'infrastructure' | 'health' | 'municipal' | 'administrative';
   location?: string;
+  isDone?: boolean;
   stats: {
     likes: number;
     comments: number;
