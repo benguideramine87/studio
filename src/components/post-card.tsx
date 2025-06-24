@@ -49,43 +49,43 @@ export default function PostCard({ post, isPremiumUser }: PostCardProps) {
                  <Badge variant="secondary">{post.location}</Badge>
               </div>
             )}
-            {post.mediaUrl && (
-              <div className="mt-3 overflow-hidden rounded-lg border">
-                <Image
-                  src={post.mediaUrl}
-                  alt="Post media"
-                  width={600}
-                  height={400}
-                  className="h-auto w-full object-cover"
-                  data-ai-hint="pothole street"
-                />
-              </div>
-            )}
-            <div className="mt-4 flex flex-wrap justify-around text-muted-foreground">
-              <Button variant="ghost" size="sm" className="flex items-center gap-2">
-                <Heart className="h-5 w-5" />
-                <span>{post.stats.likes}</span>
-              </Button>
-              <Button variant="ghost" size="sm" className="flex items-center gap-2">
-                <MessageCircle className="h-5 w-5" />
-                <span>{post.stats.comments}</span>
-              </Button>
-              <Button variant="ghost" size="sm" className="flex items-center gap-2">
-                <Eye className="h-5 w-5" />
-                <span>{post.stats.views}</span>
-              </Button>
-               <Button variant="ghost" size="sm" className="flex items-center gap-2">
-                <Share2 className="h-5 w-5" />
-                <span>{post.stats.shares}</span>
-              </Button>
-              {isPremiumUser && post.type === 'problem' && !post.isDone && (
-                <Button variant="ghost" size="sm" className="flex items-center gap-2 text-green-600 hover:text-green-700">
-                  <CheckCircle2 className="h-5 w-5" />
-                  <span>{t('done')}</span>
-                </Button>
-              )}
-            </div>
           </div>
+        </div>
+        {post.mediaUrl && (
+          <div className="mt-3 -mx-4">
+            <Image
+              src={post.mediaUrl}
+              alt="Post media"
+              width={600}
+              height={400}
+              className="h-auto w-full object-cover"
+              data-ai-hint="pothole street"
+            />
+          </div>
+        )}
+        <div className="mt-4 flex flex-wrap justify-around text-muted-foreground">
+          <Button variant="ghost" size="sm" className="flex items-center gap-2">
+            <Heart className="h-5 w-5" />
+            <span>{post.stats.likes}</span>
+          </Button>
+          <Button variant="ghost" size="sm" className="flex items-center gap-2">
+            <MessageCircle className="h-5 w-5" />
+            <span>{post.stats.comments}</span>
+          </Button>
+          <Button variant="ghost" size="sm" className="flex items-center gap-2">
+            <Eye className="h-5 w-5" />
+            <span>{post.stats.views}</span>
+          </Button>
+           <Button variant="ghost" size="sm" className="flex items-center gap-2">
+            <Share2 className="h-5 w-5" />
+            <span>{post.stats.shares}</span>
+          </Button>
+          {isPremiumUser && post.type === 'problem' && !post.isDone && (
+            <Button variant="ghost" size="sm" className="flex items-center gap-2 text-green-600 hover:text-green-700">
+              <CheckCircle2 className="h-5 w-5" />
+              <span>{t('done')}</span>
+            </Button>
+          )}
         </div>
       </CardContent>
     </Card>
