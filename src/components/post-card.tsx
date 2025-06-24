@@ -39,13 +39,15 @@ export default function PostCard({ post, isPremiumUser }: PostCardProps) {
                 <MoreHorizontal className="h-4 w-4" />
               </Button>
             </div>
-            <p className="mt-1 whitespace-pre-wrap text-foreground">{post.content}</p>
+
             {post.type === 'problem' && post.problemType && (
               <div className="mt-2 flex gap-2 flex-wrap">
                  <Badge variant="destructive">{t(post.problemType as any)}</Badge>
-                 <Badge variant="secondary">{post.location}</Badge>
+                 {post.location && <Badge variant="secondary">{post.location}</Badge>}
               </div>
             )}
+            
+            <p className="mt-1 whitespace-pre-wrap text-foreground">{post.content}</p>
           </div>
         </div>
       </CardContent>
