@@ -32,7 +32,7 @@ function PostFeed({ posts }: { posts: Post[] }) {
   }
 
   return (
-    <div className="flex flex-col gap-4 p-4">
+    <div className="flex flex-col gap-4">
       {posts.map((post) => (
         <PostCard key={post.id} post={post} isPremiumUser={mockUser.isPremium} />
       ))}
@@ -51,10 +51,10 @@ export default function HomePage() {
           <TabsTrigger value="all">الكل</TabsTrigger>
           <TabsTrigger value="my-city">مدينتي</TabsTrigger>
         </TabsList>
-        <TabsContent value="all">
+        <TabsContent value="all" className="p-4">
           <PostFeed posts={allPosts} />
         </TabsContent>
-        <TabsContent value="my-city">
+        <TabsContent value="my-city" className="p-4">
           <PostFeed posts={cityPosts} />
         </TabsContent>
       </Tabs>
