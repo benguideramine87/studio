@@ -1,16 +1,25 @@
-
 "use client"
 
+import { useState, useEffect } from "react";
 import Link from "next/link";
-import { Search, Bell, Settings, X } from "lucide-react";
+import { Search, Bell, Settings, X, Languages, User, Moon, Sun, LogOut } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogTrigger } from "@/components/ui/dialog";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
-import { Form, FormControl, FormField, FormItem, FormLabel } from "./ui/form";
+import { Form } from "./ui/form";
 import { useForm } from "react-hook-form";
 import { cn } from "@/lib/utils";
+import { 
+  DropdownMenu, 
+  DropdownMenuContent, 
+  DropdownMenuItem, 
+  DropdownMenuLabel, 
+  DropdownMenuSeparator, 
+  DropdownMenuTrigger 
+} from "@/components/ui/dropdown-menu";
+import { Switch } from "@/components/ui/switch";
 
 function SearchDialog() {
   const form = useForm();
@@ -76,6 +85,31 @@ function SearchDialog() {
 }
 
 export default function Header({ className }: { className?: string }) {
+  const [isDarkMode, setIsDarkMode] = useState(false);
+
+  useEffect(() => {
+    const savedTheme = localStorage.getItem('theme');
+    const prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
+    if (savedTheme === 'dark' || (!savedTheme && prefersDark)) {
+        document.documentElement.classList.add('dark');
+        setIsDarkMode(true);
+    } else {
+        document.documentElement.classList.remove('dark');
+        setIsDarkMode(false);
+    }
+  }, []);
+
+  const handleThemeChange = (isDark: boolean) => {
+    setIsDarkMode(isDark);
+    if (isDark) {
+        document.documentElement.classList.add('dark');
+        localStorage.setItem('theme', 'dark');
+    } else {
+        document.documentElement.classList.remove('dark');
+        localStorage.setItem('theme', 'light');
+    }
+  };
+
   return (
     <header className={cn(
       "sticky top-0 z-10 flex h-14 items-center justify-between border-b bg-background/80 px-4 backdrop-blur-md",
@@ -91,11 +125,42 @@ export default function Header({ className }: { className?: string }) {
             <Bell className="h-6 w-6" />
           </Button>
         </Link>
-        <Link href="/settings">
-          <Button variant="ghost" size="icon" aria-label="Settings">
-            <Settings className="h-6 w-6" />
-          </Button>
-        </Link>
+        <DropdownMenu>
+            <DropdownMenuTrigger asChild>
+                <Button variant="ghost" size="icon" aria-label="Settings">
+                    <Settings className="h-6 w-6" />
+                </Button>
+            </DropdownMenuTrigger>
+            <DropdownMenuContent align="end" className="w-56">
+                <DropdownMenuLabel>الإعدادات</DropdownMenuLabel>
+                <DropdownMenuSeparator />
+                <DropdownMenuItem>
+                    <Languages />
+                    <span>اختيار اللغة</span>
+                </DropdownMenuItem>
+                <DropdownMenuItem asChild>
+                    <Link href="/account">
+                        <User />
+                        <span>إعدادات الحساب</span>
+                    </Link>
+                </DropdownMenuItem>
+                <DropdownMenuItem onSelect={(e) => e.preventDefault()}>
+                    {isDarkMode ? <Sun /> : <Moon />}
+                    <span>{isDarkMode ? "الوضع النهاري" : "الوضع الليلي"}</span>
+                    <Switch
+                        className="mr-auto"
+                        checked={isDarkMode}
+                        onCheckedChange={handleThemeChange}
+                        aria-label="Toggle theme"
+                    />
+                </DropdownMenuItem>
+                <DropdownMenuSeparator />
+                <DropdownMenuItem>
+                    <LogOut />
+                    <span>تسجيل الخروج</span>
+                </DropdownMenuItem>
+            </DropdownMenuContent>
+        </DropdownMenu>
       </div>
     </header>
   );
