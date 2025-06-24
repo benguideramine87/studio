@@ -24,7 +24,6 @@ export type Post = {
     views: number;
     shares: number;
   };
-  isDone: boolean;
   createdAt: string;
 };
 

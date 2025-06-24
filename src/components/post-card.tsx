@@ -1,3 +1,4 @@
+
 "use client";
 
 import Image from "next/image";
@@ -19,10 +20,7 @@ export default function PostCard({ post, isPremiumUser }: PostCardProps) {
   const { t } = useLanguage();
 
   return (
-    <Card 
-      className={cn("w-full overflow-hidden transition-colors", post.isDone && "bg-done border-green-200 dark:border-green-800")}
-      data-done={post.isDone}
-    >
+    <Card className={cn("w-full overflow-hidden transition-colors")}>
       <CardContent className="p-4 pb-4">
         <div className="flex items-start gap-3">
           <Avatar className="h-12 w-12">
@@ -83,12 +81,6 @@ export default function PostCard({ post, isPremiumUser }: PostCardProps) {
             <Share2 className="h-5 w-5" />
             <span>{post.stats.shares}</span>
           </Button>
-          {isPremiumUser && post.type === 'problem' && !post.isDone && (
-            <Button variant="ghost" size="sm" className="gap-1 px-2 text-green-600 hover:text-green-700">
-              <CheckCircle2 className="h-5 w-5" />
-              <span>{t('done')}</span>
-            </Button>
-          )}
         </div>
       </CardContent>
     </Card>

@@ -50,7 +50,6 @@ export const mockPosts: Post[] = [
       views: 1500,
       shares: 12,
     },
-    isDone: false,
     createdAt: '2h ago',
   },
   {
@@ -65,7 +64,6 @@ export const mockPosts: Post[] = [
       views: 3200,
       shares: 25,
     },
-    isDone: true,
     createdAt: '1h ago',
   },
   {
@@ -83,7 +81,6 @@ export const mockPosts: Post[] = [
       views: 940,
       shares: 5,
     },
-    isDone: false,
     createdAt: '5h ago',
   },
     {
@@ -99,7 +96,6 @@ export const mockPosts: Post[] = [
       views: 2200,
       shares: 30,
     },
-    isDone: false,
     createdAt: '8h ago',
   },
 ];
