@@ -32,7 +32,7 @@ function PostFeed({ posts }: { posts: Post[] }) {
   }
 
   return (
-    <div className="flex flex-col gap-3 p-2 sm:p-4">
+    <div className="flex flex-col gap-4 p-4">
       {posts.map((post) => (
         <PostCard key={post.id} post={post} isPremiumUser={mockUser.isPremium} />
       ))}
