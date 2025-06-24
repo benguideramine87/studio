@@ -23,7 +23,7 @@ export default function NewPostPage() {
   const { t } = useLanguage();
 
   const postSchema = z.object({
-    content: z.string().min(10, { message: t('content_min_length', 10) }),
+    content: z.string().optional(),
     postType: z.enum(["news", "problem"], { required_error: t('post_type_required') }),
     problemType: z.string().optional(),
     location: z.string().optional(),
@@ -39,7 +39,7 @@ export default function NewPostPage() {
     })
     .refine(data => {
       if (data.postType === "problem") {
-        return !!data.location && data.location.length > 0;
+        return !!data.location && data.location.trim().length > 0;
       }
       return true;
     }, {
@@ -132,49 +132,52 @@ export default function NewPostPage() {
                 />
 
                 {watchedPostType === "problem" && (
-                  <>
-                    <FormField
-                      control={form.control}
-                      name="problemType"
-                      render={({ field }) => (
-                        <FormItem>
-                          <FormLabel>{t('problem_type')}</FormLabel>
-                          <Select onValueChange={field.onChange} defaultValue={field.value}>
-                            <FormControl>
-                              <SelectTrigger>
-                                <SelectValue placeholder={t('choose_problem_type')} />
-                              </SelectTrigger>
-                            </FormControl>
-                            <SelectContent>
-                              <SelectItem value="infrastructure">{t('infrastructure')}</SelectItem>
-                              <SelectItem value="health">{t('health')}</SelectItem>
-                              <SelectItem value="municipal">{t('municipal')}</SelectItem>
-                              <SelectItem value="administrative">{t('administrative')}</SelectItem>
-                            </SelectContent>
-                          </Select>
-                          <FormMessage />
-                        </FormItem>
-                      )}
-                    />
-
-                    <FormField
-                      control={form.control}
-                      name="location"
-                      render={({ field }) => (
-                        <FormItem>
-                          <FormLabel>{t('location_required_field')}</FormLabel>
+                  <FormField
+                    control={form.control}
+                    name="problemType"
+                    render={({ field }) => (
+                      <FormItem>
+                        <FormLabel>{t('problem_type')}</FormLabel>
+                        <Select onValueChange={field.onChange} defaultValue={field.value}>
                           <FormControl>
-                            <div className="relative">
-                                <MapPin className="absolute right-3 top-1/2 -translate-y-1/2 h-4 w-4 text-muted-foreground" />
-                                <Input placeholder={t('location_example')} className="pr-10" {...field} />
-                            </div>
+                            <SelectTrigger>
+                              <SelectValue placeholder={t('choose_problem_type')} />
+                            </SelectTrigger>
                           </FormControl>
-                          <FormMessage />
-                        </FormItem>
-                      )}
-                    />
-                  </>
+                          <SelectContent>
+                            <SelectItem value="infrastructure">{t('infrastructure')}</SelectItem>
+                            <SelectItem value="health">{t('health')}</SelectItem>
+                            <SelectItem value="municipal">{t('municipal')}</SelectItem>
+                            <SelectItem value="administrative">{t('administrative')}</SelectItem>
+                          </SelectContent>
+                        </Select>
+                        <FormMessage />
+                      </FormItem>
+                    )}
+                  />
                 )}
+
+                <FormField
+                  control={form.control}
+                  name="location"
+                  render={({ field }) => (
+                    <FormItem>
+                      <FormLabel>
+                        {t('location_field')}
+                        {watchedPostType === 'problem' && (
+                          <span className="text-xs text-muted-foreground mx-1">({t('required')})</span>
+                        )}
+                      </FormLabel>
+                      <FormControl>
+                        <div className="relative">
+                            <MapPin className="absolute right-3 top-1/2 -translate-y-1/2 h-4 w-4 text-muted-foreground" />
+                            <Input placeholder={t('location_example')} className="pr-10" {...field} />
+                        </div>
+                      </FormControl>
+                      <FormMessage />
+                    </FormItem>
+                  )}
+                />
 
                 <Button type="submit" className="w-full">{t('publish')}</Button>
               </form>

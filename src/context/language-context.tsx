@@ -93,10 +93,11 @@ const translations: Record<string, Record<Language, string>> = {
     'health': { arabic: 'خدمات صحية', english: 'Health Services', french: 'Services de santé' },
     'municipal': { arabic: 'خدمات بلدية', english: 'Municipal Services', french: 'Services municipaux' },
     'administrative': { arabic: 'خدمات ادارية', english: 'Administrative Services', french: 'Services administratifs' },
-    'problem_type_required_err': { arabic: 'نوع المشكل إجباري.', english: 'Problem type is required.', french: 'Le type de problème est requis.' },
-    'location_required_field': { arabic: 'الموقع (إجباري)', english: 'Location (Required)', french: 'Emplacement (Requis)' },
+    'problem_type_required_err': { arabic: 'نوع المشكلة إجباري.', english: 'Problem type is required.', french: 'Le type de problème est requis.' },
+    'location_field': { arabic: 'الموقع', english: 'Location', french: 'Emplacement' },
+    'required': { arabic: 'مطلوب', english: 'Required', french: 'Requis' },
     'location_example': { arabic: 'مثال: الرياض, حي الملز', english: 'e.g. Riyadh, Al-Malaz District', french: 'Ex : Riyad, Quartier Al-Malaz' },
-    'location_required_err': { arabic: 'تحديد المكان إجباري.', english: 'Location is required.', french: 'L\'emplacement est requis.' },
+    'location_required_err': { arabic: 'تحديد المكان إجباري عند الإبلاغ عن مشكلة.', english: 'Location is required when reporting a problem.', french: 'L\'emplacement est requis lors du signalement d\'un problème.' },
     'publish': { arabic: 'نشر', english: 'Publish', french: 'Publier' },
 
     // Notifications Page
