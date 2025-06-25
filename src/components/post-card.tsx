@@ -1,3 +1,4 @@
+
 "use client";
 
 import Image from "next/image";
@@ -16,14 +17,14 @@ interface PostCardProps {
 }
 
 const YellowCardIcon = () => (
-    <svg aria-hidden="true" width="14" height="20" viewBox="0 0 14 20" className="h-5 w-auto rotate-12" fill="currentColor" xmlns="http://www.w3.org/2000/svg">
-        <path d="M2 0C0.895431 0 0 0.895431 0 2V18C0 19.1046 0.895431 20 2 2H12C13.1046 20 14 19.1046 14 18V2C14 0.895431 13.1046 0 12 0H2Z"/>
+    <svg aria-hidden="true" width="14" height="20" viewBox="0 0 14 20" className="h-5 w-auto rotate-12" xmlns="http://www.w3.org/2000/svg">
+        <path d="M2 0 C 0.895431 0 0 0.895431 0 2 V 18 C 0 19.1046 0.895431 20 2 20 H 12 C 13.1046 20 14 19.1046 14 18 V 2 C 14 0.895431 13.1046 0 12 0 H 2 Z" fill="currentColor"/>
     </svg>
 );
 
 const RedCardIcon = () => (
-    <svg aria-hidden="true" width="14" height="20" viewBox="0 0 14 20" className="h-5 w-auto rotate-12" fill="currentColor" xmlns="http://www.w3.org/2000/svg">
-         <path d="M2 0C0.895431 0 0 0.895431 0 2V18C0 19.1046 0.895431 20 2 2H12C13.1046 20 14 19.1046 14 18V2C14 0.895431 13.1046 0 12 0H2Z"/>
+    <svg aria-hidden="true" width="14" height="20" viewBox="0 0 14 20" className="h-5 w-auto rotate-12" xmlns="http://www.w3.org/2000/svg">
+         <path d="M2 0 C 0.895431 0 0 0.895431 0 2 V 18 C 0 19.1046 0.895431 20 2 20 H 12 C 13.1046 20 14 19.1046 14 18 V 2 C 14 0.895431 13.1046 0 12 0 H 2 Z" fill="currentColor"/>
     </svg>
 );
 
