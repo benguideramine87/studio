@@ -2,7 +2,7 @@
 "use client";
 
 import Image from "next/image";
-import { MessageCircle, Eye, Share2, MoreHorizontal, CheckCircle2 } from "lucide-react";
+import { MessageCircle, Eye, Share2, MoreHorizontal, CheckCircle2, ThumbsUp } from "lucide-react";
 import type { Post } from "@/lib/types";
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
 import { Button } from "@/components/ui/button";
@@ -17,13 +17,13 @@ interface PostCardProps {
 }
 
 const YellowCardIcon = () => (
-    <svg aria-hidden="true" width="14" height="20" viewBox="0 0 14 20" className="h-5 w-auto rotate-12" xmlns="http://www.w3.org/2000/svg">
+    <svg aria-hidden="true" width="14" height="20" viewBox="0 0 14 20" className="h-5 w-auto rotate-[-12deg]" xmlns="http://www.w3.org/2000/svg">
         <path d="M2 0 C 0.895431 0 0 0.895431 0 2 V 18 C 0 19.1046 0.895431 20 2 20 H 12 C 13.1046 20 14 19.1046 14 18 V 2 C 14 0.895431 13.1046 0 12 0 H 2 Z" fill="currentColor"/>
     </svg>
 );
 
 const RedCardIcon = () => (
-    <svg aria-hidden="true" width="14" height="20" viewBox="0 0 14 20" className="h-5 w-auto rotate-12" xmlns="http://www.w3.org/2000/svg">
+    <svg aria-hidden="true" width="14" height="20" viewBox="0 0 14 20" className="h-5 w-auto rotate-[-12deg]" xmlns="http://www.w3.org/2000/svg">
          <path d="M2 0 C 0.895431 0 0 0.895431 0 2 V 18 C 0 19.1046 0.895431 20 2 20 H 12 C 13.1046 20 14 19.1046 14 18 V 2 C 14 0.895431 13.1046 0 12 0 H 2 Z" fill="currentColor"/>
     </svg>
 );
@@ -82,6 +82,10 @@ export default function PostCard({ post, isPremiumUser }: PostCardProps) {
       <CardContent className="p-4 pt-2">
         <div className="flex flex-nowrap items-center justify-between text-muted-foreground">
             <div className="flex items-center">
+                <Button variant="ghost" size="sm" className="gap-1 px-2">
+                    <ThumbsUp className="h-5 w-5" />
+                    <span>{post.stats.likes}</span>
+                </Button>
                 <Button variant="ghost" size="sm" className="gap-1 px-2 text-yellow-400 hover:text-yellow-500">
                     <YellowCardIcon />
                     <span>{post.stats.yellowCards}</span>
