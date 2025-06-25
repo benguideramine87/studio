@@ -95,17 +95,17 @@ export default function PostCard({ post, isPremiumUser }: PostCardProps) {
       <CardContent className="p-4 pt-2">
         <div className="flex flex-nowrap items-center justify-between text-muted-foreground">
             <div className="flex items-center">
-                <Button variant="ghost" size="sm" className="gap-1 px-2">
+                <Button variant="ghost" size="sm" className="gap-1 px-2 text-primary hover:text-primary/90">
                     <ThumbsUp className="h-5 w-5" />
                     <span>{post.stats.likes}</span>
                 </Button>
                 <Button variant="ghost" size="sm" className="gap-1 px-2 text-yellow-400 hover:text-yellow-500" onClick={() => handleCardClick('yellow')}>
                     <YellowCardIcon />
-                    <span>{post.stats.yellowCards}</span>
+                    <span className="text-muted-foreground">{post.stats.yellowCards}</span>
                 </Button>
                 <Button variant="ghost" size="sm" className="gap-1 px-2 text-red-500 hover:text-red-600" onClick={() => handleCardClick('red')}>
                     <RedCardIcon />
-                    <span>{post.stats.redCards}</span>
+                    <span className="text-muted-foreground">{post.stats.redCards}</span>
                 </Button>
             </div>
           
