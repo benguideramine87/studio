@@ -46,7 +46,8 @@ export const mockPosts: Post[] = [
     location: 'الرياض, السعودية',
     isDone: true,
     stats: {
-      likes: 120,
+      yellowCards: 115,
+      redCards: 5,
       comments: 34,
       views: 1500,
       shares: 12,
@@ -60,7 +61,8 @@ export const mockPosts: Post[] = [
     type: 'news',
     location: 'الرياض, السعودية',
     stats: {
-      likes: 250,
+      yellowCards: 240,
+      redCards: 10,
       comments: 50,
       views: 3200,
       shares: 25,
@@ -78,7 +80,8 @@ export const mockPosts: Post[] = [
     location: 'جدة, السعودية',
     isDone: false,
     stats: {
-      likes: 88,
+      yellowCards: 80,
+      redCards: 8,
       comments: 19,
       views: 940,
       shares: 5,
@@ -92,8 +95,10 @@ export const mockPosts: Post[] = [
     type: 'problem',
     problemType: 'municipal',
     location: 'الدمام, السعودية',
+    isDone: false,
     stats: {
-      likes: 210,
+      yellowCards: 180,
+      redCards: 30,
       comments: 78,
       views: 2200,
       shares: 30,

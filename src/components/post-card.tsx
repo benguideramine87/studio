@@ -2,7 +2,7 @@
 "use client";
 
 import Image from "next/image";
-import { Heart, MessageCircle, Eye, Share2, CheckCircle2, MoreHorizontal } from "lucide-react";
+import { MessageCircle, Eye, Share2, CheckCircle2, MoreHorizontal } from "lucide-react";
 import type { Post } from "@/lib/types";
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
 import { Button } from "@/components/ui/button";
@@ -16,12 +16,25 @@ interface PostCardProps {
   isPremiumUser: boolean;
 }
 
+const YellowCardIcon = () => (
+    <svg aria-hidden="true" width="14" height="20" viewBox="0 0 14 20" className="h-5 w-auto" fill="currentColor" xmlns="http://www.w3.org/2000/svg">
+        <path d="M2 0C0.895431 0 0 0.895431 0 2V18C0 19.1046 0.895431 20 2 2H12C13.1046 20 14 19.1046 14 18V2C14 0.895431 13.1046 0 12 0H2Z"/>
+    </svg>
+);
+
+const RedCardIcon = () => (
+    <svg aria-hidden="true" width="14" height="20" viewBox="0 0 14 20" className="h-5 w-auto" fill="currentColor" xmlns="http://www.w3.org/2000/svg">
+         <path d="M2 0C0.895431 0 0 0.895431 0 2V18C0 19.1046 0.895431 20 2 2H12C13.1046 20 14 19.1046 14 18V2C14 0.895431 13.1046 0 12 0H2Z"/>
+    </svg>
+);
+
+
 export default function PostCard({ post, isPremiumUser }: PostCardProps) {
   const { t } = useLanguage();
 
   return (
     <Card className={cn("w-full overflow-hidden transition-colors")}>
-      <CardContent className="p-4 pb-0">
+      <CardContent className="p-4 pb-4">
         <div className="flex items-start gap-3">
           <Avatar className="h-12 w-12">
             <AvatarImage src={post.user.avatarUrl} alt={post.user.name} data-ai-hint="person avatar" />
@@ -40,7 +53,7 @@ export default function PostCard({ post, isPremiumUser }: PostCardProps) {
               </Button>
             </div>
             
-            {post.type === 'problem' && (
+             {post.type === 'problem' && (
               <div className="mt-2 flex gap-2 flex-wrap items-center">
                  {post.problemType && <Badge variant="destructive">{t(post.problemType as any)}</Badge>}
                  {post.location && <Badge variant="secondary">{post.location}</Badge>}
@@ -54,7 +67,7 @@ export default function PostCard({ post, isPremiumUser }: PostCardProps) {
       </CardContent>
 
       {post.mediaUrl && (
-        <div className="relative mt-4">
+        <div className="mt-2">
           <Image
             src={post.mediaUrl}
             alt="Post media"
@@ -66,24 +79,33 @@ export default function PostCard({ post, isPremiumUser }: PostCardProps) {
         </div>
       )}
 
-      <CardContent className="p-4 pt-4">
+      <CardContent className="p-4 pt-2">
         <div className="flex flex-nowrap items-center justify-between text-muted-foreground">
-          <Button variant="ghost" size="sm" className="gap-1 px-2">
-            <Heart className="h-5 w-5" />
-            <span>{post.stats.likes}</span>
-          </Button>
-          <Button variant="ghost" size="sm" className="gap-1 px-2">
-            <MessageCircle className="h-5 w-5" />
-            <span>{post.stats.comments}</span>
-          </Button>
-          <Button variant="ghost" size="sm" className="gap-1 px-2">
-            <Eye className="h-5 w-5" />
-            <span>{post.stats.views}</span>
-          </Button>
-           <Button variant="ghost" size="sm" className="gap-1 px-2">
-            <Share2 className="h-5 w-5" />
-            <span>{post.stats.shares}</span>
-          </Button>
+            <div className="flex items-center">
+                <Button variant="ghost" size="sm" className="gap-1 px-2 text-yellow-400 hover:text-yellow-500">
+                    <YellowCardIcon />
+                    <span>{post.stats.yellowCards}</span>
+                </Button>
+                <Button variant="ghost" size="sm" className="gap-1 px-2 text-red-500 hover:text-red-600">
+                    <RedCardIcon />
+                    <span>{post.stats.redCards}</span>
+                </Button>
+            </div>
+          
+            <div className="flex items-center">
+                <Button variant="ghost" size="sm" className="gap-1 px-2">
+                    <MessageCircle className="h-5 w-5" />
+                    <span>{post.stats.comments}</span>
+                </Button>
+                <Button variant="ghost" size="sm" className="gap-1 px-2">
+                    <Eye className="h-5 w-5" />
+                    <span>{post.stats.views}</span>
+                </Button>
+                <Button variant="ghost" size="sm" className="gap-1 px-2">
+                    <Share2 className="h-5 w-5" />
+                    <span>{post.stats.shares}</span>
+                </Button>
+            </div>
         </div>
       </CardContent>
     </Card>

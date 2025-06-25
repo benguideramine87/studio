@@ -20,7 +20,8 @@ export type Post = {
   location?: string;
   isDone?: boolean;
   stats: {
-    likes: number;
+    yellowCards: number;
+    redCards: number;
     comments: number;
     views: number;
     shares: number;
