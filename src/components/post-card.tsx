@@ -46,7 +46,7 @@ export default function PostCard({ post, isPremiumUser }: PostCardProps) {
 
 
   return (
-    <Card className={cn("rounded-none shadow-none border-x-0 border-t-0 transition-colors")}>
+    <Card className={cn("rounded-none border-x-0 border-t-0 border-b transition-colors")}>
       <CardContent className="p-4 pb-4">
         <div className="flex items-start gap-3">
           <Avatar className="h-12 w-12">
@@ -58,7 +58,6 @@ export default function PostCard({ post, isPremiumUser }: PostCardProps) {
               <div className="flex items-center gap-2 flex-wrap min-w-0">
                 <span className="font-bold text-base truncate">{post.user.name}</span>
                 {post.user.isPremium && <CheckCircle2 className="h-4 w-4 text-primary flex-shrink-0" />}
-                <span className="text-muted-foreground truncate">{post.user.handle}</span>
                 <span className="text-muted-foreground flex-shrink-0">· {post.createdAt}</span>
               </div>
               <Button variant="ghost" size="icon" className="h-8 w-8 flex-shrink-0">

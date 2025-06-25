@@ -77,7 +77,6 @@ export default function NewPostPage() {
                 </Avatar>
                 <div>
                     <p className="font-bold">{mockUser.name}</p>
-                    <p className="text-sm text-muted-foreground">{mockUser.handle}</p>
                 </div>
             </div>
             <Form {...form}>

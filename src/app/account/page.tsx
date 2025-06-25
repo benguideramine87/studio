@@ -43,7 +43,6 @@ export default function AccountPage() {
                 <h2 className="text-2xl font-bold">{user.name}</h2>
                 {user.isPremium && <CheckCircle className="h-5 w-5 text-primary" />}
             </div>
-            <p className="text-muted-foreground">{user.handle}</p>
           </div>
           <div className="mt-4 text-foreground">
             <p>{t('premium_user_bio')}</p>
