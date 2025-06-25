@@ -46,7 +46,7 @@ export default function PostCard({ post, isPremiumUser }: PostCardProps) {
 
 
   return (
-    <Card className={cn("transition-colors")}>
+    <Card className={cn("rounded-none shadow-none border-x-0 border-t-0 transition-colors")}>
       <CardContent className="p-4 pb-4">
         <div className="flex items-start gap-3">
           <Avatar className="h-12 w-12">
