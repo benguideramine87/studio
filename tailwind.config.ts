@@ -89,10 +89,22 @@ export default {
             height: '0',
           },
         },
+        'fade-in-out-fast': {
+            '0%, 100%': { opacity: '0' },
+            '10%, 90%': { opacity: '1' },
+        },
+        'scale-up-down-fast': {
+            '0%': { transform: 'scale(0.2) rotate(-12deg)', opacity: '0' },
+            '20%': { transform: 'scale(1.1) rotate(-12deg)', opacity: '1' },
+            '80%': { transform: 'scale(1.1) rotate(-12deg)', opacity: '1' },
+            '100%': { transform: 'scale(0.2) rotate(-12deg)', opacity: '0' },
+        }
       },
       animation: {
         'accordion-down': 'accordion-down 0.2s ease-out',
         'accordion-up': 'accordion-up 0.2s ease-out',
+        'fade-in-out-fast': 'fade-in-out-fast 1.2s ease-in-out forwards',
+        'scale-up-down-fast': 'scale-up-down-fast 1.2s ease-in-out forwards',
       },
     },
   },

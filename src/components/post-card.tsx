@@ -1,7 +1,7 @@
-
 "use client";
 
 import Image from "next/image";
+import { useState } from "react";
 import { MessageCircle, Eye, Share2, MoreHorizontal, CheckCircle2, ThumbsUp } from "lucide-react";
 import type { Post } from "@/lib/types";
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
@@ -16,14 +16,14 @@ interface PostCardProps {
   isPremiumUser: boolean;
 }
 
-const YellowCardIcon = () => (
-    <svg aria-hidden="true" width="14" height="20" viewBox="0 0 14 20" className="h-5 w-auto rotate-[-12deg]" xmlns="http://www.w3.org/2000/svg">
+const YellowCardIcon = ({ className }: { className?: string }) => (
+    <svg aria-hidden="true" width="14" height="20" viewBox="0 0 14 20" className={cn("h-5 w-auto rotate-[-12deg]", className)} xmlns="http://www.w3.org/2000/svg">
         <path d="M2 0 C 0.895431 0 0 0.895431 0 2 V 18 C 0 19.1046 0.895431 20 2 20 H 12 C 13.1046 20 14 19.1046 14 18 V 2 C 14 0.895431 13.1046 0 12 0 H 2 Z" fill="currentColor"/>
     </svg>
 );
 
-const RedCardIcon = () => (
-    <svg aria-hidden="true" width="14" height="20" viewBox="0 0 14 20" className="h-5 w-auto rotate-[-12deg]" xmlns="http://www.w3.org/2000/svg">
+const RedCardIcon = ({ className }: { className?: string }) => (
+    <svg aria-hidden="true" width="14" height="20" viewBox="0 0 14 20" className={cn("h-5 w-auto rotate-[-12deg]", className)} xmlns="http://www.w3.org/2000/svg">
          <path d="M2 0 C 0.895431 0 0 0.895431 0 2 V 18 C 0 19.1046 0.895431 20 2 20 H 12 C 13.1046 20 14 19.1046 14 18 V 2 C 14 0.895431 13.1046 0 12 0 H 2 Z" fill="currentColor"/>
     </svg>
 );
@@ -31,9 +31,21 @@ const RedCardIcon = () => (
 
 export default function PostCard({ post, isPremiumUser }: PostCardProps) {
   const { t } = useLanguage();
+  const [animatingCard, setAnimatingCard] = useState<'yellow' | 'red' | null>(null);
+
+  const handleCardClick = (cardType: 'yellow' | 'red') => {
+    if (animatingCard) return;
+
+    setAnimatingCard(cardType);
+    
+    setTimeout(() => {
+      setAnimatingCard(null);
+    }, 1200);
+  };
+
 
   return (
-    <Card className={cn("w-full overflow-hidden transition-colors")}>
+    <Card className={cn("w-full transition-colors")}>
       <CardContent className="p-4 pb-4">
         <div className="flex items-start gap-3">
           <Avatar className="h-12 w-12">
@@ -86,11 +98,11 @@ export default function PostCard({ post, isPremiumUser }: PostCardProps) {
                     <ThumbsUp className="h-5 w-5" />
                     <span>{post.stats.likes}</span>
                 </Button>
-                <Button variant="ghost" size="sm" className="gap-1 px-2 text-yellow-400 hover:text-yellow-500">
+                <Button variant="ghost" size="sm" className="gap-1 px-2 text-yellow-400 hover:text-yellow-500" onClick={() => handleCardClick('yellow')}>
                     <YellowCardIcon />
                     <span>{post.stats.yellowCards}</span>
                 </Button>
-                <Button variant="ghost" size="sm" className="gap-1 px-2 text-red-500 hover:text-red-600">
+                <Button variant="ghost" size="sm" className="gap-1 px-2 text-red-500 hover:text-red-600" onClick={() => handleCardClick('red')}>
                     <RedCardIcon />
                     <span>{post.stats.redCards}</span>
                 </Button>
@@ -112,6 +124,14 @@ export default function PostCard({ post, isPremiumUser }: PostCardProps) {
             </div>
         </div>
       </CardContent>
+      {animatingCard && (
+        <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/50 animate-fade-in-out-fast">
+          <div className="animate-scale-up-down-fast">
+            {animatingCard === 'yellow' && <YellowCardIcon className="!h-64 !w-auto text-yellow-400" />}
+            {animatingCard === 'red' && <RedCardIcon className="!h-64 !w-auto text-red-500" />}
+          </div>
+        </div>
+      )}
     </Card>
   );
 }
