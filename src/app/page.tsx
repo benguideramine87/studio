@@ -90,7 +90,7 @@ export default function HomePage() {
     touchStartY.current = 0;
   };
 
-  const activeTabTriggerStyle = "rounded-none text-black dark:text-neutral-400 data-[state=active]:border-b-2 data-[state=active]:border-primary data-[state=active]:font-bold data-[state=active]:text-primary data-[state=active]:shadow-none data-[state=active]:text-base";
+  const activeTabTriggerStyle = "rounded-none text-muted-foreground data-[state=active]:bg-card data-[state=active]:border-b-2 data-[state=active]:border-primary data-[state=active]:font-bold data-[state=active]:text-primary data-[state=active]:shadow-none data-[state=active]:text-base";
 
   return (
     <AppShell>
