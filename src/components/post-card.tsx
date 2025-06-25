@@ -97,7 +97,7 @@ export default function PostCard({ post, isPremiumUser }: PostCardProps) {
             <div className="flex items-center">
                 <Button variant="ghost" size="sm" className="gap-1 px-2 text-primary hover:text-primary/90">
                     <ThumbsUp className="h-5 w-5" />
-                    <span>{post.stats.likes}</span>
+                    <span className="text-muted-foreground">{post.stats.likes}</span>
                 </Button>
                 <Button variant="ghost" size="sm" className="gap-1 px-2 text-yellow-400 hover:text-yellow-500" onClick={() => handleCardClick('yellow')}>
                     <YellowCardIcon />
