@@ -19,7 +19,7 @@ export default function BottomNav({ className }: { className?: string }) {
 
   return (
     <nav className={cn(
-      "fixed bottom-0 z-10 w-full border-t bg-background/80 backdrop-blur-md",
+      "fixed bottom-0 z-10 w-full border-t bg-background",
       className
     )}>
       <div className="mx-auto flex h-16 max-w-md items-center justify-around px-4">
