@@ -100,7 +100,7 @@ export default function HomePage() {
         onTouchEnd={onTouchEnd}
       >
         <Tabs value={activeTab} onValueChange={setActiveTab} className="w-full">
-          <TabsList className="sticky top-[calc(theme(spacing.14)+var(--header-offset,0px))] z-[9] grid w-full grid-cols-2 rounded-none border-b bg-background transition-all duration-300 ease-in-out">
+          <TabsList className="sticky top-[calc(theme(spacing.14)+var(--header-offset,0px))] z-[9] grid w-full grid-cols-2 rounded-none border-b bg-card transition-all duration-300 ease-in-out">
             <TabsTrigger value="all" className={activeTabTriggerStyle}>{t('all')}</TabsTrigger>
             <TabsTrigger value="my-city" className={activeTabTriggerStyle}>{t('my_city')}</TabsTrigger>
           </TabsList>

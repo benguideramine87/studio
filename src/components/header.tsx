@@ -121,7 +121,7 @@ export default function Header({ className }: { className?: string }) {
 
   return (
     <header className={cn(
-      "sticky top-0 z-10 flex h-14 items-center justify-between border-b bg-background px-4",
+      "sticky top-0 z-10 flex h-14 items-center justify-between border-b bg-card px-4",
       className
     )}>
       <div className="flex items-center gap-2">
