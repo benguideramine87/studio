@@ -113,7 +113,9 @@ const translations: Record<string, Record<Language, string>> = {
     'settings_page_wip': { arabic: 'صفحة الإعدادات قيد الإنشاء.', english: 'Settings page is under construction.', french: 'La page des paramètres est en construction.' },
 
     // Post Card
-    'done': { arabic: 'تم', english: 'Done', french: 'Terminé' },
+    'problem_solved': { arabic: 'تم حل المشكلة', english: 'Problem Solved', french: 'Problème résolu' },
+    'problem_not_solved': { arabic: 'لم يتم حل المشكلة', english: 'Problem Not Solved', french: 'Problème non résolu' },
+    'officials_only_toast': { arabic: 'خاص بالجهات المسؤولة', english: 'For responsible authorities only', french: 'Pour les autorités responsables uniquement' },
     'report_post': { arabic: 'الإبلاغ عن المنشور', english: 'Report Post', french: 'Signaler la publication' },
     'follow_user': { arabic: 'متابعة المستخدم', english: 'Follow User', french: 'Suivre l\'utilisateur' },
     'unfollow_user': { arabic: 'إلغاء متابعة المستخدم', english: 'Unfollow User', french: 'Ne plus suivre l\'utilisateur' },

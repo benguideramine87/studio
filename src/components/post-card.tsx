@@ -17,6 +17,7 @@ import {
   DropdownMenuSeparator,
   DropdownMenuTrigger,
 } from "@/components/ui/dropdown-menu";
+import { useToast } from "@/hooks/use-toast";
 
 interface PostCardProps {
   post: Post;
@@ -38,7 +39,9 @@ const RedCardIcon = ({ className }: { className?: string }) => (
 
 export default function PostCard({ post, isPremiumUser }: PostCardProps) {
   const { t } = useLanguage();
+  const { toast } = useToast();
   const [animatingCard, setAnimatingCard] = useState<'yellow' | 'red' | null>(null);
+  const [isDone, setIsDone] = useState(post.isDone);
 
   const handleCardClick = (cardType: 'yellow' | 'red') => {
     if (animatingCard) return;
@@ -46,6 +49,16 @@ export default function PostCard({ post, isPremiumUser }: PostCardProps) {
     setTimeout(() => {
       setAnimatingCard(null);
     }, 1200);
+  };
+  
+  const handleDoneClick = () => {
+    if (isPremiumUser) {
+        setIsDone(prev => !prev);
+    } else {
+        toast({
+            description: t('officials_only_toast'),
+        });
+    }
   };
 
 
@@ -77,7 +90,7 @@ export default function PostCard({ post, isPremiumUser }: PostCardProps) {
                     </Button>
                   </DropdownMenuTrigger>
                   <DropdownMenuContent align="end">
-                    <DropdownMenuItem>
+                     <DropdownMenuItem>
                         <UserPlus className="mr-2 h-4 w-4" />
                         <span>{t('follow_user')}</span>
                     </DropdownMenuItem>
@@ -94,10 +107,21 @@ export default function PostCard({ post, isPremiumUser }: PostCardProps) {
                 </DropdownMenu>
             </div>
 
-            {post.type === 'problem' && (post.location || post.isDone) && (
+            {post.type === 'problem' && (
               <div className="mt-2 flex gap-2 flex-wrap items-center">
                  {post.location && <Badge variant="secondary">{post.location}</Badge>}
-                 {post.isDone && <Badge className="border-transparent bg-green-600 text-primary-foreground hover:bg-green-600/80">{t('done')}</Badge>}
+                 <Badge
+                    onClick={handleDoneClick}
+                    variant={isDone ? 'default' : 'outline'}
+                    className={cn(
+                        "cursor-pointer transition-colors",
+                        isDone 
+                            ? "border-transparent bg-green-600 text-primary-foreground hover:bg-green-600/80"
+                            : "text-muted-foreground border-muted-foreground/50 hover:bg-muted/10"
+                    )}
+                 >
+                    {isDone ? t('problem_solved') : t('problem_not_solved')}
+                 </Badge>
               </div>
             )}
             
