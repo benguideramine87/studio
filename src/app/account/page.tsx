@@ -86,7 +86,7 @@ export default function AccountPage() {
             <TabsContent value="posts" className="mt-4">
               <div className="flex flex-col gap-4">
                 {userPosts.length > 0 ? (
-                  userPosts.map(post => <PostCard key={post.id} post={post} isPremiumUser={user.isPremium} />)
+                  userPosts.map(post => <PostCard key={post.id} post={post} currentUser={user} />)
                 ) : (
                   <p className="text-center text-muted-foreground py-8">{t('no_posts_yet')}</p>
                 )}

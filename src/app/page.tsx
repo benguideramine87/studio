@@ -5,12 +5,12 @@ import AppShell from "@/components/app-shell";
 import PostCard from "@/components/post-card";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { mockPosts, mockUser } from "@/lib/mock-data";
-import type { Post } from "@/lib/types";
+import type { Post, User } from "@/lib/types";
 import Link from "next/link";
 import { Button } from "@/components/ui/button";
 import { useLanguage } from "@/context/language-context";
 
-function PostFeed({ posts }: { posts: Post[] }) {
+function PostFeed({ posts, currentUser }: { posts: Post[], currentUser: User }) {
   const { t } = useLanguage();
   // A simple simulation of a logged-in user.
   // In a real app, this would come from an auth context.
@@ -35,7 +35,7 @@ function PostFeed({ posts }: { posts: Post[] }) {
   return (
     <div className="flex flex-col">
       {posts.map((post) => (
-        <PostCard key={post.id} post={post} isPremiumUser={mockUser.isPremium} />
+        <PostCard key={post.id} post={post} currentUser={currentUser} />
       ))}
     </div>
   );
@@ -105,10 +105,10 @@ export default function HomePage() {
             <TabsTrigger value="my-city" className={activeTabTriggerStyle}>{t('my_city')}</TabsTrigger>
           </TabsList>
           <TabsContent value="all">
-            <PostFeed posts={allPosts} />
+            <PostFeed posts={allPosts} currentUser={mockUser} />
           </TabsContent>
           <TabsContent value="my-city">
-            <PostFeed posts={cityPosts} />
+            <PostFeed posts={cityPosts} currentUser={mockUser} />
           </TabsContent>
         </Tabs>
       </div>

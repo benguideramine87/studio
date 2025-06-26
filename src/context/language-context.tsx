@@ -119,6 +119,7 @@ const translations: Record<string, Record<Language, string>> = {
     'report_post': { arabic: 'الإبلاغ عن المنشور', english: 'Report Post', french: 'Signaler la publication' },
     'follow_user': { arabic: 'متابعة المستخدم', english: 'Follow User', french: 'Suivre l\'utilisateur' },
     'unfollow_user': { arabic: 'إلغاء متابعة المستخدم', english: 'Unfollow User', french: 'Ne plus suivre l\'utilisateur' },
+    'by': { arabic: 'بواسطة', english: 'by', french: 'par' },
 };
 
 const LanguageContext = createContext<LanguageContextType | undefined>(undefined);

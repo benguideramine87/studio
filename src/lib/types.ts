@@ -18,6 +18,7 @@ export type Post = {
   problemType?: 'infrastructure' | 'health' | 'municipal' | 'administrative';
   location?: string;
   isDone?: boolean;
+  solvedBy?: string;
   stats: {
     likes: number;
     yellowCards: number;

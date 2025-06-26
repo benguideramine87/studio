@@ -45,6 +45,7 @@ export const mockPosts: Post[] = [
     problemType: 'infrastructure',
     location: 'الرياض, السعودية',
     isDone: true,
+    solvedBy: 'بلدية الرياض',
     stats: {
       likes: 25,
       yellowCards: 115,

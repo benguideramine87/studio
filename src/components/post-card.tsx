@@ -1,9 +1,10 @@
+
 "use client";
 
 import Image from "next/image";
 import { useState } from "react";
 import { MessageCircle, MoreHorizontal, CheckCircle2, ThumbsUp, Share2, Flag, UserMinus, UserPlus } from "lucide-react";
-import type { Post } from "@/lib/types";
+import type { Post, User } from "@/lib/types";
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
@@ -21,7 +22,7 @@ import { useToast } from "@/hooks/use-toast";
 
 interface PostCardProps {
   post: Post;
-  isPremiumUser: boolean;
+  currentUser: User;
 }
 
 const YellowCardIcon = ({ className }: { className?: string }) => (
@@ -37,11 +38,12 @@ const RedCardIcon = ({ className }: { className?: string }) => (
 );
 
 
-export default function PostCard({ post, isPremiumUser }: PostCardProps) {
+export default function PostCard({ post, currentUser }: PostCardProps) {
   const { t } = useLanguage();
   const { toast } = useToast();
   const [animatingCard, setAnimatingCard] = useState<'yellow' | 'red' | null>(null);
   const [isDone, setIsDone] = useState(post.isDone);
+  const [solvedBy, setSolvedBy] = useState(post.solvedBy);
 
   const handleCardClick = (cardType: 'yellow' | 'red') => {
     if (animatingCard) return;
@@ -52,8 +54,11 @@ export default function PostCard({ post, isPremiumUser }: PostCardProps) {
   };
   
   const handleDoneClick = () => {
-    if (isPremiumUser) {
-        setIsDone(prev => !prev);
+    if (currentUser.isPremium) {
+        if (!isDone) {
+            setIsDone(true);
+            setSolvedBy(currentUser.name);
+        }
     } else {
         toast({
             description: t('officials_only_toast'),
@@ -71,17 +76,19 @@ export default function PostCard({ post, isPremiumUser }: PostCardProps) {
             <AvatarFallback>{post.user.name.charAt(0)}</AvatarFallback>
           </Avatar>
           <div className="flex-1 min-w-0">
-            <div className="flex items-start justify-between">
+            <div className="flex items-center justify-between">
                 <div className="flex items-center gap-2 min-w-0">
                     <span className="font-bold text-base truncate">{post.user.name}</span>
-                    {post.user.isPremium && <CheckCircle2 className="h-4 w-4 text-primary flex-shrink-0" />}
-                    <span className="text-muted-foreground flex-shrink-0">· {post.createdAt}</span>
-                     {post.type === 'problem' && post.problemType && (
-                        <Badge variant="outline" className="flex-shrink-0 text-destructive border-destructive">{`${t('problem')} ${t(post.problemType as any)}`}</Badge>
-                    )}
-                    {post.type === 'news' && (
-                        <Badge variant="outline" className="flex-shrink-0 text-primary border-primary">{t('news')}</Badge>
-                    )}
+                    <div className="flex items-center gap-2 flex-shrink-0">
+                        {post.user.isPremium && <CheckCircle2 className="h-4 w-4 text-primary" />}
+                        <span className="text-muted-foreground">· {post.createdAt}</span>
+                         {post.type === 'problem' && post.problemType && (
+                            <Badge variant="outline" className="whitespace-nowrap text-destructive border-destructive">{`${t('problem')} ${t(post.problemType as any)}`}</Badge>
+                        )}
+                        {post.type === 'news' && (
+                            <Badge variant="outline" className="whitespace-nowrap text-primary border-primary">{t('news')}</Badge>
+                        )}
+                    </div>
                 </div>
                 <DropdownMenu>
                   <DropdownMenuTrigger asChild>
@@ -110,18 +117,23 @@ export default function PostCard({ post, isPremiumUser }: PostCardProps) {
             {post.type === 'problem' && (
               <div className="mt-2 flex gap-2 flex-wrap items-center">
                  {post.location && <Badge variant="secondary">{post.location}</Badge>}
-                 <Badge
-                    onClick={handleDoneClick}
-                    variant={isDone ? 'default' : 'outline'}
-                    className={cn(
-                        "cursor-pointer transition-colors",
-                        isDone 
-                            ? "border-transparent bg-green-600 text-primary-foreground hover:bg-green-600/80"
-                            : "text-muted-foreground border-muted-foreground/50 hover:bg-muted/10"
-                    )}
-                 >
-                    {isDone ? t('problem_solved') : t('problem_not_solved')}
-                 </Badge>
+                 
+                 {isDone ? (
+                    <Badge variant='default' className="border-transparent bg-green-600 text-primary-foreground hover:bg-green-600/80 cursor-default">
+                        {t('problem_solved')} {solvedBy && `${t('by')} ${solvedBy}`}
+                    </Badge>
+                 ) : (
+                    <Badge
+                        onClick={handleDoneClick}
+                        variant={'outline'}
+                        className={cn(
+                            "cursor-pointer transition-colors",
+                            "text-muted-foreground border-muted-foreground/50 hover:bg-muted/10"
+                        )}
+                    >
+                        {t('problem_not_solved')}
+                    </Badge>
+                 )}
               </div>
             )}
             
