@@ -52,7 +52,7 @@ export const mockPosts: Post[] = [
       comments: 34,
       shares: 12,
     },
-    createdAt: '2h ago',
+    createdAt: '2h',
   },
   {
     id: 'post-2',
@@ -67,7 +67,7 @@ export const mockPosts: Post[] = [
       comments: 50,
       shares: 25,
     },
-    createdAt: '1h ago',
+    createdAt: '1h',
   },
   {
     id: 'post-3',
@@ -86,7 +86,7 @@ export const mockPosts: Post[] = [
       comments: 19,
       shares: 5,
     },
-    createdAt: '5h ago',
+    createdAt: '5h',
   },
     {
     id: 'post-4',
@@ -103,6 +103,6 @@ export const mockPosts: Post[] = [
       comments: 78,
       shares: 30,
     },
-    createdAt: '8h ago',
+    createdAt: '8h',
   },
 ];
