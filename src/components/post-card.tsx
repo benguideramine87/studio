@@ -57,8 +57,11 @@ export default function PostCard({ post, isPremiumUser }: PostCardProps) {
                     <span className="font-bold text-base truncate">{post.user.name}</span>
                     {post.user.isPremium && <CheckCircle2 className="h-4 w-4 text-primary flex-shrink-0" />}
                     <span className="text-muted-foreground flex-shrink-0">· {post.createdAt}</span>
-                     {post.type === 'problem' && post.problemType && (
+                    {post.type === 'problem' && post.problemType && (
                         <Badge variant="destructive" className="flex-shrink-0">{`${t('problem')} ${t(post.problemType as any)}`}</Badge>
+                    )}
+                    {post.type === 'news' && (
+                        <Badge variant="outline" className="flex-shrink-0 text-primary border-primary">{t('news')}</Badge>
                     )}
                 </div>
                 <Button variant="ghost" size="icon" className="h-8 w-8 flex-shrink-0">
@@ -115,7 +118,6 @@ export default function PostCard({ post, isPremiumUser }: PostCardProps) {
                 </Button>
                 <Button variant="ghost" size="sm" className="gap-1 px-2">
                     <Share2 className="h-5 w-5" />
-                    <span>{post.stats.shares}</span>
                 </Button>
             </div>
         </div>
