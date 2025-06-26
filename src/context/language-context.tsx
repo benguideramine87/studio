@@ -114,6 +114,10 @@ const translations: Record<string, Record<Language, string>> = {
 
     // Post Card
     'done': { arabic: 'تم', english: 'Done', french: 'Terminé' },
+    'report_post': { arabic: 'الإبلاغ عن المنشور', english: 'Report Post', french: 'Signaler la publication' },
+    'mute_user': { arabic: 'كتم صوت المستخدم', english: 'Mute User', french: 'Masquer l\'utilisateur' },
+    'unfollow_user': { arabic: 'إلغاء متابعة المستخدم', english: 'Unfollow User', french: 'Ne plus suivre l\'utilisateur' },
+    'add_to_list': { arabic: 'إضافة/إزالة من القوائم', english: 'Add/remove from Lists', french: 'Ajouter/retirer des listes' },
 };
 
 const LanguageContext = createContext<LanguageContextType | undefined>(undefined);

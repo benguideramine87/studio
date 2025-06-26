@@ -1,8 +1,9 @@
+
 "use client";
 
 import Image from "next/image";
 import { useState } from "react";
-import { MessageCircle, MoreHorizontal, CheckCircle2, ThumbsUp, Share2 } from "lucide-react";
+import { MessageCircle, MoreHorizontal, CheckCircle2, ThumbsUp, Share2, Flag, UserX, UserMinus, ListPlus } from "lucide-react";
 import type { Post } from "@/lib/types";
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
 import { Button } from "@/components/ui/button";
@@ -10,6 +11,13 @@ import { Card, CardContent } from "@/components/ui/card";
 import { cn } from "@/lib/utils";
 import { Badge } from "./ui/badge";
 import { useLanguage } from "@/context/language-context";
+import {
+  DropdownMenu,
+  DropdownMenuContent,
+  DropdownMenuItem,
+  DropdownMenuSeparator,
+  DropdownMenuTrigger,
+} from "@/components/ui/dropdown-menu";
 
 interface PostCardProps {
   post: Post;
@@ -63,9 +71,32 @@ export default function PostCard({ post, isPremiumUser }: PostCardProps) {
                         <Badge variant="outline" className="flex-shrink-0 text-primary border-primary">{t('news')}</Badge>
                     )}
                 </div>
-                <Button variant="ghost" size="icon" className="h-8 w-8 flex-shrink-0">
-                    <MoreHorizontal className="h-4 w-4" />
-                </Button>
+                <DropdownMenu>
+                  <DropdownMenuTrigger asChild>
+                    <Button variant="ghost" size="icon" className="h-8 w-8 flex-shrink-0">
+                        <MoreHorizontal className="h-4 w-4" />
+                    </Button>
+                  </DropdownMenuTrigger>
+                  <DropdownMenuContent align="end">
+                    <DropdownMenuItem>
+                        <Flag className="mr-2 h-4 w-4" />
+                        <span>{t('report_post')}</span>
+                    </DropdownMenuItem>
+                    <DropdownMenuItem>
+                        <UserMinus className="mr-2 h-4 w-4" />
+                        <span>{t('unfollow_user')}</span>
+                    </DropdownMenuItem>
+                    <DropdownMenuItem>
+                        <UserX className="mr-2 h-4 w-4" />
+                        <span>{t('mute_user')}</span>
+                    </DropdownMenuItem>
+                    <DropdownMenuSeparator />
+                    <DropdownMenuItem>
+                        <ListPlus className="mr-2 h-4 w-4" />
+                        <span>{t('add_to_list')}</span>
+                    </DropdownMenuItem>
+                  </DropdownMenuContent>
+                </DropdownMenu>
             </div>
 
             {post.type === 'problem' && (post.location || post.isDone) && (
