@@ -120,6 +120,16 @@ const translations: Record<string, Record<Language, string>> = {
     'follow_user': { arabic: 'متابعة المستخدم', english: 'Follow User', french: 'Suivre l\'utilisateur' },
     'unfollow_user': { arabic: 'إلغاء متابعة المستخدم', english: 'Unfollow User', french: 'Ne plus suivre l\'utilisateur' },
     'by': { arabic: 'بواسطة', english: 'by', french: 'par' },
+
+    // Stats Page
+    'statistics': { arabic: 'الإحصائيات', english: 'Statistics', french: 'Statistiques' },
+    'statistics_for_city': { arabic: 'إحصائيات مدينة {0}', english: 'Statistics for {0}', french: 'Statistiques pour {0}' },
+    'search_by_city': { arabic: 'البحث عن مدينة أخرى...', english: 'Search for another city...', french: 'Rechercher une autre ville...' },
+    'total_reports': { arabic: 'إجمالي البلاغات', english: 'Total Reports', french: 'Total des signalements' },
+    'solved_reports': { arabic: 'تم حلها', english: 'Solved', french: 'Résolu' },
+    'pending_reports': { arabic: 'قيد المتابعة', english: 'Pending', french: 'En attente' },
+    'problems_by_type': { arabic: 'المشاكل حسب النوع', english: 'Problems by Type', french: 'Problèmes par type' },
+    'problems_by_type_desc': { arabic: 'توزيع المشاكل المبلغ عنها حسب النوع في المدينة المحددة.', english: 'Distribution of reported problems by type in the selected city.', french: 'Répartition des problèmes signalés par type dans la ville sélectionnée.' },
 };
 
 const LanguageContext = createContext<LanguageContextType | undefined>(undefined);

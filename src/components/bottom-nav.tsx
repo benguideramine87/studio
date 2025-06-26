@@ -1,8 +1,9 @@
+
 "use client";
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { Home, PlusSquare, User } from "lucide-react";
+import { Home, PlusSquare, User, BarChart3 } from "lucide-react";
 import { cn } from "@/lib/utils";
 import type { NavItem } from "@/lib/types";
 import { useLanguage } from "@/context/language-context";
@@ -13,6 +14,7 @@ export default function BottomNav({ className }: { className?: string }) {
 
   const navItems: NavItem[] = [
     { href: "/", label: t("home"), icon: Home },
+    { href: "/stats", label: t("statistics"), icon: BarChart3 },
     { href: "/new", label: t("add_post"), icon: PlusSquare },
     { href: "/account", label: t("my_account"), icon: User },
   ];
@@ -31,13 +33,14 @@ export default function BottomNav({ className }: { className?: string }) {
               href={item.href}
               aria-label={item.label}
               className={cn(
-                "flex flex-col items-center rounded-md p-3 text-sm font-medium transition-colors",
+                "flex flex-col items-center gap-1 rounded-md p-2 text-xs font-medium transition-colors sm:p-3 sm:text-sm",
                 isActive
                   ? "text-primary"
                   : "text-black/60 dark:text-neutral-400"
               )}
             >
-              <item.icon className="h-7 w-7" />
+              <item.icon className="h-6 w-6 sm:h-7 sm:w-7" />
+              <span>{item.label}</span>
             </Link>
           );
         })}

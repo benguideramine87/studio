@@ -15,7 +15,7 @@ interface AppShellProps {
 export default function AppShell({ children }: AppShellProps) {
   const pathname = usePathname();
   const showHeader = pathname !== '/account';
-  const showBottomNav = ['/', '/new', '/account', '/notifications'].includes(pathname);
+  const showBottomNav = ['/', '/new', '/account', '/notifications', '/stats'].includes(pathname);
 
   // Simple auth check simulation
   const isLoggedIn = true; 
