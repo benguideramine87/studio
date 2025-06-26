@@ -138,15 +138,16 @@ export default function PostCard({ post, currentUser }: PostCardProps) {
               </div>
             )}
             
-            <p className="mt-2 whitespace-pre-wrap text-foreground">
-              {post.type === 'problem' && post.problemType ? (
-                <>
-                  <span className="font-bold">{t(post.problemType as any)}:</span> {post.content}
-                </>
-              ) : (
-                post.content
-              )}
-            </p>
+            <div className="mt-2">
+                {post.type === 'problem' && post.problemType && (
+                    <p className="font-bold text-foreground">
+                        {t('problem')} {t(post.problemType as any)}
+                    </p>
+                )}
+                <p className="whitespace-pre-wrap text-foreground">
+                    {post.content}
+                </p>
+            </div>
           </div>
         </div>
       </CardContent>
