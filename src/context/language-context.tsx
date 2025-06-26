@@ -28,7 +28,6 @@ const translations: Record<string, Record<Language, string>> = {
     'search_advanced': { arabic: 'بحث متقدم', english: 'Advanced Search', french: 'Recherche Avancée' },
     'country': { arabic: 'الدولة', english: 'Country', french: 'Pays' },
     'city': { arabic: 'المدينة', english: 'City', french: 'Ville' },
-    'problem_type': { arabic: 'نوع البلاغ', english: 'Report Type', french: 'Type de signalement' },
     'report_type': { arabic: 'نوع البلاغ', english: 'Report Type', french: 'Type de signalement' },
     'keywords': { arabic: 'كلمات مفتاحية', english: 'Keywords', french: 'Mots-clés' },
     'search': { arabic: 'بحث', english: 'Search', french: 'Rechercher' },
@@ -90,9 +89,9 @@ const translations: Record<string, Record<Language, string>> = {
     'content_min_length': { arabic: 'الرجاء كتابة وصف لا يقل عن {0} أحرف.', english: 'Please enter a description of at least {0} characters.', french: 'Veuillez saisir une description d\'au moins {0} caractères.' },
     'choose_problem_type': { arabic: 'اختر نوع البلاغ', english: 'Choose report type', french: 'Choisissez le type de signalement' },
     'infrastructure': { arabic: 'بنية تحتية', english: 'Infrastructure', french: 'Infrastructure' },
-    'health': { arabic: 'صحية', english: 'Health', french: 'Santé' },
-    'municipal': { arabic: 'بلدية', english: 'Municipal', french: 'Municipale' },
-    'administrative': { arabic: 'ادارية', english: 'Administrative', french: 'Administrative' },
+    'health': { arabic: 'صحي', english: 'Health', french: 'Santé' },
+    'municipal': { arabic: 'بلدي', english: 'Municipal', french: 'Municipale' },
+    'administrative': { arabic: 'اداري', english: 'Administrative', french: 'Administrative' },
     'problem_type_required_err': { arabic: 'نوع البلاغ إجباري.', english: 'Report type is required.', french: 'Le type de signalement est requis.' },
     'location_field': { arabic: 'الموقع', english: 'Location', french: 'Emplacement' },
     'required': { arabic: 'مطلوب', english: 'Required', french: 'Requis' },
@@ -114,7 +113,7 @@ const translations: Record<string, Record<Language, string>> = {
 
     // Post Card
     'problem_solved': { arabic: 'تم حل البلاغ', english: 'Report Resolved', french: 'Signalement Résolu' },
-    'problem_not_solved': { arabic: 'اضغط هنا إذا تم حل البلاغ', english: 'Click here if report is resolved', french: 'Cliquez ici si le signalement est résolu' },
+    'problem_not_solved': { arabic: 'اضغط هنا إذا تم حل المشكلة', english: 'Click here if report is resolved', french: 'Cliquez ici si le signalement est résolu' },
     'officials_only_toast': { arabic: 'خاص بالجهات المسؤولة', english: 'For responsible authorities only', french: 'Pour les autorités responsables uniquement' },
     'report_post': { arabic: 'الإبلاغ عن المنشور', english: 'Report Post', french: 'Signaler la publication' },
     'follow_user': { arabic: 'متابعة المستخدم', english: 'Follow User', french: 'Suivre l\'utilisateur' },
@@ -126,11 +125,15 @@ const translations: Record<string, Record<Language, string>> = {
     'statistics_for_city': { arabic: 'إحصائيات مدينة {0}', english: 'Statistics for {0}', french: 'Statistiques pour {0}' },
     'search_by_city': { arabic: 'البحث عن مدينة أخرى...', english: 'Search for another city...', french: 'Rechercher une autre ville...' },
     'total_reports': { arabic: 'إجمالي البلاغات', english: 'Total Reports', french: 'Total des signalements' },
-    'solved_reports': { arabic: 'تم حلها', english: 'Solved', french: 'Résolu' },
-    'pending_reports': { arabic: 'قيد المتابعة', english: 'Pending', french: 'En attente' },
+    'solved_reports': { arabic: 'تم حلها', english: 'Solved', french: 'Résolus' },
+    'pending_reports': { arabic: 'قيد الانتظار', english: 'Pending', french: 'En attente' },
     'problems_by_type': { arabic: 'البلاغات حسب النوع', english: 'Reports by Type', french: 'Signalements par type' },
     'problems_by_type_desc': { arabic: 'توزيع البلاغات حسب النوع في المدينة المحددة.', english: 'Distribution of reports by type in the selected city.', french: 'Répartition des signalements par type dans la ville sélectionnée.' },
     'reports_of_type': { arabic: 'بلاغات {0}', english: '{0} Reports', french: 'Signalements {0}' },
+    'table_type': { arabic: 'النوع', english: 'Type', french: 'Type' },
+    'table_total': { arabic: 'الإجمالي', english: 'Total', french: 'Total' },
+    'table_solved': { arabic: 'تم حلها', english: 'Solved', french: 'Résolus' },
+    'table_pending': { arabic: 'قيد الانتظار', english: 'Pending', french: 'En attente' },
 };
 
 const LanguageContext = createContext<LanguageContextType | undefined>(undefined);

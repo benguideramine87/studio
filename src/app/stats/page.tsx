@@ -8,6 +8,8 @@ import { BarChart3, Search, TrendingUp, CheckCircle, Clock } from "lucide-react"
 import { Input } from "@/components/ui/input";
 import { Button } from "@/components/ui/button";
 import { mockPosts } from "@/lib/mock-data";
+import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/components/ui/table";
+import type { Post } from "@/lib/types";
 
 const totalReports = mockPosts.filter(p => p.type === 'problem').length;
 const solvedReports = mockPosts.filter(p => p.type === 'problem' && p.isDone).length;
@@ -17,12 +19,14 @@ const pendingReports = totalReports - solvedReports;
 export default function StatsPage() {
   const { t, direction } = useLanguage();
 
-  const problemTypeChartData = [
-      { type: t('infrastructure'), count: mockPosts.filter(p => p.problemType === 'infrastructure').length },
-      { type: t('municipal'), count: mockPosts.filter(p => p.problemType === 'municipal').length },
-      { type: t('health'), count: mockPosts.filter(p => p.problemType === 'health').length },
-      { type: t('administrative'), count: mockPosts.filter(p => p.problemType === 'administrative').length },
-  ];
+  const problemTypes: Exclude<Post['problemType'], undefined>[] = ['infrastructure', 'municipal', 'health', 'administrative'];
+
+  const problemTypeStats = problemTypes.map(type => {
+      const total = mockPosts.filter(p => p.problemType === type).length;
+      const solved = mockPosts.filter(p => p.problemType === type && p.isDone).length;
+      const pending = total - solved;
+      return { type, total, solved, pending };
+  });
 
   return (
     <AppShell>
@@ -81,14 +85,26 @@ export default function StatsPage() {
                     <CardDescription>{t('problems_by_type_desc')}</CardDescription>
                 </CardHeader>
                 <CardContent className="pt-2">
-                    <div className="space-y-4">
-                        {problemTypeChartData.map((item) => (
-                            <div key={item.type} className="flex items-center justify-between">
-                                <p className="text-muted-foreground">{t('reports_of_type', item.type)}</p>
-                                <p className="font-bold text-lg">{item.count}</p>
-                            </div>
-                        ))}
-                    </div>
+                    <Table>
+                        <TableHeader>
+                            <TableRow>
+                                <TableHead>{t('table_type')}</TableHead>
+                                <TableHead className="text-center">{t('table_total')}</TableHead>
+                                <TableHead className="text-center">{t('table_solved')}</TableHead>
+                                <TableHead className="text-center">{t('table_pending')}</TableHead>
+                            </TableRow>
+                        </TableHeader>
+                        <TableBody>
+                            {problemTypeStats.map((item) => (
+                                <TableRow key={item.type}>
+                                    <TableCell className="font-medium">{t(item.type)}</TableCell>
+                                    <TableCell className="text-center font-semibold">{item.total}</TableCell>
+                                    <TableCell className="text-center font-semibold text-green-600">{item.solved}</TableCell>
+                                    <TableCell className="text-center font-semibold text-yellow-600">{item.pending}</TableCell>
+                                </TableRow>
+                            ))}
+                        </TableBody>
+                    </Table>
                 </CardContent>
             </Card>
         </div>
