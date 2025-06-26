@@ -129,7 +129,7 @@ export default function PostCard({ post, currentUser }: PostCardProps) {
                         variant={'outline'}
                         className={cn(
                             "cursor-pointer transition-colors",
-                            "text-muted-foreground border-muted-foreground/50 hover:bg-muted/10"
+                            "border-gray-400 text-gray-500 dark:border-gray-600 dark:text-gray-400 hover:bg-muted/10"
                         )}
                     >
                         {t('problem_not_solved')}
@@ -138,7 +138,7 @@ export default function PostCard({ post, currentUser }: PostCardProps) {
               </div>
             )}
             
-            <div className="mt-2">
+            <div className="mt-2 text-start">
                 {post.type === 'problem' && post.problemType && (
                     <p className="font-bold text-foreground">
                         {t('problem')} {t(post.problemType as any)}
