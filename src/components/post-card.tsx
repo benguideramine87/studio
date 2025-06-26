@@ -117,6 +117,7 @@ export default function PostCard({ post, isPremiumUser }: PostCardProps) {
                 </Button>
                 <Button variant="ghost" size="sm" className="gap-1 px-2">
                     <Share2 className="h-5 w-5" />
+                    <span className="text-muted-foreground">{post.stats.shares}</span>
                 </Button>
             </div>
         </div>
