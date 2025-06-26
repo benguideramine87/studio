@@ -36,9 +36,7 @@ export default function PostCard({ post, isPremiumUser }: PostCardProps) {
 
   const handleCardClick = (cardType: 'yellow' | 'red') => {
     if (animatingCard) return;
-
     setAnimatingCard(cardType);
-    
     setTimeout(() => {
       setAnimatingCard(null);
     }, 1200);
@@ -46,7 +44,7 @@ export default function PostCard({ post, isPremiumUser }: PostCardProps) {
 
 
   return (
-    <Card className={cn("rounded-none border-x-0 border-t-0 border-b transition-colors")}>
+    <Card className="rounded-none border-x-0 border-t-0 border-b transition-colors">
       <CardContent className="p-4 pb-4">
         <div className="flex items-start gap-3">
           <Avatar className="h-12 w-12">
@@ -55,19 +53,21 @@ export default function PostCard({ post, isPremiumUser }: PostCardProps) {
           </Avatar>
           <div className="flex-1 min-w-0">
             <div className="flex items-start justify-between">
-              <div className="flex items-center gap-2 flex-wrap min-w-0">
-                <span className="font-bold text-base truncate">{post.user.name}</span>
-                {post.user.isPremium && <CheckCircle2 className="h-4 w-4 text-primary flex-shrink-0" />}
-                <span className="text-muted-foreground flex-shrink-0">· {post.createdAt}</span>
-              </div>
-              <Button variant="ghost" size="icon" className="h-8 w-8 flex-shrink-0">
-                <MoreHorizontal className="h-4 w-4" />
-              </Button>
+                <div className="flex items-center gap-2 flex-wrap min-w-0">
+                    <span className="font-bold text-base truncate">{post.user.name}</span>
+                    {post.user.isPremium && <CheckCircle2 className="h-4 w-4 text-primary flex-shrink-0" />}
+                    <span className="text-muted-foreground flex-shrink-0">· {post.createdAt}</span>
+                     {post.type === 'problem' && post.problemType && (
+                        <Badge variant="destructive" className="flex-shrink-0">{`${t('problem')} ${t(post.problemType as any)}`}</Badge>
+                    )}
+                </div>
+                <Button variant="ghost" size="icon" className="h-8 w-8 flex-shrink-0">
+                    <MoreHorizontal className="h-4 w-4" />
+                </Button>
             </div>
-            
-             {post.type === 'problem' && (
+
+            {post.type === 'problem' && (post.location || post.isDone) && (
               <div className="mt-2 flex gap-2 flex-wrap items-center">
-                 {post.problemType && <Badge variant="destructive">{t(post.problemType as any)}</Badge>}
                  {post.location && <Badge variant="secondary">{post.location}</Badge>}
                  {post.isDone && <Badge className="border-transparent bg-green-600 text-primary-foreground hover:bg-green-600/80">{t('done')}</Badge>}
               </div>
