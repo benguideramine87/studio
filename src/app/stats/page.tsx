@@ -81,7 +81,7 @@ export default function StatsPage() {
                     <CardDescription>{t('reports_overview_desc')}</CardDescription>
                 </CardHeader>
                 <CardContent className="flex-1 pb-0">
-                    <div className="relative flex items-center justify-center p-4">
+                    <div className="flex items-center justify-center p-4">
                          <ChartContainer
                             config={chartConfig}
                             className="mx-auto aspect-square h-[250px]"
@@ -95,8 +95,7 @@ export default function StatsPage() {
                                 data={chartData}
                                 dataKey="value"
                                 nameKey="name"
-                                innerRadius={80}
-                                outerRadius={100}
+                                outerRadius={110}
                                 strokeWidth={2}
                               >
                                 {chartData.map((entry, index) => (
@@ -109,16 +108,9 @@ export default function StatsPage() {
                               </Pie>
                             </PieChart>
                           </ChartContainer>
-                          <div className="absolute flex flex-col items-center justify-center">
-                            <span className="text-lg font-medium text-muted-foreground">
-                              {t('total_reports')}
-                            </span>
-                            <span className="text-4xl font-bold">
-                              {totalReports}
-                            </span>
-                        </div>
                     </div>
-                    <div className="flex items-center justify-center gap-4 p-4 pt-0 text-sm">
+                    <div className="flex flex-wrap items-center justify-center gap-x-6 gap-y-2 p-4 pt-0 text-sm">
+                        <div className="font-semibold text-foreground">{t('total_reports')}: {totalReports}</div>
                         <div className="flex items-center gap-2">
                             <div className="h-2.5 w-2.5 rounded-full bg-[hsl(var(--chart-2))]"></div>
                             <span className="text-muted-foreground">{t('solved_reports')}: {solvedReports}</span>
