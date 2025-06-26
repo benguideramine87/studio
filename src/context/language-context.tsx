@@ -28,7 +28,7 @@ const translations: Record<string, Record<Language, string>> = {
     'search_advanced': { arabic: 'بحث متقدم', english: 'Advanced Search', french: 'Recherche Avancée' },
     'country': { arabic: 'الدولة', english: 'Country', french: 'Pays' },
     'city': { arabic: 'المدينة', english: 'City', french: 'Ville' },
-    'report_type': { arabic: 'نوع التقرير', english: 'Report Type', french: 'Type de rapport' },
+    'report_type': { arabic: 'نوع المشكلة', english: 'Problem Type', french: 'Type de problème' },
     'keywords': { arabic: 'كلمات مفتاحية', english: 'Keywords', french: 'Mots-clés' },
     'search': { arabic: 'بحث', english: 'Search', french: 'Rechercher' },
     'notifications': { arabic: 'الإشعارات', english: 'Notifications', french: 'Notifications' },

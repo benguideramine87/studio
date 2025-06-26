@@ -1,3 +1,4 @@
+
 "use client"
 
 import { useState, useEffect } from "react";
@@ -67,14 +68,14 @@ function SearchDialog() {
               </Label>
                <Select>
                   <SelectTrigger className="col-span-3">
-                    <SelectValue placeholder="اختر نوع" />
+                    <SelectValue placeholder={t('choose_problem_type')} />
                   </SelectTrigger>
                   <SelectContent>
-                    <SelectItem value="infrastructure">بنية تحتية</SelectItem>
-                    <SelectItem value="health">خدمات صحية</SelectItem>
-                    <SelectItem value="municipal">خدمات بلدية</SelectItem>
-                    <SelectItem value="administrative">خدمات ادارية</SelectItem>
-                    <SelectItem value="news">أخبار</SelectItem>
+                    <SelectItem value="infrastructure">{t('infrastructure')}</SelectItem>
+                    <SelectItem value="health">{t('health')}</SelectItem>
+                    <SelectItem value="municipal">{t('municipal')}</SelectItem>
+                    <SelectItem value="administrative">{t('administrative')}</SelectItem>
+                    <SelectItem value="news">{t('news')}</SelectItem>
                   </SelectContent>
                 </Select>
             </div>
