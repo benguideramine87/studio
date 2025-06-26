@@ -134,6 +134,8 @@ const translations: Record<string, Record<Language, string>> = {
     'table_total': { arabic: 'الإجمالي', english: 'Total', french: 'Total' },
     'table_solved': { arabic: 'تم حلها', english: 'Solved', french: 'Résolus' },
     'table_pending': { arabic: 'قيد الانتظار', english: 'Pending', french: 'En attente' },
+    'reports_overview': { arabic: 'نظرة عامة على البلاغات', english: 'Reports Overview', french: 'Aperçu des signalements' },
+    'reports_overview_desc': { arabic: 'توزيع البلاغات التي تم حلها والتي قيد الانتظار', english: 'Distribution of solved and pending reports', french: 'Distribution des signalements résolus et en attente' },
 };
 
 const LanguageContext = createContext<LanguageContextType | undefined>(undefined);

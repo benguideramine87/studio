@@ -4,20 +4,46 @@
 import AppShell from "@/components/app-shell";
 import { Card, CardContent, CardHeader, CardTitle, CardDescription } from "@/components/ui/card";
 import { useLanguage } from "@/context/language-context";
-import { BarChart3, Search, TrendingUp, CheckCircle, Clock } from "lucide-react";
+import { Search, TrendingUp } from "lucide-react";
 import { Input } from "@/components/ui/input";
 import { Button } from "@/components/ui/button";
 import { mockPosts } from "@/lib/mock-data";
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/components/ui/table";
 import type { Post } from "@/lib/types";
+import { Pie, PieChart, Cell } from "recharts"
+import {
+  ChartContainer,
+  ChartTooltip,
+  ChartTooltipContent,
+  type ChartConfig,
+} from "@/components/ui/chart"
 
 const totalReports = mockPosts.filter(p => p.type === 'problem').length;
 const solvedReports = mockPosts.filter(p => p.type === 'problem' && p.isDone).length;
 const pendingReports = totalReports - solvedReports;
 
+const chartConfig = {
+    solved: {
+      label: "Solved",
+      color: "hsl(var(--chart-2))",
+    },
+    pending: {
+      label: "Pending",
+      color: "hsl(var(--chart-3))",
+    },
+} satisfies ChartConfig
 
 export default function StatsPage() {
   const { t, direction } = useLanguage();
+  
+  const chartData = [
+    { name: t('solved_reports'), value: solvedReports, fill: "var(--color-solved)" },
+    { name: t('pending_reports'), value: pendingReports, fill: "var(--color-pending)" },
+  ]
+
+  // Translate chart config labels
+  chartConfig.solved.label = t('solved_reports');
+  chartConfig.pending.label = t('pending_reports');
 
   const problemTypes: Exclude<Post['problemType'], undefined>[] = ['infrastructure', 'municipal', 'health', 'administrative'];
 
@@ -36,7 +62,7 @@ export default function StatsPage() {
                 <CardHeader>
                     <div className="flex flex-col sm:flex-row justify-between items-center gap-4">
                         <CardTitle className="flex items-center gap-2">
-                            <BarChart3 />
+                            <TrendingUp />
                             {t('statistics_for_city', 'الرياض')}
                         </CardTitle>
                         <div className="flex w-full max-w-sm items-center space-x-2 space-x-reverse">
@@ -49,35 +75,61 @@ export default function StatsPage() {
                 </CardHeader>
             </Card>
 
-            <div className="grid gap-4 md:grid-cols-3">
-                 <Card>
-                    <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
-                        <CardTitle className="text-sm font-medium">{t('total_reports')}</CardTitle>
-                        <TrendingUp className="h-4 w-4 text-muted-foreground" />
-                    </CardHeader>
-                    <CardContent>
-                        <div className="text-2xl font-bold">{totalReports}</div>
-                    </CardContent>
-                </Card>
-                <Card>
-                    <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
-                        <CardTitle className="text-sm font-medium">{t('solved_reports')}</CardTitle>
-                        <CheckCircle className="h-4 w-4 text-green-500" />
-                    </CardHeader>
-                    <CardContent>
-                        <div className="text-2xl font-bold">{solvedReports}</div>
-                    </CardContent>
-                </Card>
-                <Card>
-                    <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
-                        <CardTitle className="text-sm font-medium">{t('pending_reports')}</CardTitle>
-                        <Clock className="h-4 w-4 text-yellow-500" />
-                    </CardHeader>
-                    <CardContent>
-                        <div className="text-2xl font-bold">{pendingReports}</div>
-                    </CardContent>
-                </Card>
-            </div>
+            <Card>
+                <CardHeader>
+                    <CardTitle>{t('reports_overview')}</CardTitle>
+                    <CardDescription>{t('reports_overview_desc')}</CardDescription>
+                </CardHeader>
+                <CardContent className="flex-1 pb-0">
+                    <div className="relative flex items-center justify-center p-4">
+                         <ChartContainer
+                            config={chartConfig}
+                            className="mx-auto aspect-square h-[250px]"
+                          >
+                            <PieChart>
+                              <ChartTooltip
+                                cursor={false}
+                                content={<ChartTooltipContent hideLabel />}
+                              />
+                              <Pie
+                                data={chartData}
+                                dataKey="value"
+                                nameKey="name"
+                                innerRadius={80}
+                                outerRadius={100}
+                                strokeWidth={2}
+                              >
+                                {chartData.map((entry, index) => (
+                                  <Cell
+                                    key={`cell-${index}`}
+                                    fill={entry.fill}
+                                    className="focus:outline-none"
+                                  />
+                                ))}
+                              </Pie>
+                            </PieChart>
+                          </ChartContainer>
+                          <div className="absolute flex flex-col items-center justify-center">
+                            <span className="text-lg font-medium text-muted-foreground">
+                              {t('total_reports')}
+                            </span>
+                            <span className="text-4xl font-bold">
+                              {totalReports}
+                            </span>
+                        </div>
+                    </div>
+                    <div className="flex items-center justify-center gap-4 p-4 pt-0 text-sm">
+                        <div className="flex items-center gap-2">
+                            <div className="h-2.5 w-2.5 rounded-full bg-[hsl(var(--chart-2))]"></div>
+                            <span className="text-muted-foreground">{t('solved_reports')}: {solvedReports}</span>
+                        </div>
+                         <div className="flex items-center gap-2">
+                            <div className="h-2.5 w-2.5 rounded-full bg-[hsl(var(--chart-3))]"></div>
+                            <span className="text-muted-foreground">{t('pending_reports')}: {pendingReports}</span>
+                        </div>
+                    </div>
+                </CardContent>
+            </Card>
 
             <Card>
                 <CardHeader>
