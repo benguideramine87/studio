@@ -3,7 +3,7 @@
 
 import Image from "next/image";
 import { useState } from "react";
-import { MessageCircle, Eye, Share2, MoreHorizontal, CheckCircle2, ThumbsUp } from "lucide-react";
+import { MessageCircle, Share2, MoreHorizontal, CheckCircle2, ThumbsUp } from "lucide-react";
 import type { Post } from "@/lib/types";
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
 import { Button } from "@/components/ui/button";
@@ -18,13 +18,13 @@ interface PostCardProps {
 }
 
 const YellowCardIcon = ({ className }: { className?: string }) => (
-    <svg aria-hidden="true" width="14" height="20" viewBox="0 0 14 20" className={cn("h-5 w-auto rotate-[-12deg]", className)} xmlns="http://www.w3.org/2000/svg">
+    <svg aria-hidden="true" width="14" height="20" viewBox="0 0 14 20" className={cn("h-5 w-auto rotate-[12deg]", className)} xmlns="http://www.w3.org/2000/svg">
         <path d="M2 0 C 0.895431 0 0 0.895431 0 2 V 18 C 0 19.1046 0.895431 20 2 20 H 12 C 13.1046 20 14 19.1046 14 18 V 2 C 14 0.895431 13.1046 0 12 0 H 2 Z" fill="currentColor"/>
     </svg>
 );
 
 const RedCardIcon = ({ className }: { className?: string }) => (
-    <svg aria-hidden="true" width="14" height="20" viewBox="0 0 14 20" className={cn("h-5 w-auto rotate-[-12deg]", className)} xmlns="http://www.w3.org/2000/svg">
+    <svg aria-hidden="true" width="14" height="20" viewBox="0 0 14 20" className={cn("h-5 w-auto rotate-[12deg]", className)} xmlns="http://www.w3.org/2000/svg">
          <path d="M2 0 C 0.895431 0 0 0.895431 0 2 V 18 C 0 19.1046 0.895431 20 2 20 H 12 C 13.1046 20 14 19.1046 14 18 V 2 C 14 0.895431 13.1046 0 12 0 H 2 Z" fill="currentColor"/>
     </svg>
 );
@@ -112,10 +112,6 @@ export default function PostCard({ post, isPremiumUser }: PostCardProps) {
                 <Button variant="ghost" size="sm" className="gap-1 px-2">
                     <MessageCircle className="h-5 w-5" />
                     <span>{post.stats.comments}</span>
-                </Button>
-                <Button variant="ghost" size="sm" className="gap-1 px-2">
-                    <Eye className="h-5 w-5" />
-                    <span>{post.stats.views}</span>
                 </Button>
                 <Button variant="ghost" size="sm" className="gap-1 px-2">
                     <Share2 className="h-5 w-5" />

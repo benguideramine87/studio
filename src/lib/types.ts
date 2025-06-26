@@ -24,7 +24,6 @@ export type Post = {
     yellowCards: number;
     redCards: number;
     comments: number;
-    views: number;
     shares: number;
   };
   createdAt: string;
