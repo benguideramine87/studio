@@ -3,7 +3,7 @@
 
 import Image from "next/image";
 import { useState } from "react";
-import { MessageCircle, Share2, MoreHorizontal, CheckCircle2, ThumbsUp } from "lucide-react";
+import { MessageCircle, MoreHorizontal, CheckCircle2, ThumbsUp, Share2 } from "lucide-react";
 import type { Post } from "@/lib/types";
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
 import { Button } from "@/components/ui/button";
@@ -57,8 +57,8 @@ export default function PostCard({ post, isPremiumUser }: PostCardProps) {
                     <span className="font-bold text-base truncate">{post.user.name}</span>
                     {post.user.isPremium && <CheckCircle2 className="h-4 w-4 text-primary flex-shrink-0" />}
                     <span className="text-muted-foreground flex-shrink-0">· {post.createdAt}</span>
-                    {post.type === 'problem' && post.problemType && (
-                        <Badge variant="destructive" className="flex-shrink-0">{`${t('problem')} ${t(post.problemType as any)}`}</Badge>
+                     {post.type === 'problem' && post.problemType && (
+                        <Badge variant="outline" className="flex-shrink-0 text-destructive border-destructive">{`${t('problem')} ${t(post.problemType as any)}`}</Badge>
                     )}
                     {post.type === 'news' && (
                         <Badge variant="outline" className="flex-shrink-0 text-primary border-primary">{t('news')}</Badge>
@@ -98,7 +98,7 @@ export default function PostCard({ post, isPremiumUser }: PostCardProps) {
         <div className="flex flex-nowrap items-center justify-between text-muted-foreground">
             <div className="flex items-center">
                 <Button variant="ghost" size="sm" className="gap-1 px-2 text-primary hover:text-primary/90">
-                    <ThumbsUp className="h-5 w-5" />
+                    <ThumbsUp className="h-5 w-5 text-primary" />
                     <span className="text-muted-foreground">{post.stats.likes}</span>
                 </Button>
                 <Button variant="ghost" size="sm" className="gap-1 px-2 text-yellow-400 hover:text-yellow-500" onClick={() => handleCardClick('yellow')}>
@@ -114,7 +114,7 @@ export default function PostCard({ post, isPremiumUser }: PostCardProps) {
             <div className="flex items-center">
                 <Button variant="ghost" size="sm" className="gap-1 px-2">
                     <MessageCircle className="h-5 w-5" />
-                    <span>{post.stats.comments}</span>
+                    <span className="text-muted-foreground">{post.stats.comments}</span>
                 </Button>
                 <Button variant="ghost" size="sm" className="gap-1 px-2">
                     <Share2 className="h-5 w-5" />
