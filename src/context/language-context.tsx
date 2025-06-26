@@ -28,6 +28,7 @@ const translations: Record<string, Record<Language, string>> = {
     'search_advanced': { arabic: 'بحث متقدم', english: 'Advanced Search', french: 'Recherche Avancée' },
     'country': { arabic: 'الدولة', english: 'Country', french: 'Pays' },
     'city': { arabic: 'المدينة', english: 'City', french: 'Ville' },
+    'problem_type': { arabic: 'نوع المشكلة', english: 'Problem Type', french: 'Type de problème' },
     'report_type': { arabic: 'نوع المشكلة', english: 'Problem Type', french: 'Type de problème' },
     'keywords': { arabic: 'كلمات مفتاحية', english: 'Keywords', french: 'Mots-clés' },
     'search': { arabic: 'بحث', english: 'Search', french: 'Rechercher' },
@@ -87,7 +88,6 @@ const translations: Record<string, Record<Language, string>> = {
     'problem': { arabic: 'مشكلة', english: 'Problem', french: 'Problème' },
     'post_type_required': { arabic: 'الرجاء اختيار نوع المنشور.', english: 'Please select a post type.', french: 'Veuillez sélectionner un type de publication.' },
     'content_min_length': { arabic: 'الرجاء كتابة وصف لا يقل عن {0} أحرف.', english: 'Please enter a description of at least {0} characters.', french: 'Veuillez saisir une description d\'au moins {0} caractères.' },
-    'problem_type': { arabic: 'نوع المشكلة (إجباري)', english: 'Problem Type (Required)', french: 'Type de problème (Requis)' },
     'choose_problem_type': { arabic: 'اختر نوع المشكلة', english: 'Choose problem type', french: 'Choisissez le type de problème' },
     'infrastructure': { arabic: 'بنية تحتية', english: 'Infrastructure', french: 'Infrastructure' },
     'health': { arabic: 'خدمات صحية', english: 'Health Services', french: 'Services de santé' },
@@ -115,9 +115,8 @@ const translations: Record<string, Record<Language, string>> = {
     // Post Card
     'done': { arabic: 'تم', english: 'Done', french: 'Terminé' },
     'report_post': { arabic: 'الإبلاغ عن المنشور', english: 'Report Post', french: 'Signaler la publication' },
-    'mute_user': { arabic: 'كتم صوت المستخدم', english: 'Mute User', french: 'Masquer l\'utilisateur' },
+    'follow_user': { arabic: 'متابعة المستخدم', english: 'Follow User', french: 'Suivre l\'utilisateur' },
     'unfollow_user': { arabic: 'إلغاء متابعة المستخدم', english: 'Unfollow User', french: 'Ne plus suivre l\'utilisateur' },
-    'add_to_list': { arabic: 'إضافة/إزالة من القوائم', english: 'Add/remove from Lists', french: 'Ajouter/retirer des listes' },
 };
 
 const LanguageContext = createContext<LanguageContextType | undefined>(undefined);

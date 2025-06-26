@@ -1,9 +1,8 @@
-
 "use client";
 
 import Image from "next/image";
 import { useState } from "react";
-import { MessageCircle, MoreHorizontal, CheckCircle2, ThumbsUp, Share2, Flag, UserX, UserMinus, ListPlus } from "lucide-react";
+import { MessageCircle, MoreHorizontal, CheckCircle2, ThumbsUp, Share2, Flag, UserMinus, UserPlus } from "lucide-react";
 import type { Post } from "@/lib/types";
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
 import { Button } from "@/components/ui/button";
@@ -79,21 +78,17 @@ export default function PostCard({ post, isPremiumUser }: PostCardProps) {
                   </DropdownMenuTrigger>
                   <DropdownMenuContent align="end">
                     <DropdownMenuItem>
-                        <Flag className="mr-2 h-4 w-4" />
-                        <span>{t('report_post')}</span>
+                        <UserPlus className="mr-2 h-4 w-4" />
+                        <span>{t('follow_user')}</span>
                     </DropdownMenuItem>
                     <DropdownMenuItem>
                         <UserMinus className="mr-2 h-4 w-4" />
                         <span>{t('unfollow_user')}</span>
                     </DropdownMenuItem>
-                    <DropdownMenuItem>
-                        <UserX className="mr-2 h-4 w-4" />
-                        <span>{t('mute_user')}</span>
-                    </DropdownMenuItem>
                     <DropdownMenuSeparator />
                     <DropdownMenuItem>
-                        <ListPlus className="mr-2 h-4 w-4" />
-                        <span>{t('add_to_list')}</span>
+                        <Flag className="mr-2 h-4 w-4" />
+                        <span>{t('report_post')}</span>
                     </DropdownMenuItem>
                   </DropdownMenuContent>
                 </DropdownMenu>
