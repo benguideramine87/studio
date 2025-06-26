@@ -62,6 +62,7 @@ export default function PostCard({ post, currentUser }: PostCardProps) {
     } else {
         toast({
             description: t('officials_only_toast'),
+            variant: "destructive"
         });
     }
   };
@@ -82,8 +83,8 @@ export default function PostCard({ post, currentUser }: PostCardProps) {
                     <div className="flex items-center gap-2 flex-shrink-0">
                         {post.user.isPremium && <CheckCircle2 className="h-4 w-4 text-primary" />}
                         <span className="text-muted-foreground">· {post.createdAt}</span>
-                         {post.type === 'problem' && post.problemType && (
-                            <Badge variant="outline" className="whitespace-nowrap text-destructive border-destructive">{`${t('problem')} ${t(post.problemType as any)}`}</Badge>
+                         {post.type === 'problem' && (
+                            <Badge variant="outline" className="whitespace-nowrap text-destructive border-destructive">{t('problem')}</Badge>
                         )}
                         {post.type === 'news' && (
                             <Badge variant="outline" className="whitespace-nowrap text-primary border-primary">{t('news')}</Badge>
@@ -137,7 +138,15 @@ export default function PostCard({ post, currentUser }: PostCardProps) {
               </div>
             )}
             
-            <p className="mt-2 whitespace-pre-wrap text-foreground">{post.content}</p>
+            <p className="mt-2 whitespace-pre-wrap text-foreground">
+              {post.type === 'problem' && post.problemType ? (
+                <>
+                  <span className="font-bold">{t(post.problemType as any)}:</span> {post.content}
+                </>
+              ) : (
+                post.content
+              )}
+            </p>
           </div>
         </div>
       </CardContent>
