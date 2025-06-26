@@ -114,7 +114,7 @@ const translations: Record<string, Record<Language, string>> = {
 
     // Post Card
     'problem_solved': { arabic: 'تم حل المشكلة', english: 'Problem Solved', french: 'Problème résolu' },
-    'problem_not_solved': { arabic: 'لم يتم حل المشكلة', english: 'Problem Not Solved', french: 'Problème non résolu' },
+    'problem_not_solved': { arabic: 'اضغط إذا تم حل المشكلة', english: 'Click if problem is solved', french: 'Cliquez si le problème est résolu' },
     'officials_only_toast': { arabic: 'خاص بالجهات المسؤولة', english: 'For responsible authorities only', french: 'Pour les autorités responsables uniquement' },
     'report_post': { arabic: 'الإبلاغ عن المنشور', english: 'Report Post', french: 'Signaler la publication' },
     'follow_user': { arabic: 'متابعة المستخدم', english: 'Follow User', french: 'Suivre l\'utilisateur' },
