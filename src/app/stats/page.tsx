@@ -5,7 +5,6 @@ import AppShell from "@/components/app-shell";
 import { Card, CardContent, CardHeader, CardTitle, CardDescription } from "@/components/ui/card";
 import { useLanguage } from "@/context/language-context";
 import { BarChart3, Search, TrendingUp, CheckCircle, Clock } from "lucide-react";
-import { Bar, BarChart, ResponsiveContainer, XAxis, YAxis, CartesianGrid, Tooltip } from "recharts";
 import { Input } from "@/components/ui/input";
 import { Button } from "@/components/ui/button";
 import { mockPosts } from "@/lib/mock-data";
@@ -81,31 +80,15 @@ export default function StatsPage() {
                     <CardTitle>{t('problems_by_type')}</CardTitle>
                     <CardDescription>{t('problems_by_type_desc')}</CardDescription>
                 </CardHeader>
-                <CardContent>
-                    <ResponsiveContainer width="100%" height={300}>
-                        <BarChart data={problemTypeChartData} layout="vertical" margin={{ top: 5, right: 20, left: direction === 'rtl' ? 10 : 40, bottom: 5 }}>
-                            <CartesianGrid strokeDasharray="3 3" />
-                            <XAxis type="number" reversed={direction === 'rtl'} />
-                            <YAxis 
-                                type="category" 
-                                dataKey="type" 
-                                width={80} 
-                                tickLine={false} 
-                                axisLine={false}
-                                orientation={direction === 'rtl' ? 'right' : 'left'}
-                             />
-                            <Tooltip
-                                cursor={{fill: 'hsl(var(--muted))'}}
-                                contentStyle={{
-                                    backgroundColor: 'hsl(var(--background))',
-                                    borderColor: 'hsl(var(--border))',
-                                    borderRadius: 'var(--radius)',
-                                    direction: direction
-                                }}
-                            />
-                            <Bar dataKey="count" fill="hsl(var(--primary))" radius={[0, 4, 4, 0]} />
-                        </BarChart>
-                    </ResponsiveContainer>
+                <CardContent className="pt-2">
+                    <div className="space-y-4">
+                        {problemTypeChartData.map((item) => (
+                            <div key={item.type} className="flex items-center justify-between">
+                                <p className="text-muted-foreground">{t('reports_of_type', item.type)}</p>
+                                <p className="font-bold text-lg">{item.count}</p>
+                            </div>
+                        ))}
+                    </div>
                 </CardContent>
             </Card>
         </div>

@@ -130,6 +130,7 @@ const translations: Record<string, Record<Language, string>> = {
     'pending_reports': { arabic: 'قيد المتابعة', english: 'Pending', french: 'En attente' },
     'problems_by_type': { arabic: 'المشاكل حسب النوع', english: 'Problems by Type', french: 'Problèmes par type' },
     'problems_by_type_desc': { arabic: 'توزيع المشاكل المبلغ عنها حسب النوع في المدينة المحددة.', english: 'Distribution of reported problems by type in the selected city.', french: 'Répartition des problèmes signalés par type dans la ville sélectionnée.' },
+    'reports_of_type': { arabic: 'بلاغات {0}', english: '{0} Reports', french: 'Signalements {0}' },
 };
 
 const LanguageContext = createContext<LanguageContextType | undefined>(undefined);
