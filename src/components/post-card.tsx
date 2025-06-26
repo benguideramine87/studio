@@ -72,7 +72,7 @@ export default function PostCard({ post, isPremiumUser }: PostCardProps) {
           </Avatar>
           <div className="flex-1 min-w-0">
             <div className="flex items-start justify-between">
-                <div className="flex items-center gap-2 flex-wrap min-w-0">
+                <div className="flex items-center gap-2 min-w-0">
                     <span className="font-bold text-base truncate">{post.user.name}</span>
                     {post.user.isPremium && <CheckCircle2 className="h-4 w-4 text-primary flex-shrink-0" />}
                     <span className="text-muted-foreground flex-shrink-0">· {post.createdAt}</span>
