@@ -17,8 +17,9 @@ export type Post = {
   type: 'news' | 'problem' | 'announcement';
   problemType?: 'infrastructure' | 'health' | 'administrative' | 'other';
   location?: string;
-  isDone?: boolean;
-  solvedBy?: string;
+  problemStatus?: 'pending' | 'received' | 'solved';
+  receivedByInfo?: { user: User; at: string };
+  solvedByInfo?: { user: User; at: string };
   stats: {
     likes: number;
     yellowCards: number;

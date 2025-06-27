@@ -19,7 +19,7 @@ import {
 } from "@/components/ui/chart"
 
 const totalReports = mockPosts.filter(p => p.type === 'problem').length;
-const solvedReports = mockPosts.filter(p => p.type === 'problem' && p.isDone).length;
+const solvedReports = mockPosts.filter(p => p.type === 'problem' && p.problemStatus === 'solved').length;
 const pendingReports = totalReports - solvedReports;
 
 const chartConfig = {
@@ -49,7 +49,7 @@ export default function StatsPage() {
 
   const problemTypeStats = problemTypes.map(type => {
       const total = mockPosts.filter(p => p.problemType === type).length;
-      const solved = mockPosts.filter(p => p.problemType === type && p.isDone).length;
+      const solved = mockPosts.filter(p => p.problemType === type && p.problemStatus === 'solved').length;
       const pending = total - solved;
       return { type, total, solved, pending };
   });

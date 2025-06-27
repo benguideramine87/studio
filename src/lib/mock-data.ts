@@ -1,4 +1,3 @@
-
 import type { User, Post } from './types';
 
 export const mockUser: User = {
@@ -44,8 +43,9 @@ export const mockPosts: Post[] = [
     type: 'problem',
     problemType: 'infrastructure',
     location: 'الرياض, السعودية',
-    isDone: true,
-    solvedBy: 'بلدية الرياض',
+    problemStatus: 'solved',
+    receivedByInfo: { user: mockUsers[3], at: 'منذ ساعة' },
+    solvedByInfo: { user: mockUsers[3], at: 'منذ 30 دقيقة' },
     stats: {
       likes: 25,
       yellowCards: 115,
@@ -94,7 +94,7 @@ export const mockPosts: Post[] = [
     type: 'problem',
     problemType: 'other',
     location: 'جدة, السعودية',
-    isDone: false,
+    problemStatus: 'pending',
     stats: {
       likes: 12,
       yellowCards: 80,
@@ -111,7 +111,8 @@ export const mockPosts: Post[] = [
     type: 'problem',
     problemType: 'other',
     location: 'الدمام, السعودية',
-    isDone: false,
+    problemStatus: 'received',
+    receivedByInfo: { user: mockUsers[3], at: 'منذ ساعتين' },
     stats: {
       likes: 45,
       yellowCards: 180,

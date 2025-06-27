@@ -37,13 +37,31 @@ const RedCardIcon = ({ className }: { className?: string }) => (
     </svg>
 );
 
+function StatusUpdate({ user, timestamp, label }: { user: User; timestamp: string; label: string }) {
+  return (
+    <div className="flex items-center gap-2 rounded-md bg-muted/50 p-2">
+      <Avatar className="h-8 w-8">
+        <AvatarImage src={user.avatarUrl} alt={user.name} />
+        <AvatarFallback>{user.name.charAt(0)}</AvatarFallback>
+      </Avatar>
+      <div className="text-sm">
+        <p className="text-muted-foreground">{label} <span className="font-bold text-foreground">{user.name}</span></p>
+        <p className="text-xs text-muted-foreground">{timestamp}</p>
+      </div>
+    </div>
+  );
+}
+
 
 export default function PostCard({ post, currentUser }: PostCardProps) {
   const { t } = useLanguage();
   const { toast } = useToast();
   const [animatingCard, setAnimatingCard] = useState<'yellow' | 'red' | null>(null);
-  const [isDone, setIsDone] = useState(post.isDone);
-  const [solvedBy, setSolvedBy] = useState(post.solvedBy);
+  
+  const [problemStatus, setProblemStatus] = useState(post.problemStatus);
+  const [receivedBy, setReceivedBy] = useState(post.receivedByInfo);
+  const [solvedBy, setSolvedBy] = useState(post.solvedByInfo);
+
 
   const handleCardClick = (cardType: 'yellow' | 'red') => {
     if (animatingCard) return;
@@ -53,17 +71,31 @@ export default function PostCard({ post, currentUser }: PostCardProps) {
     }, 1200);
   };
   
-  const handleDoneClick = () => {
+  const handleReceiveClick = () => {
     if (currentUser.isPremium) {
-        if (!isDone) {
-            setIsDone(true);
-            setSolvedBy(currentUser.name);
-        }
+      if (problemStatus === 'pending') {
+        setProblemStatus('received');
+        setReceivedBy({ user: currentUser, at: t('now') || 'الآن' });
+      }
     } else {
-        toast({
-            description: t('officials_only_toast'),
-            variant: "destructive"
-        });
+      toast({
+        description: t('officials_only_toast'),
+        variant: "destructive"
+      });
+    }
+  };
+  
+  const handleSolveClick = () => {
+    if (currentUser.isPremium) {
+      if (problemStatus === 'received') {
+        setProblemStatus('solved');
+        setSolvedBy({ user: currentUser, at: t('now') || 'الآن' });
+      }
+    } else {
+      toast({
+        description: t('officials_only_toast'),
+        variant: "destructive"
+      });
     }
   };
 
@@ -118,29 +150,6 @@ export default function PostCard({ post, currentUser }: PostCardProps) {
                 </DropdownMenu>
             </div>
 
-            {post.type === 'problem' && (
-              <div className="mt-2 flex gap-2 flex-wrap items-center">
-                 {post.location && <Badge variant="secondary">{post.location}</Badge>}
-                 
-                 {isDone ? (
-                    <Badge variant='default' className="border-transparent bg-green-600 text-primary-foreground hover:bg-green-600/80 cursor-default">
-                        {t('problem_solved')} {solvedBy && `${t('by')} ${solvedBy}`}
-                    </Badge>
-                 ) : (
-                    <Badge
-                        onClick={handleDoneClick}
-                        variant={'outline'}
-                        className={cn(
-                            "cursor-pointer transition-colors",
-                            "border-gray-400 text-gray-500 dark:border-gray-600 dark:text-gray-400 hover:bg-muted/10"
-                        )}
-                    >
-                        {t('problem_not_solved')}
-                    </Badge>
-                 )}
-              </div>
-            )}
-            
             <div className="mt-2 text-start">
                 {post.type === 'problem' && post.problemType && (
                     <p className="font-bold text-foreground">
@@ -151,6 +160,34 @@ export default function PostCard({ post, currentUser }: PostCardProps) {
                     {post.content}
                 </p>
             </div>
+            
+            {post.type === 'problem' && (
+                <div className="mt-4 space-y-3">
+                    {post.location && <Badge variant="secondary">{post.location}</Badge>}
+                    
+                    {receivedBy && <StatusUpdate user={receivedBy.user} timestamp={receivedBy.at} label={t('received_by_line')} />}
+                    {solvedBy && <StatusUpdate user={solvedBy.user} timestamp={solvedBy.at} label={t('solved_by_line')} />}
+                    
+                    <div className="flex gap-2 flex-wrap items-center">
+                        {problemStatus === 'pending' && (
+                            <Badge onClick={handleReceiveClick} variant={'outline'} className="cursor-pointer transition-colors border-gray-400 text-gray-500 dark:border-gray-600 dark:text-gray-400 hover:bg-muted/10">
+                                {t('click_when_received')}
+                            </Badge>
+                        )}
+                        {problemStatus === 'received' && (
+                            <Badge onClick={handleSolveClick} className="cursor-pointer bg-orange-500 text-white border-transparent hover:bg-orange-500/90">
+                                {t('click_when_solved')}
+                            </Badge>
+                        )}
+                        {problemStatus === 'solved' && (
+                            <Badge variant='default' className="cursor-default bg-green-600 text-primary-foreground hover:bg-green-600/80">
+                                {t('problem_solved')}
+                            </Badge>
+                        )}
+                    </div>
+                </div>
+            )}
+
           </div>
         </div>
       </CardContent>

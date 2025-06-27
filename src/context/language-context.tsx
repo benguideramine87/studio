@@ -1,4 +1,3 @@
-
 'use client';
 
 import React, { createContext, useState, useContext, ReactNode, useEffect } from 'react';
@@ -114,12 +113,16 @@ const translations: Record<string, Record<Language, string>> = {
 
     // Post Card
     'problem_solved': { arabic: 'تم حل البلاغ', english: 'Report Resolved', french: 'Signalement Résolu' },
-    'problem_not_solved': { arabic: 'اضغط هنا إذا تم حل المشكلة', english: 'Click here if report is resolved', french: 'Cliquez ici si le signalement est résolu' },
     'officials_only_toast': { arabic: 'خاص بالجهات المسؤولة', english: 'For responsible authorities only', french: 'Pour les autorités responsables uniquement' },
     'report_post': { arabic: 'الإبلاغ عن المنشور', english: 'Report Post', french: 'Signaler la publication' },
     'follow_user': { arabic: 'متابعة المستخدم', english: 'Follow User', french: 'Suivre l\'utilisateur' },
     'unfollow_user': { arabic: 'إلغاء متابعة المستخدم', english: 'Unfollow User', french: 'Ne plus suivre l\'utilisateur' },
     'by': { arabic: 'بواسطة', english: 'by', french: 'par' },
+    'click_when_received': { arabic: 'اضغط هنا عند استلام البلاغ', english: 'Click here when report is received', french: 'Cliquez ici lorsque le rapport est reçu' },
+    'click_when_solved': { arabic: 'اضغط هنا عند حل المشكلة', english: 'Click here when problem is solved', french: 'Cliquez ici lorsque le problème est résolu' },
+    'status_received': { arabic: 'قيد المتابعة', english: 'In Progress', french: 'En cours' },
+    'received_by_line': { arabic: 'تم الاستلام بواسطة', english: 'Received by', french: 'Reçu par' },
+    'solved_by_line': { arabic: 'تم الحل بواسطة', english: 'Solved by', french: 'Résolu par' },
 
     // Stats Page
     'statistics': { arabic: 'الإحصائيات', english: 'Statistics', french: 'Statistiques' },
