@@ -26,15 +26,15 @@ const pendingReports = totalReports - solvedReports - receivedReports;
 const chartConfig = {
     solved: {
       label: "Solved",
-      color: "hsl(var(--chart-2))",
+      color: "hsl(var(--chart-2))", // Green
     },
     received: {
       label: "Received",
-      color: "hsl(var(--chart-1))",
+      color: "hsl(var(--chart-3))", // Orange
     },
     pending: {
       label: "Pending",
-      color: "hsl(var(--chart-3))",
+      color: "hsl(var(--muted-foreground))", // Gray
     },
 } satisfies ChartConfig
 
@@ -124,11 +124,11 @@ export default function StatsPage() {
                             <span className="text-muted-foreground">{t('solved_reports')}: {solvedReports}</span>
                         </div>
                         <div className="flex items-center gap-2">
-                            <div className="h-2.5 w-2.5 rounded-full bg-[hsl(var(--chart-1))]"></div>
+                            <div className="h-2.5 w-2.5 rounded-full bg-[hsl(var(--chart-3))]"></div>
                             <span className="text-muted-foreground">{t('received_reports')}: {receivedReports}</span>
                         </div>
                          <div className="flex items-center gap-2">
-                            <div className="h-2.5 w-2.5 rounded-full bg-[hsl(var(--chart-3))]"></div>
+                            <div className="h-2.5 w-2.5 rounded-full bg-muted-foreground"></div>
                             <span className="text-muted-foreground">{t('pending_reports')}: {pendingReports}</span>
                         </div>
                     </div>
@@ -156,9 +156,9 @@ export default function StatsPage() {
                                 <TableRow key={item.type}>
                                     <TableCell className="font-medium">{t(item.type)}</TableCell>
                                     <TableCell className="text-center font-semibold">{item.total}</TableCell>
-                                    <TableCell className="text-center font-semibold text-blue-600">{item.received}</TableCell>
+                                    <TableCell className="text-center font-semibold text-orange-500">{item.received}</TableCell>
                                     <TableCell className="text-center font-semibold text-green-600">{item.solved}</TableCell>
-                                    <TableCell className="text-center font-semibold text-yellow-600">{item.pending}</TableCell>
+                                    <TableCell className="text-center font-semibold text-gray-500">{item.pending}</TableCell>
                                 </TableRow>
                             ))}
                         </TableBody>
