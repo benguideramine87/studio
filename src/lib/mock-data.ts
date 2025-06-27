@@ -77,7 +77,7 @@ export const mockPosts: Post[] = [
     mediaUrl: 'https://placehold.co/600x400.png',
     mediaType: 'image',
     type: 'problem',
-    problemType: 'municipal',
+    problemType: 'other',
     location: 'جدة, السعودية',
     isDone: false,
     stats: {
@@ -94,7 +94,7 @@ export const mockPosts: Post[] = [
     user: mockUsers[0],
     content: 'انقطاع المياه مستمر في حي النسيم منذ الصباح الباكر. لا يوجد أي تجاوب من شركة المياه.',
     type: 'problem',
-    problemType: 'municipal',
+    problemType: 'other',
     location: 'الدمام, السعودية',
     isDone: false,
     stats: {

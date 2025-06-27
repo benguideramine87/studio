@@ -146,8 +146,8 @@ export default function NewPostPage() {
                           <SelectContent>
                             <SelectItem value="infrastructure">{t('infrastructure')}</SelectItem>
                             <SelectItem value="health">{t('health')}</SelectItem>
-                            <SelectItem value="municipal">{t('municipal')}</SelectItem>
                             <SelectItem value="administrative">{t('administrative')}</SelectItem>
+                            <SelectItem value="other">{t('other')}</SelectItem>
                           </SelectContent>
                         </Select>
                         <FormMessage />

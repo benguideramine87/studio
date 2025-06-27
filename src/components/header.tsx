@@ -73,8 +73,8 @@ function SearchDialog() {
                   <SelectContent>
                     <SelectItem value="infrastructure">{t('infrastructure')}</SelectItem>
                     <SelectItem value="health">{t('health')}</SelectItem>
-                    <SelectItem value="municipal">{t('municipal')}</SelectItem>
                     <SelectItem value="administrative">{t('administrative')}</SelectItem>
+                    <SelectItem value="other">{t('other')}</SelectItem>
                     <SelectItem value="news">{t('news')}</SelectItem>
                   </SelectContent>
                 </Select>
