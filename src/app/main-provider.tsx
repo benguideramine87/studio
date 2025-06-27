@@ -3,6 +3,7 @@
 
 import { ReactNode, useEffect } from 'react';
 import { LanguageProvider, useLanguage } from '@/context/language-context';
+import { AuthProvider } from '@/context/auth-context';
 
 function AppInitializer({ children }: { children: ReactNode }) {
   const { language, direction } = useLanguage();
@@ -18,7 +19,9 @@ function AppInitializer({ children }: { children: ReactNode }) {
 export function MainProvider({ children }: { children: ReactNode }) {
   return (
     <LanguageProvider>
-      <AppInitializer>{children}</AppInitializer>
+      <AuthProvider>
+        <AppInitializer>{children}</AppInitializer>
+      </AuthProvider>
     </LanguageProvider>
   );
 }

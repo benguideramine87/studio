@@ -22,7 +22,7 @@ import { useToast } from "@/hooks/use-toast";
 
 interface PostCardProps {
   post: Post;
-  currentUser: User;
+  currentUser: User | null;
 }
 
 const YellowCardIcon = ({ className }: { className?: string }) => (
@@ -71,32 +71,42 @@ export default function PostCard({ post, currentUser }: PostCardProps) {
     }, 1200);
   };
   
-  const handleReceiveClick = () => {
-    if (currentUser.isPremium) {
-      if (problemStatus === 'pending') {
-        setProblemStatus('received');
-        setReceivedBy({ user: currentUser, at: t('now') || 'الآن' });
-      }
-    } else {
+  const handleAuthAction = (action: () => void) => {
+    if (!currentUser) {
       toast({
+        title: t('login_required_title'),
+        description: t('login_required_desc'),
+        variant: "destructive"
+      });
+      return;
+    }
+    
+    if (!currentUser.isPremium) {
+       toast({
         description: t('officials_only_toast'),
         variant: "destructive"
       });
+      return;
     }
+    action();
+  }
+  
+  const handleReceiveClick = () => {
+    handleAuthAction(() => {
+      if (problemStatus === 'pending') {
+        setProblemStatus('received');
+        setReceivedBy({ user: currentUser!, at: t('now') || 'الآن' });
+      }
+    });
   };
   
   const handleSolveClick = () => {
-    if (currentUser.isPremium) {
-      if (problemStatus === 'received') {
-        setProblemStatus('solved');
-        setSolvedBy({ user: currentUser, at: t('now') || 'الآن' });
-      }
-    } else {
-      toast({
-        description: t('officials_only_toast'),
-        variant: "destructive"
-      });
-    }
+     handleAuthAction(() => {
+        if (problemStatus === 'received') {
+            setProblemStatus('solved');
+            setSolvedBy({ user: currentUser!, at: t('now') || 'الآن' });
+        }
+    });
   };
 
 

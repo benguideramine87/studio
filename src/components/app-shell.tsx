@@ -7,6 +7,7 @@ import Header from '@/components/header';
 import BottomNav from '@/components/bottom-nav';
 import { useState, useEffect } from 'react';
 import { cn } from '@/lib/utils';
+import { useAuth } from '@/context/auth-context';
 
 interface AppShellProps {
   children: ReactNode;
@@ -14,11 +15,11 @@ interface AppShellProps {
 
 export default function AppShell({ children }: AppShellProps) {
   const pathname = usePathname();
+  const { user } = useAuth();
+  const isLoggedIn = !!user;
+
   const showHeader = pathname !== '/account';
   const showBottomNav = ['/', '/new', '/account', '/notifications', '/stats'].includes(pathname);
-
-  // Simple auth check simulation
-  const isLoggedIn = true; 
 
   const [isVisible, setIsVisible] = useState(true);
   const [lastScrollY, setLastScrollY] = useState(0);

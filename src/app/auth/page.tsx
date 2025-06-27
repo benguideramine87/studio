@@ -11,6 +11,8 @@ import { Form, FormControl, FormField, FormItem, FormLabel, FormMessage } from "
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { Card, CardContent } from "@/components/ui/card";
 import { useLanguage } from "@/context/language-context";
+import { useAuth } from "@/context/auth-context";
+import { useRouter } from "next/navigation";
 
 function SocialButtons() {
     const { t } = useLanguage();
@@ -35,6 +37,8 @@ function SocialButtons() {
 
 function LoginForm() {
   const { t } = useLanguage();
+  const { login } = useAuth();
+  const router = useRouter();
   
   const loginSchema = z.object({
     email: z.string().email({ message: t('invalid_email') }),
@@ -49,6 +53,8 @@ function LoginForm() {
   function onSubmit(values: z.infer<typeof loginSchema>) {
     console.log(values);
     // Handle login logic here
+    login();
+    router.push('/');
   }
 
   return (
@@ -94,6 +100,8 @@ function LoginForm() {
 
 function RegisterForm() {
   const { t } = useLanguage();
+  const { login } = useAuth();
+  const router = useRouter();
   
   const registerSchema = z.object({
     email: z.string().email({ message: t('invalid_email') }),
@@ -112,6 +120,8 @@ function RegisterForm() {
    function onSubmit(values: z.infer<typeof registerSchema>) {
     console.log(values);
     // Handle register logic here
+    login();
+    router.push('/');
   }
 
   return (

@@ -12,11 +12,24 @@ import { mockPosts, mockUser } from "@/lib/mock-data";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
 import { useLanguage } from '@/context/language-context';
+import { useAuth } from '@/context/auth-context';
+import LoginPrompt from '@/components/login-prompt';
 
 export default function AccountPage() {
   const { t } = useLanguage();
-  const user = mockUser;
-  const [userPosts] = useState(mockPosts.filter(p => p.user.id === user.id));
+  const { user } = useAuth();
+  const [userPosts] = useState(user ? mockPosts.filter(p => p.user.id === user.id) : []);
+
+  if (!user) {
+    return (
+      <AppShell>
+        <LoginPrompt 
+          title={t('account_access_denied_title')}
+          description={t('account_access_denied_desc')}
+        />
+      </AppShell>
+    );
+  }
 
   return (
     <AppShell>

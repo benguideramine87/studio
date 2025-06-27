@@ -15,13 +15,15 @@ import { RadioGroup, RadioGroupItem } from "@/components/ui/radio-group";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import { Input } from "@/components/ui/input";
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
-import { mockUser } from "@/lib/mock-data";
 import { useLanguage } from "@/context/language-context";
 import { cn } from "@/lib/utils";
+import { useAuth } from "@/context/auth-context";
+import LoginPrompt from "@/components/login-prompt";
 
 
 export default function NewPostPage() {
   const { t } = useLanguage();
+  const { user: currentUser } = useAuth();
 
   const postSchema = z.object({
     content: z.string().optional(),
@@ -63,6 +65,18 @@ export default function NewPostPage() {
     // Handle post submission logic
   }
 
+  if (!currentUser) {
+    return (
+      <AppShell>
+        <LoginPrompt
+          title={t('posting_access_denied_title')}
+          description={t('posting_access_denied_desc')}
+        />
+      </AppShell>
+    );
+  }
+
+
   return (
     <AppShell>
       <div className="container mx-auto max-w-2xl p-4">
@@ -73,11 +87,11 @@ export default function NewPostPage() {
           <CardContent>
             <div className="flex items-center gap-3 mb-4">
                 <Avatar>
-                    <AvatarImage src={mockUser.avatarUrl} />
-                    <AvatarFallback>{mockUser.name.charAt(0)}</AvatarFallback>
+                    <AvatarImage src={currentUser.avatarUrl} />
+                    <AvatarFallback>{currentUser.name.charAt(0)}</AvatarFallback>
                 </Avatar>
                 <div>
-                    <p className="font-bold">{mockUser.name}</p>
+                    <p className="font-bold">{currentUser.name}</p>
                 </div>
             </div>
             <Form {...form}>
@@ -114,11 +128,11 @@ export default function NewPostPage() {
                         >
                            <FormItem className="flex items-center space-x-2 space-x-reverse">
                             <FormControl>
-                              <RadioGroupItem value="announcement" disabled={!mockUser.isPremium} />
+                              <RadioGroupItem value="announcement" disabled={!currentUser.isPremium} />
                             </FormControl>
-                            <FormLabel className={cn("font-normal", !mockUser.isPremium && "cursor-not-allowed opacity-60")}>
+                            <FormLabel className={cn("font-normal", !currentUser.isPremium && "cursor-not-allowed opacity-60")}>
                               {t('announcement')}
-                              {!mockUser.isPremium && <span className="text-xs text-primary/80 font-medium mx-1">({t('premium_only')})</span>}
+                              {!currentUser.isPremium && <span className="text-xs text-primary/80 font-medium mx-1">({t('premium_only')})</span>}
                             </FormLabel>
                           </FormItem>
                           <FormItem className="flex items-center space-x-2 space-x-reverse">

@@ -4,34 +4,12 @@ import { useState, useRef } from "react";
 import AppShell from "@/components/app-shell";
 import PostCard from "@/components/post-card";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
-import { mockPosts, mockUser } from "@/lib/mock-data";
+import { mockPosts } from "@/lib/mock-data";
 import type { Post, User } from "@/lib/types";
-import Link from "next/link";
-import { Button } from "@/components/ui/button";
 import { useLanguage } from "@/context/language-context";
+import { useAuth } from "@/context/auth-context";
 
-function PostFeed({ posts, currentUser }: { posts: Post[], currentUser: User }) {
-  const { t } = useLanguage();
-  // A simple simulation of a logged-in user.
-  // In a real app, this would come from an auth context.
-  const [isLoggedIn, setIsLoggedIn] = useState(true);
-  
-  if (!isLoggedIn) {
-     return (
-       <div className="flex flex-col items-center justify-center gap-4 p-8 text-center">
-         <h2 className="text-2xl font-bold">{t('welcome_to_app')}</h2>
-         <p className="text-muted-foreground">
-           {t('login_prompt')}
-         </p>
-         <div className="flex gap-4">
-           <Button asChild>
-             <Link href="/auth">{t('login')}</Link>
-           </Button>
-         </div>
-       </div>
-     );
-  }
-
+function PostFeed({ posts, currentUser }: { posts: Post[], currentUser: User | null }) {
   return (
     <div className="flex flex-col">
       {posts.map((post) => (
@@ -43,6 +21,7 @@ function PostFeed({ posts, currentUser }: { posts: Post[], currentUser: User }) 
 
 export default function HomePage() {
   const { t } = useLanguage();
+  const { user: currentUser } = useAuth();
   const [allPosts] = useState<Post[]>(mockPosts);
   const [cityPosts] = useState<Post[]>(mockPosts.filter(p => p.location?.includes('الرياض')));
   const [activeTab, setActiveTab] = useState("all");
@@ -105,10 +84,10 @@ export default function HomePage() {
             <TabsTrigger value="my-city" className={activeTabTriggerStyle}>{t('my_city')}</TabsTrigger>
           </TabsList>
           <TabsContent value="all">
-            <PostFeed posts={allPosts} currentUser={mockUser} />
+            <PostFeed posts={allPosts} currentUser={currentUser} />
           </TabsContent>
           <TabsContent value="my-city">
-            <PostFeed posts={cityPosts} currentUser={mockUser} />
+            <PostFeed posts={cityPosts} currentUser={currentUser} />
           </TabsContent>
         </Tabs>
       </div>

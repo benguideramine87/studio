@@ -144,6 +144,14 @@ const translations: Record<string, Record<Language, string>> = {
     'table_pending': { arabic: 'قيد الانتظار', english: 'Pending', french: 'En attente' },
     'reports_overview': { arabic: 'نظرة عامة على البلاغات', english: 'Reports Overview', french: 'Aperçu des signalements' },
     'reports_overview_desc': { arabic: 'توزيع البلاغات التي تم حلها والتي قيد الانتظار', english: 'Distribution of solved and pending reports', french: 'Distribution des signalements résolus et en attente' },
+
+    // Auth flow
+    'login_required_title': { arabic: 'مطلوب تسجيل الدخول', english: 'Login Required', french: 'Connexion requise' },
+    'login_required_desc': { arabic: 'يرجى تسجيل الدخول لتتمكن من التفاعل مع المنشورات.', english: 'Please log in to interact with posts.', french: 'Veuillez vous connecter pour interagir avec les publications.' },
+    'account_access_denied_title': { arabic: 'صفحة خاصة بالأعضاء', english: 'Members Only Page', french: 'Page réservée aux membres' },
+    'account_access_denied_desc': { arabic: 'يرجى تسجيل الدخول لعرض صفحة حسابك.', english: 'Please log in to view your account page.', french: 'Veuillez vous connecter pour voir votre page de compte.' },
+    'posting_access_denied_title': { arabic: 'النشر متاح للأعضاء فقط', english: 'Posting is for Members Only', french: 'La publication est réservée aux membres' },
+    'posting_access_denied_desc': { arabic: 'يرجى تسجيل الدخول أو إنشاء حساب لتتمكن من نشر البلاغات والأخبار.', english: 'Please log in or create an account to post reports and news.', french: 'Veuillez vous connecter ou créer un compte pour publier des rapports et des actualités.' },
 };
 
 const LanguageContext = createContext<LanguageContextType | undefined>(undefined);
