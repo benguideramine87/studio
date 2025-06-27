@@ -24,7 +24,7 @@ export default function NewPostPage() {
 
   const postSchema = z.object({
     content: z.string().optional(),
-    postType: z.enum(["news", "problem"], { required_error: t('post_type_required') }),
+    postType: z.enum(["news", "problem", "announcement"], { required_error: t('post_type_required') }),
     problemType: z.string().optional(),
     location: z.string().optional(),
     media: z.any().optional(),
@@ -109,8 +109,16 @@ export default function NewPostPage() {
                         <RadioGroup
                           onValueChange={field.onChange}
                           defaultValue={field.value}
-                          className="flex space-x-4 space-x-reverse"
+                          className="flex flex-wrap gap-x-4 gap-y-2"
                         >
+                          {mockUser.isPremium && (
+                            <FormItem className="flex items-center space-x-2 space-x-reverse">
+                              <FormControl>
+                                <RadioGroupItem value="announcement" />
+                              </FormControl>
+                              <FormLabel className="font-normal">{t('announcement')}</FormLabel>
+                            </FormItem>
+                          )}
                           <FormItem className="flex items-center space-x-2 space-x-reverse">
                             <FormControl>
                               <RadioGroupItem value="news" />

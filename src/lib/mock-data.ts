@@ -71,6 +71,21 @@ export const mockPosts: Post[] = [
     createdAt: '1h',
   },
   {
+    id: 'post-5',
+    user: mockUsers[3], // بلدية الرياض (premium)
+    content: 'إعلان: سيتم قطع المياه عن حي العليا غداً من الساعة 8 صباحاً إلى 2 ظهراً لأعمال الصيانة. نرجو من السكان أخذ احتياطاتهم.',
+    type: 'announcement',
+    location: 'الرياض, السعودية',
+    stats: {
+      likes: 200,
+      yellowCards: 10,
+      redCards: 0,
+      comments: 30,
+      shares: 80,
+    },
+    createdAt: '1d',
+  },
+  {
     id: 'post-3',
     user: mockUsers[2],
     content: 'تكدس النفايات في حديقة الياسمين منذ أسبوع. الرائحة لا تطاق والحشرات تملأ المكان. نحتاج تدخل فوري.',

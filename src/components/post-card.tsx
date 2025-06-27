@@ -89,6 +89,9 @@ export default function PostCard({ post, currentUser }: PostCardProps) {
                         {post.type === 'news' && (
                             <Badge variant="outline" className="whitespace-nowrap text-primary border-primary">{t('news')}</Badge>
                         )}
+                        {post.type === 'announcement' && (
+                            <Badge variant="outline" className="whitespace-nowrap text-yellow-600 border-yellow-500">{t('announcement')}</Badge>
+                        )}
                     </div>
                 </div>
                 <DropdownMenu>
