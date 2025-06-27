@@ -1,3 +1,4 @@
+
 'use client';
 
 import React, { createContext, useState, useContext, ReactNode, useEffect } from 'react';
@@ -98,6 +99,7 @@ const translations: Record<string, Record<Language, string>> = {
     'location_example': { arabic: 'مثال: الرياض, حي الملز', english: 'e.g. Riyadh, Al-Malaz District', french: 'Ex : Riyad, Quartier Al-Malaz' },
     'location_required_err': { arabic: 'تحديد المكان إجباري عند الإبلاغ عن مشكلة.', english: 'Location is required when reporting a problem.', french: 'L\'emplacement est requis lors du signalement d\'un problème.' },
     'publish': { arabic: 'نشر', english: 'Publish', french: 'Publier' },
+    'premium_only': { arabic: 'خاص بالحسابات المميزة', english: 'For premium accounts', french: 'Pour les comptes premium' },
 
     // Notifications Page
     'no_new_notifications': { arabic: 'لا توجد إشعارات جديدة.', english: 'No new notifications.', french: 'Aucune nouvelle notification.' },

@@ -17,6 +17,7 @@ import { Input } from "@/components/ui/input";
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
 import { mockUser } from "@/lib/mock-data";
 import { useLanguage } from "@/context/language-context";
+import { cn } from "@/lib/utils";
 
 
 export default function NewPostPage() {
@@ -111,14 +112,15 @@ export default function NewPostPage() {
                           defaultValue={field.value}
                           className="flex flex-wrap gap-x-4 gap-y-2"
                         >
-                          {mockUser.isPremium && (
-                            <FormItem className="flex items-center space-x-2 space-x-reverse">
-                              <FormControl>
-                                <RadioGroupItem value="announcement" />
-                              </FormControl>
-                              <FormLabel className="font-normal">{t('announcement')}</FormLabel>
-                            </FormItem>
-                          )}
+                           <FormItem className="flex items-center space-x-2 space-x-reverse">
+                            <FormControl>
+                              <RadioGroupItem value="announcement" disabled={!mockUser.isPremium} />
+                            </FormControl>
+                            <FormLabel className={cn("font-normal", !mockUser.isPremium && "cursor-not-allowed opacity-60")}>
+                              {t('announcement')}
+                              {!mockUser.isPremium && <span className="text-xs text-primary/80 font-medium mx-1">({t('premium_only')})</span>}
+                            </FormLabel>
+                          </FormItem>
                           <FormItem className="flex items-center space-x-2 space-x-reverse">
                             <FormControl>
                               <RadioGroupItem value="news" />
