@@ -20,12 +20,17 @@ import {
 
 const totalReports = mockPosts.filter(p => p.type === 'problem').length;
 const solvedReports = mockPosts.filter(p => p.type === 'problem' && p.problemStatus === 'solved').length;
-const pendingReports = totalReports - solvedReports;
+const receivedReports = mockPosts.filter(p => p.type === 'problem' && p.problemStatus === 'received').length;
+const pendingReports = totalReports - solvedReports - receivedReports;
 
 const chartConfig = {
     solved: {
       label: "Solved",
       color: "hsl(var(--chart-2))",
+    },
+    received: {
+      label: "Received",
+      color: "hsl(var(--chart-1))",
     },
     pending: {
       label: "Pending",
@@ -38,11 +43,13 @@ export default function StatsPage() {
   
   const chartData = [
     { name: t('solved_reports'), value: solvedReports, fill: "var(--color-solved)" },
+    { name: t('received_reports'), value: receivedReports, fill: "var(--color-received)" },
     { name: t('pending_reports'), value: pendingReports, fill: "var(--color-pending)" },
   ]
 
   // Translate chart config labels
   chartConfig.solved.label = t('solved_reports');
+  chartConfig.received.label = t('received_reports');
   chartConfig.pending.label = t('pending_reports');
 
   const problemTypes: Exclude<Post['problemType'], undefined>[] = ['infrastructure', 'health', 'administrative', 'other'];
@@ -50,8 +57,9 @@ export default function StatsPage() {
   const problemTypeStats = problemTypes.map(type => {
       const total = mockPosts.filter(p => p.problemType === type).length;
       const solved = mockPosts.filter(p => p.problemType === type && p.problemStatus === 'solved').length;
-      const pending = total - solved;
-      return { type, total, solved, pending };
+      const received = mockPosts.filter(p => p.problemType === type && p.problemStatus === 'received').length;
+      const pending = total - solved - received;
+      return { type, total, solved, received, pending };
   });
 
   return (
@@ -115,6 +123,10 @@ export default function StatsPage() {
                             <div className="h-2.5 w-2.5 rounded-full bg-[hsl(var(--chart-2))]"></div>
                             <span className="text-muted-foreground">{t('solved_reports')}: {solvedReports}</span>
                         </div>
+                        <div className="flex items-center gap-2">
+                            <div className="h-2.5 w-2.5 rounded-full bg-[hsl(var(--chart-1))]"></div>
+                            <span className="text-muted-foreground">{t('received_reports')}: {receivedReports}</span>
+                        </div>
                          <div className="flex items-center gap-2">
                             <div className="h-2.5 w-2.5 rounded-full bg-[hsl(var(--chart-3))]"></div>
                             <span className="text-muted-foreground">{t('pending_reports')}: {pendingReports}</span>
@@ -134,6 +146,7 @@ export default function StatsPage() {
                             <TableRow>
                                 <TableHead>{t('table_type')}</TableHead>
                                 <TableHead className="text-center">{t('table_total')}</TableHead>
+                                <TableHead className="text-center">{t('table_received')}</TableHead>
                                 <TableHead className="text-center">{t('table_solved')}</TableHead>
                                 <TableHead className="text-center">{t('table_pending')}</TableHead>
                             </TableRow>
@@ -143,6 +156,7 @@ export default function StatsPage() {
                                 <TableRow key={item.type}>
                                     <TableCell className="font-medium">{t(item.type)}</TableCell>
                                     <TableCell className="text-center font-semibold">{item.total}</TableCell>
+                                    <TableCell className="text-center font-semibold text-blue-600">{item.received}</TableCell>
                                     <TableCell className="text-center font-semibold text-green-600">{item.solved}</TableCell>
                                     <TableCell className="text-center font-semibold text-yellow-600">{item.pending}</TableCell>
                                 </TableRow>
