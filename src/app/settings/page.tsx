@@ -3,7 +3,7 @@
 
 import AppShell from "@/components/app-shell";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
-import { Settings, Languages, Sun, Moon, User, LogOut, ChevronRight } from "lucide-react";
+import { Settings, Languages, Sun, Moon, User, LogOut, ChevronRight, X } from "lucide-react";
 import { useLanguage } from "@/context/language-context";
 import { Switch } from "@/components/ui/switch";
 import { useState, useEffect } from "react";
@@ -43,9 +43,14 @@ export default function SettingsPage() {
       <main className="w-full p-4">
         <Card>
           <CardHeader>
-            <CardTitle className="flex items-center gap-2">
-                <Settings />
-                {t('settings')}
+            <CardTitle className="flex items-center justify-between gap-2">
+                <div className="flex items-center gap-2">
+                    <Settings />
+                    {t('settings')}
+                </div>
+                <Button variant="ghost" size="icon" onClick={() => router.back()} aria-label={t('close')}>
+                    <X className="h-5 w-5" />
+                </Button>
             </CardTitle>
              <CardDescription>
                 {t('settings_page_desc', 'Manage your account and preferences.')}

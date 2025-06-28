@@ -15,6 +15,7 @@ interface LanguageContextType {
 
 // Simple dictionary for translations
 const translations: Record<string, Record<Language, string>> = {
+    'close': { arabic: 'إغلاق', english: 'Close', french: 'Fermer' },
     // Header
     'settings': { arabic: 'الإعدادات', english: 'Settings', french: 'Paramètres' },
     'choose_language': { arabic: 'اختيار اللغة', english: 'Choose Language', french: 'Choisir la langue' },
