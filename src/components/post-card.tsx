@@ -3,7 +3,7 @@
 
 import Image from "next/image";
 import { useState } from "react";
-import { MessageCircle, MoreHorizontal, CheckCircle2, ThumbsUp, Share2, Flag, UserMinus, UserPlus } from "lucide-react";
+import { MessageCircle, MoreHorizontal, CheckCircle2, ThumbsUp, Share2, Flag, UserMinus, UserPlus, MapPin } from "lucide-react";
 import type { Post, User } from "@/lib/types";
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
 import { Button } from "@/components/ui/button";
@@ -160,6 +160,13 @@ export default function PostCard({ post, currentUser }: PostCardProps) {
                 </DropdownMenu>
             </div>
 
+            {post.location && (
+                <div className="flex items-center gap-1 text-sm text-muted-foreground mt-1">
+                    <MapPin className="h-4 w-4" />
+                    <span>{post.location}</span>
+                </div>
+            )}
+
             <div className="mt-2 text-start">
                 {post.type === 'problem' && post.problemType && (
                     <p className="font-bold text-foreground">
@@ -173,8 +180,6 @@ export default function PostCard({ post, currentUser }: PostCardProps) {
             
             {post.type === 'problem' && (
                 <div className="mt-4 space-y-3">
-                    {post.location && <Badge variant="secondary">{post.location}</Badge>}
-                    
                     {receivedBy && <StatusUpdate user={receivedBy.user} timestamp={receivedBy.at} label={t('received_by_line')} />}
                     {solvedBy && <StatusUpdate user={solvedBy.user} timestamp={solvedBy.at} label={t('solved_by_line')} />}
                     
