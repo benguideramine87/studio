@@ -83,12 +83,14 @@ export default function HomePage() {
             <TabsTrigger value="all" className={activeTabTriggerStyle}>{t('all')}</TabsTrigger>
             <TabsTrigger value="my-city" className={activeTabTriggerStyle}>{t('my_city')}</TabsTrigger>
           </TabsList>
-          <TabsContent value="all">
-            <PostFeed posts={allPosts} currentUser={currentUser} />
-          </TabsContent>
-          <TabsContent value="my-city">
-            <PostFeed posts={cityPosts} currentUser={currentUser} />
-          </TabsContent>
+          <div className="mx-auto w-full max-w-2xl">
+            <TabsContent value="all">
+              <PostFeed posts={allPosts} currentUser={currentUser} />
+            </TabsContent>
+            <TabsContent value="my-city">
+              <PostFeed posts={cityPosts} currentUser={currentUser} />
+            </TabsContent>
+          </div>
         </Tabs>
       </div>
     </AppShell>
