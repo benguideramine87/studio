@@ -1,4 +1,6 @@
+
 import type { User, Post } from './types';
+import { subMonths, subHours, subDays } from 'date-fns';
 
 export const mockUser: User = {
   id: 'user-1',
@@ -53,7 +55,7 @@ export const mockPosts: Post[] = [
       comments: 34,
       shares: 12,
     },
-    createdAt: '2h',
+    createdAt: subHours(new Date(), 2),
   },
   {
     id: 'post-2',
@@ -68,7 +70,7 @@ export const mockPosts: Post[] = [
       comments: 50,
       shares: 25,
     },
-    createdAt: '1h',
+    createdAt: subHours(new Date(), 1),
   },
   {
     id: 'post-5',
@@ -83,7 +85,7 @@ export const mockPosts: Post[] = [
       comments: 30,
       shares: 80,
     },
-    createdAt: '1d',
+    createdAt: subDays(new Date(), 1),
   },
   {
     id: 'post-3',
@@ -102,7 +104,7 @@ export const mockPosts: Post[] = [
       comments: 19,
       shares: 5,
     },
-    createdAt: '5h',
+    createdAt: subMonths(new Date(), 4), // older post
   },
     {
     id: 'post-4',
@@ -120,6 +122,40 @@ export const mockPosts: Post[] = [
       comments: 78,
       shares: 30,
     },
-    createdAt: '8h',
+    createdAt: subMonths(new Date(), 7), // even older
+  },
+  {
+    id: 'post-6',
+    user: mockUsers[1],
+    content: 'شكوى بخصوص إنارة الشوارع المعطلة في حي النرجس. الظلام دامس في الليل مما يشكل خطراً على المارة.',
+    type: 'problem',
+    problemType: 'infrastructure',
+    location: 'الرياض, السعودية',
+    problemStatus: 'pending',
+    stats: {
+      likes: 33,
+      yellowCards: 95,
+      redCards: 3,
+      comments: 22,
+      shares: 8,
+    },
+    createdAt: subDays(new Date(), 10),
+  },
+  {
+    id: 'post-7',
+    user: mockUsers[2],
+    content: 'مستوصف الحي يفتقر لأطباء متخصصين في الأطفال. نرجو توفير الكوادر الطبية اللازمة.',
+    type: 'problem',
+    problemType: 'health',
+    location: 'الرياض, السعودية',
+    problemStatus: 'pending',
+    stats: {
+      likes: 50,
+      yellowCards: 110,
+      redCards: 2,
+      comments: 40,
+      shares: 15,
+    },
+    createdAt: subMonths(new Date(), 10), // older
   },
 ];

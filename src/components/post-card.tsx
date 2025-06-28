@@ -19,6 +19,8 @@ import {
   DropdownMenuTrigger,
 } from "@/components/ui/dropdown-menu";
 import { useToast } from "@/hooks/use-toast";
+import { formatDistanceToNow } from 'date-fns';
+import { arSA, enUS, fr } from 'date-fns/locale';
 
 interface PostCardProps {
   post: Post;
@@ -54,13 +56,24 @@ function StatusUpdate({ user, timestamp, label }: { user: User; timestamp: strin
 
 
 export default function PostCard({ post, currentUser }: PostCardProps) {
-  const { t } = useLanguage();
+  const { t, language } = useLanguage();
   const { toast } = useToast();
   const [animatingCard, setAnimatingCard] = useState<'yellow' | 'red' | null>(null);
   
   const [problemStatus, setProblemStatus] = useState(post.problemStatus);
   const [receivedBy, setReceivedBy] = useState(post.receivedByInfo);
   const [solvedBy, setSolvedBy] = useState(post.solvedByInfo);
+  
+  const locales = {
+    arabic: arSA,
+    english: enUS,
+    french: fr,
+  };
+
+  const timeAgo = formatDistanceToNow(post.createdAt, {
+    addSuffix: true,
+    locale: locales[language],
+  });
 
 
   const handleCardClick = (cardType: 'yellow' | 'red') => {
@@ -124,7 +137,7 @@ export default function PostCard({ post, currentUser }: PostCardProps) {
                     <span className="font-bold text-base truncate">{post.user.name}</span>
                     <div className="flex items-center gap-2 flex-shrink-0">
                         {post.user.isPremium && <CheckCircle2 className="h-4 w-4 text-primary" />}
-                        <span className="text-muted-foreground">· {post.createdAt}</span>
+                        <span className="text-muted-foreground">· {timeAgo}</span>
                         <Badge variant="outline" className="whitespace-nowrap text-primary border-primary">{t(post.type)}</Badge>
                     </div>
                 </div>

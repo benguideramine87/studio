@@ -1,3 +1,4 @@
+
 import type { LucideIcon } from "lucide-react";
 
 export type User = {
@@ -27,7 +28,7 @@ export type Post = {
     comments: number;
     shares: number;
   };
-  createdAt: string;
+  createdAt: Date;
 };
 
 export type NavItem = {

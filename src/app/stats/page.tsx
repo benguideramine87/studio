@@ -1,6 +1,7 @@
 
 "use client";
 
+import { useMemo, useState } from "react";
 import AppShell from "@/components/app-shell";
 import { Card, CardContent, CardHeader, CardTitle, CardDescription } from "@/components/ui/card";
 import { useLanguage } from "@/context/language-context";
@@ -17,11 +18,8 @@ import {
   ChartTooltipContent,
   type ChartConfig,
 } from "@/components/ui/chart"
-
-const totalReports = mockPosts.filter(p => p.type === 'problem').length;
-const solvedReports = mockPosts.filter(p => p.type === 'problem' && p.problemStatus === 'solved').length;
-const receivedReports = mockPosts.filter(p => p.type === 'problem' && p.problemStatus === 'received').length;
-const pendingReports = totalReports - solvedReports - receivedReports;
+import { subMonths } from "date-fns";
+import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 
 const chartConfig = {
     solved: {
@@ -40,7 +38,23 @@ const chartConfig = {
 
 export default function StatsPage() {
   const { t, direction } = useLanguage();
+  const [timeRange, setTimeRange] = useState("3"); // Default to last 3 months
   
+  const filteredPosts = useMemo(() => {
+    const now = new Date();
+    const monthsToSubtract = parseInt(timeRange, 10);
+    if (isNaN(monthsToSubtract)) return mockPosts;
+
+    const cutoffDate = subMonths(now, monthsToSubtract);
+    return mockPosts.filter(post => post.createdAt >= cutoffDate);
+  }, [timeRange]);
+
+  const totalReports = filteredPosts.filter(p => p.type === 'problem').length;
+  const solvedReports = filteredPosts.filter(p => p.type === 'problem' && p.problemStatus === 'solved').length;
+  const receivedReports = filteredPosts.filter(p => p.type === 'problem' && p.problemStatus === 'received').length;
+  const pendingReports = totalReports - solvedReports - receivedReports;
+
+
   const chartData = [
     { name: t('solved_reports'), value: solvedReports, fill: "var(--color-solved)" },
     { name: t('received_reports'), value: receivedReports, fill: "var(--color-received)" },
@@ -55,9 +69,9 @@ export default function StatsPage() {
   const problemTypes: Exclude<Post['problemType'], undefined>[] = ['infrastructure', 'health', 'administrative', 'other'];
 
   const problemTypeStats = problemTypes.map(type => {
-      const total = mockPosts.filter(p => p.problemType === type).length;
-      const solved = mockPosts.filter(p => p.problemType === type && p.problemStatus === 'solved').length;
-      const received = mockPosts.filter(p => p.problemType === type && p.problemStatus === 'received').length;
+      const total = filteredPosts.filter(p => p.problemType === type).length;
+      const solved = filteredPosts.filter(p => p.problemType === type && p.problemStatus === 'solved').length;
+      const received = filteredPosts.filter(p => p.problemType === type && p.problemStatus === 'received').length;
       const pending = total - solved - received;
       return { type, total, solved, received, pending };
   });
@@ -73,11 +87,24 @@ export default function StatsPage() {
                             <TrendingUp />
                             {t('statistics_for_city', 'الرياض')}
                         </CardTitle>
-                        <div className="flex w-full max-w-sm items-center space-x-2 space-x-reverse">
-                            <Input type="text" placeholder={t('search_by_city')} dir={direction} />
-                            <Button type="submit" size="icon">
-                                <Search className="h-4 w-4"/>
-                            </Button>
+                        <div className="flex w-full flex-col sm:flex-row sm:w-auto items-center gap-2">
+                             <div className="flex w-full sm:w-auto items-center space-x-2 space-x-reverse">
+                                <Input type="text" placeholder={t('search_by_city')} dir={direction} className="w-full sm:w-auto" />
+                                <Button type="submit" size="icon">
+                                    <Search className="h-4 w-4"/>
+                                </Button>
+                            </div>
+                           <Select value={timeRange} onValueChange={setTimeRange}>
+                                <SelectTrigger className="w-full sm:w-[180px]">
+                                    <SelectValue placeholder={t('time_range')} />
+                                </SelectTrigger>
+                                <SelectContent>
+                                    <SelectItem value="3">{t('last_3_months')}</SelectItem>
+                                    <SelectItem value="6">{t('last_6_months')}</SelectItem>
+                                    <SelectItem value="9">{t('last_9_months')}</SelectItem>
+                                    <SelectItem value="12">{t('last_year')}</SelectItem>
+                                </SelectContent>
+                            </Select>
                         </div>
                     </div>
                 </CardHeader>

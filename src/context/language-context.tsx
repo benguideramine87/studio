@@ -126,6 +126,7 @@ const translations: Record<string, Record<Language, string>> = {
     'status_received': { arabic: 'قيد المتابعة', english: 'In Progress', french: 'En cours' },
     'received_by_line': { arabic: 'تم الاستلام بواسطة', english: 'Received by', french: 'Reçu par' },
     'solved_by_line': { arabic: 'تم الحل بواسطة', english: 'Solved by', french: 'Résolu par' },
+    'now': { arabic: 'الآن', english: 'now', french: 'maintenant' },
 
     // Stats Page
     'statistics': { arabic: 'الإحصائيات', english: 'Statistics', french: 'Statistiques' },
@@ -145,6 +146,12 @@ const translations: Record<string, Record<Language, string>> = {
     'table_pending': { arabic: 'قيد الانتظار', english: 'Pending', french: 'En attente' },
     'reports_overview': { arabic: 'نظرة عامة على البلاغات', english: 'Reports Overview', french: 'Aperçu des signalements' },
     'reports_overview_desc': { arabic: 'توزيع البلاغات التي تم حلها والتي قيد الانتظار', english: 'Distribution of solved and pending reports', french: 'Distribution des signalements résolus et en attente' },
+    'time_range': { arabic: 'النطاق الزمني', english: 'Time Range', french: 'Période' },
+    'last_3_months': { arabic: 'آخر 3 أشهر', english: 'Last 3 Months', french: '3 derniers mois' },
+    'last_6_months': { arabic: 'آخر 6 أشهر', english: 'Last 6 Months', french: '6 derniers mois' },
+    'last_9_months': { arabic: 'آخر 9 أشهر', english: 'Last 9 Months', french: '9 derniers mois' },
+    'last_year': { arabic: 'آخر سنة', english: 'Last Year', french: 'Dernière année' },
+
 
     // Auth flow
     'login_required_title': { arabic: 'مطلوب تسجيل الدخول', english: 'Login Required', french: 'Connexion requise' },
