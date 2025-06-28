@@ -129,8 +129,7 @@ export default function StatsPage() {
                             data={chartData}
                             dataKey="value"
                             nameKey="name"
-                            innerRadius={60}
-                            outerRadius={80}
+                            outerRadius={100}
                             strokeWidth={2}
                             >
                             {chartData.map((entry, index) => (
