@@ -2,7 +2,7 @@
 "use client"
 
 import Link from "next/link";
-import { Search, Bell } from "lucide-react";
+import { Search, Bell, Settings } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogTrigger } from "@/components/ui/dialog";
 import { Input } from "@/components/ui/input";
@@ -95,12 +95,17 @@ export default function Header({ className }: { className?: string }) {
       <div className="flex items-center gap-2">
         <SearchDialog />
         {user && (
-            <Link href="/notifications">
+          <Link href="/notifications">
             <Button variant="ghost" size="icon" aria-label={t('notifications')}>
                 <Bell className="h-6 w-6" />
             </Button>
-            </Link>
+          </Link>
         )}
+        <Link href="/settings">
+          <Button variant="ghost" size="icon" aria-label={t('settings')}>
+            <Settings className="h-6 w-6" />
+          </Button>
+        </Link>
       </div>
     </header>
   );
