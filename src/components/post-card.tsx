@@ -125,15 +125,7 @@ export default function PostCard({ post, currentUser }: PostCardProps) {
                     <div className="flex items-center gap-2 flex-shrink-0">
                         {post.user.isPremium && <CheckCircle2 className="h-4 w-4 text-primary" />}
                         <span className="text-muted-foreground">· {post.createdAt}</span>
-                         {post.type === 'problem' && (
-                            <Badge variant="outline" className="whitespace-nowrap text-destructive border-destructive">{t('problem')}</Badge>
-                        )}
-                        {post.type === 'news' && (
-                            <Badge variant="outline" className="whitespace-nowrap text-primary border-primary">{t('news')}</Badge>
-                        )}
-                        {post.type === 'announcement' && (
-                            <Badge variant="outline" className="whitespace-nowrap text-yellow-600 border-yellow-500">{t('announcement')}</Badge>
-                        )}
+                        <Badge variant="outline" className="whitespace-nowrap text-primary border-primary">{t(post.type)}</Badge>
                     </div>
                 </div>
                 <DropdownMenu>
