@@ -11,7 +11,7 @@ import { Button } from "@/components/ui/button";
 import { mockPosts } from "@/lib/mock-data";
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/components/ui/table";
 import type { Post } from "@/lib/types";
-import { Pie, PieChart, Cell } from "recharts"
+import { Pie, PieChart } from "recharts"
 import {
   ChartContainer,
   ChartTooltip,
@@ -54,12 +54,11 @@ export default function StatsPage() {
   const receivedReports = filteredPosts.filter(p => p.type === 'problem' && p.problemStatus === 'received').length;
   const pendingReports = totalReports - solvedReports - receivedReports;
 
-
   const chartData = [
-    { name: t('solved_reports'), value: solvedReports, fill: "var(--color-solved)" },
-    { name: t('received_reports'), value: receivedReports, fill: "var(--color-received)" },
     { name: t('pending_reports'), value: pendingReports, fill: "var(--color-pending)" },
-  ]
+    { name: t('received_reports'), value: receivedReports, fill: "var(--color-received)" },
+    { name: t('solved_reports'), value: solvedReports, fill: "var(--color-solved)" },
+  ];
 
   // Translate chart config labels
   chartConfig.solved.label = t('solved_reports');
@@ -122,24 +121,17 @@ export default function StatsPage() {
                     >
                         <PieChart>
                             <ChartTooltip
-                            cursor={false}
-                            content={<ChartTooltipContent hideLabel />}
+                                cursor={false}
+                                content={<ChartTooltipContent hideLabel />}
                             />
                             <Pie
-                            data={chartData}
-                            dataKey="value"
-                            nameKey="name"
-                            outerRadius={100}
-                            strokeWidth={2}
-                            >
-                            {chartData.map((entry, index) => (
-                                <Cell
-                                key={`cell-${index}`}
-                                fill={entry.fill}
-                                className="focus:outline-none"
-                                />
-                            ))}
-                            </Pie>
+                                data={chartData}
+                                dataKey="value"
+                                nameKey="name"
+                                outerRadius={100}
+                                innerRadius={0}
+                                strokeWidth={2}
+                            />
                         </PieChart>
                     </ChartContainer>
                     <div className="flex w-full max-w-xs flex-col gap-4 text-base">
@@ -149,10 +141,10 @@ export default function StatsPage() {
                         </div>
                         <div className="flex items-center justify-between text-muted-foreground">
                             <div className="flex items-center gap-2">
-                                <div className="h-3 w-3 rounded-full bg-[hsl(var(--chart-2))]"></div>
-                                <span>{t('solved_reports')}</span>
+                                <div className="h-3 w-3 rounded-full bg-muted-foreground"></div>
+                                <span>{t('pending_reports')}</span>
                             </div>
-                            <span className="font-semibold text-foreground">{solvedReports}</span>
+                            <span className="font-semibold text-foreground">{pendingReports}</span>
                         </div>
                         <div className="flex items-center justify-between text-muted-foreground">
                             <div className="flex items-center gap-2">
@@ -163,10 +155,10 @@ export default function StatsPage() {
                         </div>
                          <div className="flex items-center justify-between text-muted-foreground">
                             <div className="flex items-center gap-2">
-                                <div className="h-3 w-3 rounded-full bg-muted-foreground"></div>
-                                <span>{t('pending_reports')}</span>
+                                <div className="h-3 w-3 rounded-full bg-[hsl(var(--chart-2))]"></div>
+                                <span>{t('solved_reports')}</span>
                             </div>
-                            <span className="font-semibold text-foreground">{pendingReports}</span>
+                            <span className="font-semibold text-foreground">{solvedReports}</span>
                         </div>
                     </div>
                 </CardContent>
@@ -183,9 +175,9 @@ export default function StatsPage() {
                             <TableRow>
                                 <TableHead>{t('table_type')}</TableHead>
                                 <TableHead className="text-center">{t('table_total')}</TableHead>
+                                <TableHead className="text-center">{t('table_pending')}</TableHead>
                                 <TableHead className="text-center">{t('table_received')}</TableHead>
                                 <TableHead className="text-center">{t('table_solved')}</TableHead>
-                                <TableHead className="text-center">{t('table_pending')}</TableHead>
                             </TableRow>
                         </TableHeader>
                         <TableBody>
@@ -193,9 +185,9 @@ export default function StatsPage() {
                                 <TableRow key={item.type}>
                                     <TableCell className="font-medium">{t(item.type)}</TableCell>
                                     <TableCell className="text-center font-semibold">{item.total}</TableCell>
+                                    <TableCell className="text-center font-semibold text-gray-500">{item.pending}</TableCell>
                                     <TableCell className="text-center font-semibold text-orange-500">{item.received}</TableCell>
                                     <TableCell className="text-center font-semibold text-green-600">{item.solved}</TableCell>
-                                    <TableCell className="text-center font-semibold text-gray-500">{item.pending}</TableCell>
                                 </TableRow>
                             ))}
                         </TableBody>
