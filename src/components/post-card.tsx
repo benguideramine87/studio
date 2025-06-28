@@ -3,7 +3,7 @@
 
 import Image from "next/image";
 import { useState } from "react";
-import { MessageCircle, MoreHorizontal, CheckCircle2, ThumbsUp, Share2, Flag, UserMinus, UserPlus, MapPin } from "lucide-react";
+import { MessageCircle, MoreHorizontal, CheckCircle2, ThumbsUp, Share2, Flag, UserMinus, UserPlus, MapPin, Bookmark } from "lucide-react";
 import type { Post, User } from "@/lib/types";
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
 import { Button } from "@/components/ui/button";
@@ -135,6 +135,11 @@ export default function PostCard({ post, currentUser }: PostCardProps) {
                     </Button>
                   </DropdownMenuTrigger>
                   <DropdownMenuContent align="end">
+                    <DropdownMenuItem>
+                        <Bookmark className="mr-2 h-4 w-4" />
+                        <span>{t('save_post')}</span>
+                    </DropdownMenuItem>
+                    <DropdownMenuSeparator />
                      <DropdownMenuItem>
                         <UserPlus className="mr-2 h-4 w-4" />
                         <span>{t('follow_user')}</span>
