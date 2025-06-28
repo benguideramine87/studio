@@ -1,4 +1,3 @@
-
 "use client";
 
 import AppShell from "@/components/app-shell";
@@ -93,7 +92,7 @@ export default function SettingsPage() {
                   <div className="flex items-center justify-between rounded-lg border p-4 hover:bg-accent transition-colors cursor-pointer">
                     <div className="flex items-center gap-3">
                       <User className="h-5 w-5 text-muted-foreground" />
-                      <span className="font-medium">{t('my_account')}</span>
+                      <span className="font-medium">{t('account_settings_link')}</span>
                     </div>
                     <ChevronRight className="h-5 w-5 text-muted-foreground" />
                   </div>
