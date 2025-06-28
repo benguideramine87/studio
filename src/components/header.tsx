@@ -1,9 +1,8 @@
 
 "use client"
 
-import { useState, useEffect } from "react";
 import Link from "next/link";
-import { Search, Bell, Settings, X, Languages, User, Moon, Sun, LogOut, LogIn } from "lucide-react";
+import { Search, Bell } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogTrigger } from "@/components/ui/dialog";
 import { Input } from "@/components/ui/input";
@@ -12,24 +11,8 @@ import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@
 import { Form } from "./ui/form";
 import { useForm } from "react-hook-form";
 import { cn } from "@/lib/utils";
-import { 
-  DropdownMenu, 
-  DropdownMenuContent, 
-  DropdownMenuItem, 
-  DropdownMenuLabel, 
-  DropdownMenuSeparator, 
-  DropdownMenuTrigger,
-  DropdownMenuSub,
-  DropdownMenuSubContent,
-  DropdownMenuSubTrigger,
-  DropdownMenuPortal,
-  DropdownMenuRadioGroup,
-  DropdownMenuRadioItem
-} from "@/components/ui/dropdown-menu";
-import { Switch } from "@/components/ui/switch";
 import { useLanguage } from "@/context/language-context";
 import { useAuth } from "@/context/auth-context";
-import { useRouter } from "next/navigation";
 
 function SearchDialog() {
   const form = useForm();
@@ -98,38 +81,8 @@ function SearchDialog() {
 }
 
 export default function Header({ className }: { className?: string }) {
-  const [isDarkMode, setIsDarkMode] = useState(false);
-  const { language, setLanguage, t } = useLanguage();
-  const { user, logout } = useAuth();
-  const router = useRouter();
-
-  useEffect(() => {
-    const savedTheme = localStorage.getItem('theme');
-    const prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
-    if (savedTheme === 'dark' || (!savedTheme && prefersDark)) {
-        document.documentElement.classList.add('dark');
-        setIsDarkMode(true);
-    } else {
-        document.documentElement.classList.remove('dark');
-        setIsDarkMode(false);
-    }
-  }, []);
-
-  const handleThemeChange = (isDark: boolean) => {
-    setIsDarkMode(isDark);
-    if (isDark) {
-        document.documentElement.classList.add('dark');
-        localStorage.setItem('theme', 'dark');
-    } else {
-        document.documentElement.classList.remove('dark');
-        localStorage.setItem('theme', 'light');
-    }
-  };
-
-  const handleLogout = () => {
-    logout();
-    router.push('/');
-  };
+  const { t } = useLanguage();
+  const { user } = useAuth();
 
   return (
     <header className={cn(
@@ -137,7 +90,7 @@ export default function Header({ className }: { className?: string }) {
       className
     )}>
       <div className="flex items-center gap-2">
-        <h1 className="text-xl font-bold text-primary">{t('app_name')}</h1>
+         <svg role="img" aria-label={t('app_name')} className="h-8 w-8 text-primary" viewBox="0 0 24 24" fill="currentColor" xmlns="http://www.w3.org/2000/svg"><path d="M12 2.5a3.5 3.5 0 0 0-3.5 3.5v.5a8.5 8.5 0 0 0-4.5 7.5c0 1.95 1.05 3.6 2.5 4.5v.5a3.5 3.5 0 0 0 7 0v-.5c1.45-.9 2.5-2.55 2.5-4.5a8.5 8.5 0 0 0-4.5-7.5v-.5A3.5 3.5 0 0 0 12 2.5zM12 4a2 2 0 0 1 2 2v1a.5.5 0 0 0 .5.5 7 7 0 0 1 3.5 6c0 .75-.25 1.45-.65 2.05a.5.5 0 0 0 .15.65L18 16.7a2 2 0 0 1-1.4 3.45.5.5 0 0 0-.5.5v1.05a2 2 0 0 1-4 0v-1.05a.5.5 0 0 0-.5-.5 2 2 0 0 1-1.4-3.45l.5-.5a.5.5 0 0 0 .15-.65c-.4-.6-.65-1.3-.65-2.05a7 7 0 0 1 3.5-6 .5.5 0 0 0 .5-.5V6a2 2 0 0 1 2-2z"/></svg>
       </div>
       <div className="flex items-center gap-2">
         <SearchDialog />
@@ -148,64 +101,6 @@ export default function Header({ className }: { className?: string }) {
             </Button>
             </Link>
         )}
-        <DropdownMenu>
-            <DropdownMenuTrigger asChild>
-                <Button variant="ghost" size="icon" aria-label={t('settings')}>
-                    <Settings className="h-6 w-6" />
-                </Button>
-            </DropdownMenuTrigger>
-            <DropdownMenuContent align="end" className="w-56">
-                <DropdownMenuLabel>{t('settings')}</DropdownMenuLabel>
-                <DropdownMenuSeparator />
-                <DropdownMenuSub>
-                    <DropdownMenuSubTrigger>
-                        <Languages />
-                        <span>{t('choose_language')}</span>
-                    </DropdownMenuSubTrigger>
-                    <DropdownMenuPortal>
-                        <DropdownMenuSubContent>
-                             <DropdownMenuRadioGroup value={language} onValueChange={(value) => setLanguage(value as any)}>
-                                <DropdownMenuRadioItem value="arabic">{t('arabic')}</DropdownMenuRadioItem>
-                                <DropdownMenuRadioItem value="english">{t('english')}</DropdownMenuRadioItem>
-                                <DropdownMenuRadioItem value="french">{t('french')}</DropdownMenuRadioItem>
-                            </DropdownMenuRadioGroup>
-                        </DropdownMenuSubContent>
-                    </DropdownMenuPortal>
-                </DropdownMenuSub>
-                <DropdownMenuItem onSelect={(e) => e.preventDefault()}>
-                    {isDarkMode ? <Sun /> : <Moon />}
-                    <span>{isDarkMode ? t('day_mode') : t('night_mode')}</span>
-                    <Switch
-                        className="mr-auto"
-                        checked={isDarkMode}
-                        onCheckedChange={handleThemeChange}
-                        aria-label="Toggle theme"
-                    />
-                </DropdownMenuItem>
-                <DropdownMenuSeparator />
-                {user ? (
-                    <>
-                    <DropdownMenuItem asChild>
-                        <Link href="/account">
-                            <User />
-                            <span>{t('account_settings_link')}</span>
-                        </Link>
-                    </DropdownMenuItem>
-                    <DropdownMenuItem onClick={handleLogout}>
-                        <LogOut />
-                        <span>{t('logout')}</span>
-                    </DropdownMenuItem>
-                    </>
-                ) : (
-                    <DropdownMenuItem asChild>
-                        <Link href="/auth">
-                            <LogIn />
-                            <span>{t('login')}</span>
-                        </Link>
-                    </DropdownMenuItem>
-                )}
-            </DropdownMenuContent>
-        </DropdownMenu>
       </div>
     </header>
   );

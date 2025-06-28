@@ -5,8 +5,10 @@ import type { ReactNode } from 'react';
 import { usePathname } from 'next/navigation';
 import Header from '@/components/header';
 import BottomNav from '@/components/bottom-nav';
-import { useState, useEffect } from 'react';
+import LeftSidebar from '@/components/left-sidebar';
+import RightSidebar from '@/components/right-sidebar';
 import { cn } from '@/lib/utils';
+import { useState, useEffect } from 'react';
 
 interface AppShellProps {
   children: ReactNode;
@@ -14,56 +16,71 @@ interface AppShellProps {
 
 export default function AppShell({ children }: AppShellProps) {
   const pathname = usePathname();
-  
-  const showHeader = pathname !== '/account';
-  const showBottomNav = ['/', '/new', '/account', '/notifications', '/stats'].includes(pathname);
-
-  const [isVisible, setIsVisible] = useState(true);
-  const [lastScrollY, setLastScrollY] = useState(0);
-
-  useEffect(() => {
-    const controlNavbar = () => {
-      if (typeof window !== 'undefined') {
-        // Hide if scrolling down past the header height (56px)
-        if (window.scrollY > lastScrollY && window.scrollY > 56) { 
-          setIsVisible(false);
-        } else { // Show if scrolling up
-          setIsVisible(true);
-        }
-        setLastScrollY(window.scrollY);
-      }
-    };
-
-    if (typeof window !== 'undefined') {
-      window.addEventListener('scroll', controlNavbar);
-      return () => {
-        window.removeEventListener('scroll', controlNavbar);
-      };
-    }
-  }, [lastScrollY]);
 
   if (pathname === '/auth') {
     return <main>{children}</main>;
   }
 
-  // Header height is h-14 which is 56px.
-  // We set a CSS variable to be used by child components (like the sticky tabs on the homepage).
+  // Mobile-only bottom nav
+  const showBottomNav = ['/', '/new', '/account', '/notifications', '/stats'].includes(pathname);
+
+  // Scroll logic for mobile header/nav
+  const [isVisible, setIsVisible] = useState(true);
+  const [lastScrollY, setLastScrollY] = useState(0);
+
+  useEffect(() => {
+    const controlNavbar = () => {
+      if (typeof window !== 'undefined' && window.innerWidth < 1024) {
+        if (window.scrollY > lastScrollY && window.scrollY > 56) {
+          setIsVisible(false);
+        } else {
+          setIsVisible(true);
+        }
+        setLastScrollY(window.scrollY);
+      } else {
+        setIsVisible(true); // Always visible on desktop
+      }
+    };
+
+    const handleResize = () => controlNavbar();
+    window.addEventListener('scroll', controlNavbar);
+    window.addEventListener('resize', handleResize);
+    controlNavbar();
+
+    return () => {
+      window.removeEventListener('scroll', controlNavbar);
+      window.removeEventListener('resize', handleResize);
+    };
+  }, [lastScrollY]);
+  
   const headerOffset = isVisible ? '0px' : '-56px';
 
   return (
-    <div 
-        className="flex min-h-screen flex-col"
-        style={{'--header-offset': headerOffset} as React.CSSProperties}
-    >
-      {showHeader && <Header className={cn(
-        "transition-transform duration-300 ease-in-out",
-        isVisible ? "translate-y-0" : "-translate-y-full"
-      )} />}
-      <main className="flex-1 pb-16">{children}</main>
-      {showBottomNav && <BottomNav className={cn(
-        "transition-transform duration-300 ease-in-out",
-        isVisible ? "translate-y-0" : "translate-y-full"
-      )}/>}
+    <div style={{'--header-offset': headerOffset} as React.CSSProperties}>
+      {/* Mobile-only header and nav */}
+      <Header className={cn("lg:hidden", "transition-transform duration-300 ease-in-out", isVisible ? "translate-y-0" : "-translate-y-full")} />
+      {showBottomNav && <BottomNav className={cn("lg:hidden", "transition-transform duration-300 ease-in-out", isVisible ? "translate-y-0" : "translate-y-full")}/>}
+      
+      <div className="flex justify-center">
+        <div className="flex w-full max-w-[1400px]">
+          {/* Left Sidebar */}
+          <nav className="sticky top-0 hidden h-screen w-24 flex-shrink-0 flex-col p-2 lg:flex xl:w-72">
+            <LeftSidebar />
+          </nav>
+
+          {/* Main Content */}
+          <div className="w-full max-w-2xl border-x border-border">
+            {children}
+          </div>
+          
+          {/* Right Sidebar */}
+          <aside className="sticky top-0 hidden h-screen min-w-[350px] flex-shrink-0 p-4 lg:block">
+              <div className='flex h-fit flex-col gap-4 py-3'>
+                  <RightSidebar />
+              </div>
+          </aside>
+        </div>
+      </div>
     </div>
   );
 }

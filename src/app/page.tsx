@@ -9,7 +9,6 @@ import { mockPosts } from "@/lib/mock-data";
 import type { Post, User } from "@/lib/types";
 import { useLanguage } from "@/context/language-context";
 import { useAuth } from "@/context/auth-context";
-import RightSidebar from "@/components/right-sidebar";
 
 function PostFeed({ posts, currentUser }: { posts: Post[], currentUser: User | null }) {
   return (
@@ -75,30 +74,25 @@ export default function HomePage() {
 
   return (
     <AppShell>
-      <div className="container mx-auto flex justify-center gap-8">
-        <main 
-          onTouchStart={onTouchStart}
-          onTouchMove={onTouchMove}
-          onTouchEnd={onTouchEnd}
-          className="w-full max-w-2xl"
-        >
-          <Tabs value={activeTab} onValueChange={setActiveTab} className="w-full">
-            <TabsList className="sticky top-[calc(theme(spacing.14)+var(--header-offset,0px))] z-[9] grid w-full grid-cols-2 rounded-none border-b bg-card transition-all duration-300 ease-in-out">
-              <TabsTrigger value="all" className={activeTabTriggerStyle}>{t('all')}</TabsTrigger>
-              <TabsTrigger value="my-city" className={activeTabTriggerStyle}>{t('my_city')}</TabsTrigger>
-            </TabsList>
-            <TabsContent value="all">
-              <PostFeed posts={allPosts} currentUser={currentUser} />
-            </TabsContent>
-            <TabsContent value="my-city">
-              <PostFeed posts={cityPosts} currentUser={currentUser} />
-            </TabsContent>
-          </Tabs>
-        </main>
-        <aside className="sticky top-[calc(theme(spacing.14)+1rem)] hidden h-fit w-80 flex-col gap-4 lg:flex">
-          <RightSidebar />
-        </aside>
-      </div>
+      <main 
+        onTouchStart={onTouchStart}
+        onTouchMove={onTouchMove}
+        onTouchEnd={onTouchEnd}
+        className="w-full"
+      >
+        <Tabs value={activeTab} onValueChange={setActiveTab} className="w-full">
+          <TabsList className="sticky top-0 z-[9] grid w-full grid-cols-2 rounded-none border-b bg-card/80 backdrop-blur-sm transition-all duration-300 ease-in-out">
+            <TabsTrigger value="all" className={activeTabTriggerStyle}>{t('all')}</TabsTrigger>
+            <TabsTrigger value="my-city" className={activeTabTriggerStyle}>{t('my_city')}</TabsTrigger>
+          </TabsList>
+          <TabsContent value="all">
+            <PostFeed posts={allPosts} currentUser={currentUser} />
+          </TabsContent>
+          <TabsContent value="my-city">
+            <PostFeed posts={cityPosts} currentUser={currentUser} />
+          </TabsContent>
+        </Tabs>
+      </main>
     </AppShell>
   );
 }

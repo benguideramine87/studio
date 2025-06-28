@@ -1,0 +1,151 @@
+
+"use client";
+
+import Link from "next/link";
+import { usePathname, useRouter } from "next/navigation";
+import { Home, BarChart3, Bell, User, Settings, MoreHorizontal, Sun, Moon, Languages, LogOut, PenSquare } from "lucide-react";
+import { useLanguage } from "@/context/language-context";
+import { useAuth } from "@/context/auth-context";
+import { Button } from "./ui/button";
+import { Avatar, AvatarFallback, AvatarImage } from "./ui/avatar";
+import {
+  DropdownMenu,
+  DropdownMenuContent,
+  DropdownMenuItem,
+  DropdownMenuSeparator,
+  DropdownMenuTrigger,
+  DropdownMenuSub,
+  DropdownMenuSubContent,
+  DropdownMenuSubTrigger,
+  DropdownMenuPortal,
+  DropdownMenuRadioGroup,
+  DropdownMenuRadioItem,
+} from "@/components/ui/dropdown-menu";
+import { Switch } from "./ui/switch";
+import { useState, useEffect } from "react";
+
+export default function LeftSidebar() {
+  const pathname = usePathname();
+  const { t, language, setLanguage } = useLanguage();
+  const { user, logout } = useAuth();
+  const router = useRouter();
+  const [isDarkMode, setIsDarkMode] = useState(false);
+
+  useEffect(() => {
+    const savedTheme = localStorage.getItem("theme");
+    const prefersDark = window.matchMedia("(prefers-color-scheme: dark)").matches;
+    const isDark = savedTheme === "dark" || (!savedTheme && prefersDark);
+    setIsDarkMode(isDark);
+    document.documentElement.classList.toggle("dark", isDark);
+  }, []);
+
+  const handleThemeChange = (isDark: boolean) => {
+    setIsDarkMode(isDark);
+    localStorage.setItem("theme", isDark ? "dark" : "light");
+    document.documentElement.classList.toggle("dark", isDark);
+  };
+
+  const handleLogout = () => {
+    logout();
+    router.push("/");
+  };
+
+  const navItems = [
+    { href: "/", label: t("home"), icon: Home },
+    { href: "/stats", label: t("statistics"), icon: BarChart3 },
+    { href: "/notifications", label: t("notifications"), icon: Bell },
+    { href: "/account", label: t("my_account"), icon: User },
+    { href: "/settings", label: t("settings"), icon: Settings },
+  ];
+
+  return (
+    <div className="flex h-full flex-col justify-between">
+      <div>
+        <div className="px-2 py-3">
+          <Link href="/">
+            <h1 className="hidden text-3xl font-bold text-primary xl:block">{t('app_name')}</h1>
+             <div className="flex justify-center xl:hidden">
+                <svg role="img" aria-label={t('app_name')} className="h-8 w-8 text-primary" viewBox="0 0 24 24" fill="currentColor" xmlns="http://www.w3.org/2000/svg"><path d="M12 2.5a3.5 3.5 0 0 0-3.5 3.5v.5a8.5 8.5 0 0 0-4.5 7.5c0 1.95 1.05 3.6 2.5 4.5v.5a3.5 3.5 0 0 0 7 0v-.5c1.45-.9 2.5-2.55 2.5-4.5a8.5 8.5 0 0 0-4.5-7.5v-.5A3.5 3.5 0 0 0 12 2.5zM12 4a2 2 0 0 1 2 2v1a.5.5 0 0 0 .5.5 7 7 0 0 1 3.5 6c0 .75-.25 1.45-.65 2.05a.5.5 0 0 0 .15.65L18 16.7a2 2 0 0 1-1.4 3.45.5.5 0 0 0-.5.5v1.05a2 2 0 0 1-4 0v-1.05a.5.5 0 0 0-.5-.5 2 2 0 0 1-1.4-3.45l.5-.5a.5.5 0 0 0 .15-.65c-.4-.6-.65-1.3-.65-2.05a7 7 0 0 1 3.5-6 .5.5 0 0 0 .5-.5V6a2 2 0 0 1 2-2z"/></svg>
+            </div>
+          </Link>
+        </div>
+        <nav className="flex flex-col items-center gap-2 xl:items-start">
+          {navItems.map((item) => {
+            const isActive = pathname === item.href;
+            return (
+              <Link key={item.href} href={item.href} className="block w-full" title={item.label}>
+                <Button
+                  variant={isActive ? "secondary" : "ghost"}
+                  className="w-auto justify-center rounded-full p-3 text-xl xl:w-full xl:justify-start xl:px-4 xl:py-3"
+                >
+                  <item.icon className="h-7 w-7" />
+                  <span className="hidden font-bold xl:block">{item.label}</span>
+                </Button>
+              </Link>
+            );
+          })}
+        </nav>
+        <Link href="/new" className="mt-4 block px-2">
+          <Button className="w-full rounded-full py-3 text-lg font-bold">
+            <PenSquare className="h-7 w-7 xl:hidden" />
+            <span className="hidden xl:block">{t('publish')}</span>
+          </Button>
+        </Link>
+      </div>
+
+      {user && (
+        <div className="p-2">
+          <DropdownMenu>
+            <DropdownMenuTrigger asChild>
+              <Button variant="ghost" className="h-auto w-full justify-center rounded-full p-2 hover:bg-accent xl:justify-between">
+                <div className="flex flex-shrink items-center gap-3 overflow-hidden text-start">
+                  <Avatar className="h-10 w-10">
+                    <AvatarImage src={user.avatarUrl} alt={user.name} />
+                    <AvatarFallback>{user.name.charAt(0)}</AvatarFallback>
+                  </Avatar>
+                  <div className="hidden flex-col xl:flex">
+                    <span className="truncate font-bold">{user.name}</span>
+                    <span className="truncate text-sm text-muted-foreground">{user.handle}</span>
+                  </div>
+                </div>
+                <MoreHorizontal className="hidden h-5 w-5 xl:block" />
+              </Button>
+            </DropdownMenuTrigger>
+            <DropdownMenuContent align="end" side="top" className="w-64 mb-2">
+              <DropdownMenuSub>
+                <DropdownMenuSubTrigger>
+                  <Languages className="mr-2 h-4 w-4" />
+                  <span>{t('choose_language')}</span>
+                </DropdownMenuSubTrigger>
+                <DropdownMenuPortal>
+                  <DropdownMenuSubContent>
+                    <DropdownMenuRadioGroup value={language} onValueChange={(value) => setLanguage(value as any)}>
+                      <DropdownMenuRadioItem value="arabic">{t('arabic')}</DropdownMenuRadioItem>
+                      <DropdownMenuRadioItem value="english">{t('english')}</DropdownMenuRadioItem>
+                      <DropdownMenuRadioItem value="french">{t('french')}</DropdownMenuRadioItem>
+                    </DropdownMenuRadioGroup>
+                  </DropdownMenuSubContent>
+                </DropdownMenuPortal>
+              </DropdownMenuSub>
+              <DropdownMenuItem onSelect={(e) => e.preventDefault()}>
+                {isDarkMode ? <Sun className="mr-2 h-4 w-4" /> : <Moon className="mr-2 h-4 w-4" />}
+                <span>{isDarkMode ? t('day_mode') : t('night_mode')}</span>
+                <Switch
+                  className="mr-auto"
+                  checked={isDarkMode}
+                  onCheckedChange={handleThemeChange}
+                  aria-label="Toggle theme"
+                />
+              </DropdownMenuItem>
+              <DropdownMenuSeparator />
+              <DropdownMenuItem onClick={handleLogout}>
+                <LogOut className="mr-2 h-4 w-4" />
+                <span>{t('logout')}</span>
+              </DropdownMenuItem>
+            </DropdownMenuContent>
+          </DropdownMenu>
+        </div>
+      )}
+    </div>
+  );
+}
