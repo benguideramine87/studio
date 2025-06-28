@@ -43,7 +43,7 @@ export default function AccountPage() {
             className="h-full w-full object-cover"
           />
         </div>
-        <div className="container mx-auto max-w-4xl p-4">
+        <div className="container mx-auto max-w-2xl p-4">
           <div className="relative -mt-20 flex justify-between">
             <Avatar className="h-32 w-32 border-4 border-background">
               <AvatarImage src={user.avatarUrl} alt={user.name} />

@@ -77,7 +77,7 @@ export default function StatsPage() {
 
   return (
     <AppShell>
-      <div className="container mx-auto max-w-4xl p-4">
+      <div className="container mx-auto max-w-2xl p-4">
         <div className="flex flex-col gap-4">
             <Card>
                 <CardHeader>
