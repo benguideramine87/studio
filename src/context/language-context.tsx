@@ -152,6 +152,14 @@ const translations: Record<string, Record<Language, string>> = {
     'last_9_months': { arabic: 'آخر 9 أشهر', english: 'Last 9 Months', french: '9 derniers mois' },
     'last_year': { arabic: 'آخر سنة', english: 'Last Year', french: 'Dernière année' },
 
+    // Right Sidebar
+    'trends_for_you': { arabic: 'أهم المواضيع في مدينتك', english: 'Trends for you', french: 'Tendances pour vous' },
+    'who_to_follow': { arabic: 'مقترحات للمتابعة', english: 'Who to follow', french: 'Qui suivre' },
+    'trending_in_riyadh': { arabic: 'الأكثر تداولاً في الرياض', english: 'Trending in Riyadh', french: 'Tendances à Riyad' },
+    'posts_count': { arabic: '{0} منشور', english: '{0} posts', french: '{0} publications' },
+    'show_more': { arabic: 'عرض المزيد', english: 'Show more', french: 'Voir plus' },
+    'follow': { arabic: 'متابعة', english: 'Follow', french: 'Suivre' },
+
 
     // Auth flow
     'login_required_title': { arabic: 'مطلوب تسجيل الدخول', english: 'Login Required', french: 'Connexion requise' },

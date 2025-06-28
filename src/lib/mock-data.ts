@@ -1,5 +1,5 @@
 
-import type { User, Post } from './types';
+import type { User, Post, Trend } from './types';
 import { subMonths, subHours, subDays } from 'date-fns';
 
 export const mockUser: User = {
@@ -158,4 +158,16 @@ export const mockPosts: Post[] = [
     },
     createdAt: subMonths(new Date(), 10), // older
   },
+];
+
+export const mockTrends: Trend[] = [
+  { category: 'trending_in_riyadh', topic: '#قطع_المياه', postsCount: 1250 },
+  { category: 'infrastructure', topic: '#حفر_الشوارع', postsCount: 874 },
+  { category: 'health', topic: '#مستشفى_الملك_فهد', postsCount: 630 },
+  { category: 'other', topic: '#حديقة_الملز', postsCount: 340 },
+];
+
+export const mockSuggestions: User[] = [
+  mockUsers[3], // بلدية الرياض
+  mockUsers[1], // فاطمة
 ];

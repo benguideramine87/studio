@@ -14,6 +14,7 @@ import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/com
 import { useLanguage } from '@/context/language-context';
 import { useAuth } from '@/context/auth-context';
 import LoginPrompt from '@/components/login-prompt';
+import RightSidebar from '@/components/right-sidebar';
 
 export default function AccountPage() {
   const { t } = useLanguage();
@@ -33,87 +34,91 @@ export default function AccountPage() {
 
   return (
     <AppShell>
-      <div className="w-full">
-        <div className="h-48 bg-muted" data-ai-hint="header background">
-          <Image
-            src="https://placehold.co/1500x500.png"
-            alt="Profile banner"
-            width={1500}
-            height={500}
-            className="h-full w-full object-cover"
-          />
-        </div>
-        <div className="container mx-auto max-w-2xl p-4">
-          <div className="relative -mt-20 flex justify-between">
-            <Avatar className="h-32 w-32 border-4 border-background">
-              <AvatarImage src={user.avatarUrl} alt={user.name} />
-              <AvatarFallback>{user.name.charAt(0)}</AvatarFallback>
-            </Avatar>
-            <Button variant="outline" className="mt-24">{t('edit_profile')} <Edit className="mr-2 h-4 w-4" /></Button>
+      <div className="container mx-auto flex justify-center gap-8">
+        <main className="w-full max-w-2xl">
+          <div className="h-48 bg-muted" data-ai-hint="header background">
+            <Image
+              src="https://placehold.co/1500x500.png"
+              alt="Profile banner"
+              width={1500}
+              height={500}
+              className="h-full w-full object-cover"
+            />
           </div>
-          <div className="mt-4">
-            <div className="flex items-center gap-1">
-                <h2 className="text-2xl font-bold">{user.name}</h2>
-                {user.isPremium && <CheckCircle className="h-5 w-5 text-primary" />}
+          <div className="p-4">
+            <div className="relative -mt-20 flex justify-between">
+              <Avatar className="h-32 w-32 border-4 border-background">
+                <AvatarImage src={user.avatarUrl} alt={user.name} />
+                <AvatarFallback>{user.name.charAt(0)}</AvatarFallback>
+              </Avatar>
+              <Button variant="outline" className="mt-24">{t('edit_profile')} <Edit className="mr-2 h-4 w-4" /></Button>
             </div>
-            <p className="text-muted-foreground">{user.handle}</p>
-          </div>
-          <div className="mt-4 text-foreground">
-            <p>{t('premium_user_bio')}</p>
-          </div>
-          <div className="mt-4 flex flex-wrap gap-x-4 gap-y-2 text-muted-foreground">
-            <div className="flex items-center gap-1">
-              <MapPin className="h-4 w-4" />
-              <span>{t('location_riyadh')}</span>
-            </div>
-            <div className="flex items-center gap-1">
-              <Calendar className="h-4 w-4" />
-              <span>{t('joined_at')} 2023</span>
-            </div>
-          </div>
-          <div className="mt-4 flex gap-4">
-            <p><span className="font-bold text-foreground">134</span> <span className="text-muted-foreground">{t('followers')}</span></p>
-            <p><span className="font-bold text-foreground">88</span> <span className="text-muted-foreground">{t('following')}</span></p>
-          </div>
-          
-          {!user.isPremium && (
-            <Card className="mt-6 bg-accent/30 border-accent">
-                <CardHeader>
-                    <CardTitle className="flex items-center gap-2"><Gem className="text-primary"/> {t('upgrade_premium')}</CardTitle>
-                    <CardDescription>
-                        {t('upgrade_premium_desc')}
-                    </CardDescription>
-                </CardHeader>
-                <CardContent>
-                    <Button>{t('subscribe_now')}</Button>
-                </CardContent>
-            </Card>
-          )}
-
-          <Tabs defaultValue="posts" className="mt-6">
-            <TabsList className="grid w-full grid-cols-3">
-              <TabsTrigger value="posts">{t('posts')}</TabsTrigger>
-              <TabsTrigger value="replies">{t('replies')}</TabsTrigger>
-              <TabsTrigger value="likes">{t('likes')}</TabsTrigger>
-            </TabsList>
-            <TabsContent value="posts" className="mt-4">
-              <div className="flex flex-col gap-4">
-                {userPosts.length > 0 ? (
-                  userPosts.map(post => <PostCard key={post.id} post={post} currentUser={user} />)
-                ) : (
-                  <p className="text-center text-muted-foreground py-8">{t('no_posts_yet')}</p>
-                )}
+            <div className="mt-4">
+              <div className="flex items-center gap-1">
+                  <h2 className="text-2xl font-bold">{user.name}</h2>
+                  {user.isPremium && <CheckCircle className="h-5 w-5 text-primary" />}
               </div>
-            </TabsContent>
-            <TabsContent value="replies">
-              <p className="text-center text-muted-foreground py-8">{t('no_replies_yet')}</p>
-            </TabsContent>
-            <TabsContent value="likes">
-               <p className="text-center text-muted-foreground py-8">{t('no_likes_yet')}</p>
-            </TabsContent>
-          </Tabs>
+              <p className="text-muted-foreground">{user.handle}</p>
+            </div>
+            <div className="mt-4 text-foreground">
+              <p>{t('premium_user_bio')}</p>
+            </div>
+            <div className="mt-4 flex flex-wrap gap-x-4 gap-y-2 text-muted-foreground">
+              <div className="flex items-center gap-1">
+                <MapPin className="h-4 w-4" />
+                <span>{t('location_riyadh')}</span>
+              </div>
+              <div className="flex items-center gap-1">
+                <Calendar className="h-4 w-4" />
+                <span>{t('joined_at')} 2023</span>
+              </div>
+            </div>
+            <div className="mt-4 flex gap-4">
+              <p><span className="font-bold text-foreground">134</span> <span className="text-muted-foreground">{t('followers')}</span></p>
+              <p><span className="font-bold text-foreground">88</span> <span className="text-muted-foreground">{t('following')}</span></p>
+            </div>
+            
+            {!user.isPremium && (
+              <Card className="mt-6 bg-accent/30 border-accent">
+                  <CardHeader>
+                      <CardTitle className="flex items-center gap-2"><Gem className="text-primary"/> {t('upgrade_premium')}</CardTitle>
+                      <CardDescription>
+                          {t('upgrade_premium_desc')}
+                      </CardDescription>
+                  </CardHeader>
+                  <CardContent>
+                      <Button>{t('subscribe_now')}</Button>
+                  </CardContent>
+              </Card>
+            )}
 
-        </div>
+            <Tabs defaultValue="posts" className="mt-6">
+              <TabsList className="grid w-full grid-cols-3">
+                <TabsTrigger value="posts">{t('posts')}</TabsTrigger>
+                <TabsTrigger value="replies">{t('replies')}</TabsTrigger>
+                <TabsTrigger value="likes">{t('likes')}</TabsTrigger>
+              </TabsList>
+              <TabsContent value="posts" className="mt-4">
+                <div className="flex flex-col gap-4">
+                  {userPosts.length > 0 ? (
+                    userPosts.map(post => <PostCard key={post.id} post={post} currentUser={user} />)
+                  ) : (
+                    <p className="text-center text-muted-foreground py-8">{t('no_posts_yet')}</p>
+                  )}
+                </div>
+              </TabsContent>
+              <TabsContent value="replies">
+                <p className="text-center text-muted-foreground py-8">{t('no_replies_yet')}</p>
+              </TabsContent>
+              <TabsContent value="likes">
+                 <p className="text-center text-muted-foreground py-8">{t('no_likes_yet')}</p>
+              </TabsContent>
+            </Tabs>
+          </div>
+        </main>
+        <aside className="sticky top-[calc(theme(spacing.14)+1rem)] hidden h-fit w-80 flex-col gap-4 lg:flex">
+          <RightSidebar />
+        </aside>
       </div>
     </AppShell>
   );

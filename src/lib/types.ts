@@ -36,3 +36,9 @@ export type NavItem = {
   label: string;
   icon: LucideIcon;
 };
+
+export type Trend = {
+  category: string;
+  topic: string;
+  postsCount: number;
+};
