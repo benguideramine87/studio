@@ -3,7 +3,7 @@
 
 import { useState, useEffect } from "react";
 import Link from "next/link";
-import { Search, Bell, Settings, X, Languages, User, Moon, Sun, LogOut } from "lucide-react";
+import { Search, Bell, Settings, X, Languages, User, Moon, Sun, LogOut, LogIn } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogTrigger } from "@/components/ui/dialog";
 import { Input } from "@/components/ui/input";
@@ -28,6 +28,8 @@ import {
 } from "@/components/ui/dropdown-menu";
 import { Switch } from "@/components/ui/switch";
 import { useLanguage } from "@/context/language-context";
+import { useAuth } from "@/context/auth-context";
+import { useRouter } from "next/navigation";
 
 function SearchDialog() {
   const form = useForm();
@@ -98,6 +100,8 @@ function SearchDialog() {
 export default function Header({ className }: { className?: string }) {
   const [isDarkMode, setIsDarkMode] = useState(false);
   const { language, setLanguage, t } = useLanguage();
+  const { user, logout } = useAuth();
+  const router = useRouter();
 
   useEffect(() => {
     const savedTheme = localStorage.getItem('theme');
@@ -122,6 +126,11 @@ export default function Header({ className }: { className?: string }) {
     }
   };
 
+  const handleLogout = () => {
+    logout();
+    router.push('/');
+  };
+
   return (
     <header className={cn(
       "sticky top-0 z-10 flex h-14 items-center justify-between border-b bg-card px-4",
@@ -132,11 +141,13 @@ export default function Header({ className }: { className?: string }) {
       </div>
       <div className="flex items-center gap-2">
         <SearchDialog />
-        <Link href="/notifications">
-          <Button variant="ghost" size="icon" aria-label={t('notifications')}>
-            <Bell className="h-6 w-6" />
-          </Button>
-        </Link>
+        {user && (
+            <Link href="/notifications">
+            <Button variant="ghost" size="icon" aria-label={t('notifications')}>
+                <Bell className="h-6 w-6" />
+            </Button>
+            </Link>
+        )}
         <DropdownMenu>
             <DropdownMenuTrigger asChild>
                 <Button variant="ghost" size="icon" aria-label={t('settings')}>
@@ -161,12 +172,6 @@ export default function Header({ className }: { className?: string }) {
                         </DropdownMenuSubContent>
                     </DropdownMenuPortal>
                 </DropdownMenuSub>
-                <DropdownMenuItem asChild>
-                    <Link href="/account">
-                        <User />
-                        <span>{t('account_settings_link')}</span>
-                    </Link>
-                </DropdownMenuItem>
                 <DropdownMenuItem onSelect={(e) => e.preventDefault()}>
                     {isDarkMode ? <Sun /> : <Moon />}
                     <span>{isDarkMode ? t('day_mode') : t('night_mode')}</span>
@@ -178,10 +183,27 @@ export default function Header({ className }: { className?: string }) {
                     />
                 </DropdownMenuItem>
                 <DropdownMenuSeparator />
-                <DropdownMenuItem>
-                    <LogOut />
-                    <span>{t('logout')}</span>
-                </DropdownMenuItem>
+                {user ? (
+                    <>
+                    <DropdownMenuItem asChild>
+                        <Link href="/account">
+                            <User />
+                            <span>{t('account_settings_link')}</span>
+                        </Link>
+                    </DropdownMenuItem>
+                    <DropdownMenuItem onClick={handleLogout}>
+                        <LogOut />
+                        <span>{t('logout')}</span>
+                    </DropdownMenuItem>
+                    </>
+                ) : (
+                    <DropdownMenuItem asChild>
+                        <Link href="/auth">
+                            <LogIn />
+                            <span>{t('login')}</span>
+                        </Link>
+                    </DropdownMenuItem>
+                )}
             </DropdownMenuContent>
         </DropdownMenu>
       </div>

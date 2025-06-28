@@ -7,7 +7,6 @@ import Header from '@/components/header';
 import BottomNav from '@/components/bottom-nav';
 import { useState, useEffect } from 'react';
 import { cn } from '@/lib/utils';
-import { useAuth } from '@/context/auth-context';
 
 interface AppShellProps {
   children: ReactNode;
@@ -15,9 +14,7 @@ interface AppShellProps {
 
 export default function AppShell({ children }: AppShellProps) {
   const pathname = usePathname();
-  const { user } = useAuth();
-  const isLoggedIn = !!user;
-
+  
   const showHeader = pathname !== '/account';
   const showBottomNav = ['/', '/new', '/account', '/notifications', '/stats'].includes(pathname);
 
@@ -63,7 +60,7 @@ export default function AppShell({ children }: AppShellProps) {
         isVisible ? "translate-y-0" : "-translate-y-full"
       )} />}
       <main className="flex-1 pb-16">{children}</main>
-      {showBottomNav && isLoggedIn && <BottomNav className={cn(
+      {showBottomNav && <BottomNav className={cn(
         "transition-transform duration-300 ease-in-out",
         isVisible ? "translate-y-0" : "translate-y-full"
       )}/>}

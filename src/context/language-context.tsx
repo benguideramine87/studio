@@ -152,6 +152,8 @@ const translations: Record<string, Record<Language, string>> = {
     'account_access_denied_desc': { arabic: 'يرجى تسجيل الدخول لعرض صفحة حسابك.', english: 'Please log in to view your account page.', french: 'Veuillez vous connecter pour voir votre page de compte.' },
     'posting_access_denied_title': { arabic: 'النشر متاح للأعضاء فقط', english: 'Posting is for Members Only', french: 'La publication est réservée aux membres' },
     'posting_access_denied_desc': { arabic: 'يرجى تسجيل الدخول أو إنشاء حساب لتتمكن من نشر البلاغات والأخبار.', english: 'Please log in or create an account to post reports and news.', french: 'Veuillez vous connecter ou créer un compte pour publier des rapports et des actualités.' },
+    'notifications_access_denied_title': { arabic: 'الإشعارات خاصة بالأعضاء', english: 'Notifications for Members Only', french: 'Notifications pour les membres seulement' },
+    'notifications_access_denied_desc': { arabic: 'يرجى تسجيل الدخول لعرض إشعاراتك.', english: 'Please log in to view your notifications.', french: 'Veuillez vous connecter pour voir vos notifications.' },
 };
 
 const LanguageContext = createContext<LanguageContextType | undefined>(undefined);

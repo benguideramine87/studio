@@ -5,9 +5,23 @@ import AppShell from "@/components/app-shell";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Bell } from "lucide-react";
 import { useLanguage } from "@/context/language-context";
+import { useAuth } from "@/context/auth-context";
+import LoginPrompt from "@/components/login-prompt";
 
 export default function NotificationsPage() {
   const { t } = useLanguage();
+  const { user } = useAuth();
+
+  if (!user) {
+    return (
+      <AppShell>
+        <LoginPrompt
+          title={t('notifications_access_denied_title')}
+          description={t('notifications_access_denied_desc')}
+        />
+      </AppShell>
+    );
+  }
 
   return (
     <AppShell>
