@@ -1,3 +1,4 @@
+
 "use client";
 
 import { useState, useRef } from "react";
@@ -77,20 +78,19 @@ export default function HomePage() {
         onTouchStart={onTouchStart}
         onTouchMove={onTouchMove}
         onTouchEnd={onTouchEnd}
+        className="mx-auto w-full max-w-lg"
       >
         <Tabs value={activeTab} onValueChange={setActiveTab} className="w-full">
           <TabsList className="sticky top-[calc(theme(spacing.14)+var(--header-offset,0px))] z-[9] grid w-full grid-cols-2 rounded-none border-b bg-card transition-all duration-300 ease-in-out">
             <TabsTrigger value="all" className={activeTabTriggerStyle}>{t('all')}</TabsTrigger>
             <TabsTrigger value="my-city" className={activeTabTriggerStyle}>{t('my_city')}</TabsTrigger>
           </TabsList>
-          <div className="mx-auto w-full max-w-2xl">
-            <TabsContent value="all">
-              <PostFeed posts={allPosts} currentUser={currentUser} />
-            </TabsContent>
-            <TabsContent value="my-city">
-              <PostFeed posts={cityPosts} currentUser={currentUser} />
-            </TabsContent>
-          </div>
+          <TabsContent value="all">
+            <PostFeed posts={allPosts} currentUser={currentUser} />
+          </TabsContent>
+          <TabsContent value="my-city">
+            <PostFeed posts={cityPosts} currentUser={currentUser} />
+          </TabsContent>
         </Tabs>
       </div>
     </AppShell>
