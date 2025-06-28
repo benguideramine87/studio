@@ -112,6 +112,8 @@ const translations: Record<string, Record<Language, string>> = {
     
     // Settings Page
     'settings_page_wip': { arabic: 'صفحة الإعدادات قيد الإنشاء.', english: 'Settings page is under construction.', french: 'La page des paramètres est en construction.' },
+    'settings_page_desc': { arabic: 'إدارة حسابك وتفضيلاتك.', english: 'Manage your account and preferences.', french: 'Gérez votre compte et vos préférences.' },
+
 
     // Post Card
     'save_post': { arabic: 'حفظ المنشور', english: 'Save Post', french: 'Sauvegarder la publication' },
