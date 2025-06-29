@@ -159,6 +159,10 @@ const translations: Record<string, Record<Language, string>> = {
     'last_6_months': { arabic: 'آخر 6 أشهر', english: 'Last 6 Months', french: '6 derniers mois' },
     'last_9_months': { arabic: 'آخر 9 أشهر', english: 'Last 9 Months', french: '9 derniers mois' },
     'last_year': { arabic: 'آخر سنة', english: 'Last Year', french: 'Dernière année' },
+    'country_placeholder': { arabic: 'اختر الدولة', english: 'Select Country', french: 'Sélectionner le pays' },
+    'saudi_arabia': { arabic: 'المملكة العربية السعودية', english: 'Saudi Arabia', french: 'Arabie Saoudite' },
+    'egypt': { arabic: 'مصر', english: 'Egypt', french: 'Égypte' },
+    'uae': { arabic: 'الإمارات العربية المتحدة', english: 'United Arab Emirates', french: 'Émirats Arabes Unis' },
 
     // Right Sidebar
     'advertisement': { arabic: 'إعلان', english: 'Advertisement', french: 'Publicité' },

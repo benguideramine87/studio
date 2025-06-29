@@ -5,7 +5,7 @@ import { useMemo, useState } from "react";
 import AppShell from "@/components/app-shell";
 import { Card, CardContent, CardHeader, CardTitle, CardDescription } from "@/components/ui/card";
 import { useLanguage } from "@/context/language-context";
-import { TrendingUp } from "lucide-react";
+import { TrendingUp, Search } from "lucide-react";
 import { mockPosts } from "@/lib/mock-data";
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/components/ui/table";
 import type { Post } from "@/lib/types";
@@ -18,6 +18,7 @@ import {
 } from "@/components/ui/chart"
 import { subMonths } from "date-fns";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
+import { Input } from "@/components/ui/input";
 
 const chartConfig = {
     solved: {
@@ -37,6 +38,9 @@ const chartConfig = {
 export default function StatsPage() {
   const { t } = useLanguage();
   const [timeRange, setTimeRange] = useState("3"); // Default to last 3 months
+  const [selectedCountry, setSelectedCountry] = useState<string | undefined>();
+  const [citySearch, setCitySearch] = useState("");
+  const [selectedCity, setSelectedCity] = useState("الرياض");
   
   const filteredPosts = useMemo(() => {
     const now = new Date();
@@ -79,12 +83,32 @@ export default function StatsPage() {
         <div className="flex flex-col gap-4">
             <Card>
                 <CardHeader>
-                    <div className="flex flex-col sm:flex-row justify-between items-center gap-4">
+                    <div className="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4">
                         <CardTitle className="flex items-center gap-2">
                             <TrendingUp />
-                            {t('statistics_for_city', 'الرياض')}
+                            {t('statistics_for_city', selectedCity)}
                         </CardTitle>
-                        <div className="flex w-full flex-col sm:flex-row sm:w-auto items-center gap-2">
+                        <div className="flex w-full flex-col sm:flex-row sm:w-auto items-stretch sm:items-center gap-2">
+                           <Select onValueChange={setSelectedCountry}>
+                                <SelectTrigger className="w-full sm:w-[180px]">
+                                    <SelectValue placeholder={t('country_placeholder')} />
+                                </SelectTrigger>
+                                <SelectContent>
+                                    <SelectItem value="sa">{t('saudi_arabia')}</SelectItem>
+                                    <SelectItem value="eg">{t('egypt')}</SelectItem>
+                                    <SelectItem value="uae">{t('uae')}</SelectItem>
+                                </SelectContent>
+                            </Select>
+                            <div className="relative w-full sm:w-auto">
+                                <Search className="absolute rtl:right-3 ltr:left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-muted-foreground" />
+                                <Input 
+                                    placeholder={t('search_by_city')} 
+                                    className="rtl:pr-10 ltr:pl-10 w-full sm:w-[180px]" 
+                                    disabled={!selectedCountry}
+                                    value={citySearch}
+                                    onChange={(e) => setCitySearch(e.target.value)}
+                                />
+                            </div>
                            <Select value={timeRange} onValueChange={setTimeRange}>
                                 <SelectTrigger className="w-full sm:w-[180px]">
                                     <SelectValue placeholder={t('time_range')} />
