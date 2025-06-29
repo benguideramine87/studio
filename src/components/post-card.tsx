@@ -69,7 +69,7 @@ export default function PostCard({ post, currentUser }: PostCardProps) {
   useEffect(() => {
     // This effect runs only on the client side, preventing SSR issues.
     // Use a reliable, CORS-friendly MP3 URL for better compatibility.
-    audioRef.current = new Audio('https://ssl.gstatic.com/dictionary/static/sounds/oxford/whistle--_gb_1.mp3');
+    audioRef.current = new Audio('https://upload.wikimedia.org/wikipedia/commons/f/f3/Whistle.mp3');
     audioRef.current.preload = 'auto';
   }, []);
 
