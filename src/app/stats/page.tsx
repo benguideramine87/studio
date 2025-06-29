@@ -97,6 +97,15 @@ export default function StatsPage() {
                                     <SelectItem value="sa">{t('saudi_arabia')}</SelectItem>
                                     <SelectItem value="eg">{t('egypt')}</SelectItem>
                                     <SelectItem value="uae">{t('uae')}</SelectItem>
+                                    <SelectItem value="kw">{t('kuwait')}</SelectItem>
+                                    <SelectItem value="qa">{t('qatar')}</SelectItem>
+                                    <SelectItem value="bh">{t('bahrain')}</SelectItem>
+                                    <SelectItem value="om">{t('oman')}</SelectItem>
+                                    <SelectItem value="jo">{t('jordan')}</SelectItem>
+                                    <SelectItem value="lb">{t('lebanon')}</SelectItem>
+                                    <SelectItem value="ma">{t('morocco')}</SelectItem>
+                                    <SelectItem value="dz">{t('algeria')}</SelectItem>
+                                    <SelectItem value="tn">{t('tunisia')}</SelectItem>
                                 </SelectContent>
                             </Select>
                             <div className="relative w-full sm:w-auto">

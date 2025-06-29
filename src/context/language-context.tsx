@@ -163,6 +163,16 @@ const translations: Record<string, Record<Language, string>> = {
     'saudi_arabia': { arabic: 'المملكة العربية السعودية', english: 'Saudi Arabia', french: 'Arabie Saoudite' },
     'egypt': { arabic: 'مصر', english: 'Egypt', french: 'Égypte' },
     'uae': { arabic: 'الإمارات العربية المتحدة', english: 'United Arab Emirates', french: 'Émirats Arabes Unis' },
+    'kuwait': { arabic: 'الكويت', english: 'Kuwait', french: 'Koweït' },
+    'qatar': { arabic: 'قطر', english: 'Qatar', french: 'Qatar' },
+    'bahrain': { arabic: 'البحرين', english: 'Bahrain', french: 'Bahreïn' },
+    'oman': { arabic: 'عُمان', english: 'Oman', french: 'Oman' },
+    'jordan': { arabic: 'الأردن', english: 'Jordan', french: 'Jordanie' },
+    'lebanon': { arabic: 'لبنان', english: 'Lebanon', french: 'Liban' },
+    'morocco': { arabic: 'المغرب', english: 'Morocco', french: 'Maroc' },
+    'algeria': { arabic: 'الجزائر', english: 'Algeria', french: 'Algérie' },
+    'tunisia': { arabic: 'تونس', english: 'Tunisia', french: 'Tunisie' },
+
 
     // Right Sidebar
     'advertisement': { arabic: 'إعلان', english: 'Advertisement', french: 'Publicité' },
