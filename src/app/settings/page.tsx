@@ -30,7 +30,13 @@ export default function SettingsPage() {
     setIsDarkMode(isDark);
     localStorage.setItem("theme", isDark ? "dark" : "light");
     document.documentElement.classList.toggle("dark", isDark);
+    router.back();
   };
+
+  const handleLanguageChange = (lang: "arabic" | "english" | "french") => {
+    setLanguage(lang);
+    router.back();
+  }
 
   const handleLogout = () => {
     logout();
@@ -61,7 +67,7 @@ export default function SettingsPage() {
                 <Languages className="h-5 w-5 text-muted-foreground" />
                 <label htmlFor="language-select" className="font-medium">{t('choose_language')}</label>
               </div>
-              <Select value={language} onValueChange={(value) => setLanguage(value as any)}>
+              <Select value={language} onValueChange={(value) => handleLanguageChange(value as any)}>
                 <SelectTrigger id="language-select" className="w-auto sm:w-[180px]">
                   <SelectValue />
                 </SelectTrigger>
