@@ -10,7 +10,13 @@ import { useForm } from "react-hook-form"
 import { useLanguage } from "@/context/language-context"
 import { Button } from "./ui/button"
 
-export default function SearchDialog({ children }: { children: React.ReactNode }) {
+interface SearchDialogProps {
+  children?: React.ReactNode;
+  open?: boolean;
+  onOpenChange?: (open: boolean) => void;
+}
+
+export default function SearchDialog({ children, open, onOpenChange }: SearchDialogProps) {
   const form = useForm();
   const { t } = useLanguage();
   
@@ -19,10 +25,12 @@ export default function SearchDialog({ children }: { children: React.ReactNode }
   };
 
   return (
-    <Dialog>
-      <DialogTrigger asChild>
-        {children}
-      </DialogTrigger>
+    <Dialog open={open} onOpenChange={onOpenChange}>
+      {children && (
+        <DialogTrigger asChild>
+          {children}
+        </DialogTrigger>
+      )}
       <DialogContent className="sm:max-w-[425px]">
         <DialogHeader>
           <DialogTitle>{t('search_advanced')}</DialogTitle>

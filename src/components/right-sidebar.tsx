@@ -5,7 +5,7 @@ import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { useLanguage } from "@/context/language-context";
 import { mockTrends } from "@/lib/mock-data";
-import SearchDialog from "@/components/search-dialog";
+import SearchPopover from "@/components/search-popover";
 import { Search } from "lucide-react";
 
 export default function RightSidebar() {
@@ -13,7 +13,7 @@ export default function RightSidebar() {
 
   return (
     <>
-      <SearchDialog>
+      <SearchPopover>
         <Button
             variant="outline"
             className="relative w-full justify-start rounded-full ps-12 text-muted-foreground font-normal"
@@ -21,7 +21,7 @@ export default function RightSidebar() {
             <Search className="absolute start-4 top-1/2 -translate-y-1/2 h-5 w-5" />
             <span>{t('search')}...</span>
         </Button>
-      </SearchDialog>
+      </SearchPopover>
       <Card>
         <CardHeader className="pb-2">
           <CardTitle className="text-sm font-normal text-muted-foreground">{t('advertisement')}</CardTitle>

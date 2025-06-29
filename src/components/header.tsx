@@ -5,7 +5,7 @@ import { Search, Bell, Settings } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { cn } from "@/lib/utils";
 import { useLanguage } from "@/context/language-context";
-import SearchDialog from "@/components/search-dialog";
+import SearchPopover from "@/components/search-popover";
 
 export default function Header({ className }: { className?: string }) {
   const { t } = useLanguage();
@@ -19,11 +19,11 @@ export default function Header({ className }: { className?: string }) {
         {t('app_name')}
       </Link>
       <div className="flex items-center gap-2">
-        <SearchDialog>
+        <SearchPopover>
           <Button variant="ghost" size="icon" aria-label="Search">
             <Search className="h-6 w-6" />
           </Button>
-        </SearchDialog>
+        </SearchPopover>
         <Link href="/notifications">
           <Button variant="ghost" size="icon" aria-label={t('notifications')}>
               <Bell className="h-6 w-6" />

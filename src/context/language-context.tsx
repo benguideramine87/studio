@@ -34,6 +34,8 @@ const translations: Record<string, Record<Language, string>> = {
     'search': { arabic: 'بحث', english: 'Search', french: 'Rechercher' },
     'notifications': { arabic: 'الإشعارات', english: 'Notifications', french: 'Notifications' },
     'app_name': { arabic: 'RADAR', english: 'RADAR', french: 'RADAR' },
+    'search_advanced_link': { arabic: 'أو استخدم البحث المتقدم', english: 'Or use Advanced Search', french: 'Ou utiliser la recherche avancée' },
+    'keywords_placeholder': { arabic: 'ابحث عن أي شيء...', english: 'Search for anything...', french: 'Rechercher quelque chose...' },
     
     // Bottom Nav
     'home': { arabic: 'الرئيسية', english: 'Home', french: 'Accueil' },
