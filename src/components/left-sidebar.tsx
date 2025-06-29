@@ -12,7 +12,6 @@ import {
   DropdownMenu,
   DropdownMenuContent,
   DropdownMenuItem,
-  DropdownMenuSeparator,
   DropdownMenuTrigger,
   DropdownMenuSub,
   DropdownMenuSubContent,
@@ -86,6 +85,17 @@ export default function LeftSidebar() {
               </Link>
             );
           })}
+          {user && (
+            <Button
+              variant="ghost"
+              className="w-auto justify-center rounded-full p-3 text-xl xl:w-full xl:justify-start xl:px-4 xl:py-3"
+              onClick={handleLogout}
+              title={t('logout')}
+            >
+              <LogOut className="h-7 w-7" />
+              <span className="hidden font-bold xl:block">{t('logout')}</span>
+            </Button>
+          )}
         </nav>
         <Link href="/new" className="mt-4 block px-2">
           <Button className="w-full rounded-full py-3 text-lg font-bold">
@@ -163,11 +173,6 @@ export default function LeftSidebar() {
                   onCheckedChange={handleThemeChange}
                   aria-label="Toggle theme"
                 />
-              </DropdownMenuItem>
-              <DropdownMenuSeparator />
-              <DropdownMenuItem onClick={handleLogout}>
-                <LogOut className="mr-2 h-4 w-4" />
-                <span>{t('logout')}</span>
               </DropdownMenuItem>
             </DropdownMenuContent>
           </DropdownMenu>
