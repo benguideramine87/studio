@@ -30,6 +30,12 @@ export default function SearchDialog({ children }: { children: React.ReactNode }
         <Form {...form}>
           <form onSubmit={form.handleSubmit(onSubmit)} className="grid gap-4 py-4">
             <div className="grid grid-cols-4 items-center gap-4">
+              <Label htmlFor="keywords" className="text-right">
+                {t('keywords')}
+              </Label>
+              <Input id="keywords" placeholder="مثال: حفرة, انقطاع ماء" className="col-span-3" />
+            </div>
+            <div className="grid grid-cols-4 items-center gap-4">
               <Label htmlFor="country" className="text-right">
                 {t('country')}
               </Label>
@@ -60,11 +66,21 @@ export default function SearchDialog({ children }: { children: React.ReactNode }
                   </SelectContent>
                 </Select>
             </div>
-             <div className="grid grid-cols-4 items-center gap-4">
-              <Label htmlFor="keywords" className="text-right">
-                {t('keywords')}
+            <div className="grid grid-cols-4 items-center gap-4">
+              <Label htmlFor="time-range" className="text-right">
+                {t('time_range')}
               </Label>
-              <Input id="keywords" placeholder="مثال: حفرة, انقطاع ماء" className="col-span-3" />
+              <Select>
+                  <SelectTrigger id="time-range" className="col-span-3">
+                      <SelectValue placeholder={t('time_range')} />
+                  </SelectTrigger>
+                  <SelectContent>
+                      <SelectItem value="3">{t('last_3_months')}</SelectItem>
+                      <SelectItem value="6">{t('last_6_months')}</SelectItem>
+                      <SelectItem value="9">{t('last_9_months')}</SelectItem>
+                      <SelectItem value="12">{t('last_year')}</SelectItem>
+                  </SelectContent>
+              </Select>
             </div>
             <Button type="submit">{t('search')}</Button>
           </form>
