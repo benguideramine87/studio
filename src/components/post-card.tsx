@@ -57,11 +57,13 @@ function StatusUpdate({ user, timestamp, label }: { user: User; timestamp: strin
 export default function PostCard({ post, currentUser }: PostCardProps) {
   const { t, language } = useLanguage();
   const { toast } = useToast();
-  const [animatingCard, setAnimatingCard] = useState<'yellow' | 'red' | null>(null);
+  const [animatingIcon, setAnimatingIcon] = useState<'yellow' | 'red' | 'like' | null>(null);
   
   const [problemStatus, setProblemStatus] = useState(post.problemStatus);
   const [receivedBy, setReceivedBy] = useState(post.receivedByInfo);
   const [solvedBy, setSolvedBy] = useState(post.solvedByInfo);
+  const [likes, setLikes] = useState(post.stats.likes);
+  const [isLiked, setIsLiked] = useState(false);
   
   const isAd = post.type === 'ad';
 
@@ -114,16 +116,28 @@ export default function PostCard({ post, currentUser }: PostCardProps) {
   const fullDate = formatFullDate(post.createdAt);
 
 
-  const handleCardClick = (cardType: 'yellow' | 'red') => {
-    if (animatingCard) return;
+  const handleIconClick = (iconType: 'yellow' | 'red' | 'like') => {
+    if (animatingIcon) return;
 
     if (navigator.vibrate) {
-      navigator.vibrate(100); // Vibrate for 100ms
+      navigator.vibrate(100);
+    }
+    
+    if (iconType === 'like') {
+        const newLikedState = !isLiked;
+        setIsLiked(newLikedState);
+        setLikes(newLikedState ? likes + 1 : likes - 1);
+        if (newLikedState) {
+            setAnimatingIcon('like');
+        } else {
+            return; 
+        }
+    } else {
+        setAnimatingIcon(iconType);
     }
 
-    setAnimatingCard(cardType);
     setTimeout(() => {
-      setAnimatingCard(null);
+      setAnimatingIcon(null);
     }, 1200);
   };
   
@@ -291,15 +305,15 @@ export default function PostCard({ post, currentUser }: PostCardProps) {
         <CardContent className="p-4 pt-2">
           <div className="flex flex-nowrap items-center justify-between text-muted-foreground">
               <div className="flex items-center">
-                  <Button variant="ghost" size="sm" className="gap-1 px-2 text-primary hover:text-primary/90">
-                      <ThumbsUp className="h-5 w-5 text-primary" />
-                      <span className="text-muted-foreground">{post.stats.likes}</span>
+                  <Button variant="ghost" size="sm" className="gap-1 px-2" onClick={() => handleIconClick('like')}>
+                      <ThumbsUp className={cn("h-5 w-5 text-primary", isLiked && "fill-primary")} />
+                      <span className="text-muted-foreground">{likes}</span>
                   </Button>
-                  <Button variant="ghost" size="sm" className="gap-1 px-2 text-yellow-400 hover:text-yellow-500" onClick={() => handleCardClick('yellow')}>
+                  <Button variant="ghost" size="sm" className="gap-1 px-2 text-yellow-400 hover:text-yellow-500" onClick={() => handleIconClick('yellow')}>
                       <YellowCardIcon />
                       <span className="text-muted-foreground">{post.stats.yellowCards}</span>
                   </Button>
-                  <Button variant="ghost" size="sm" className="gap-1 px-2 text-red-500 hover:text-red-600" onClick={() => handleCardClick('red')}>
+                  <Button variant="ghost" size="sm" className="gap-1 px-2 text-red-500 hover:text-red-600" onClick={() => handleIconClick('red')}>
                       <RedCardIcon />
                       <span className="text-muted-foreground">{post.stats.redCards}</span>
                   </Button>
@@ -319,11 +333,12 @@ export default function PostCard({ post, currentUser }: PostCardProps) {
         </CardContent>
       )}
 
-      {animatingCard && (
+      {animatingIcon && (
         <div className="fixed inset-0 z-50 flex items-center justify-center bg-zinc-300/50">
           <div className="animate-brandish-card">
-            {animatingCard === 'yellow' && <YellowCardIcon className="!h-64 !w-auto text-yellow-400" />}
-            {animatingCard === 'red' && <RedCardIcon className="!h-64 !w-auto text-red-500" />}
+            {animatingIcon === 'yellow' && <YellowCardIcon className="!h-64 !w-auto text-yellow-400" />}
+            {animatingIcon === 'red' && <RedCardIcon className="!h-64 !w-auto text-red-500" />}
+            {animatingIcon === 'like' && <ThumbsUp className="!h-64 !w-auto text-primary fill-primary" />}
           </div>
         </div>
       )}
