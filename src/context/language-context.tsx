@@ -130,6 +130,8 @@ const translations: Record<string, Record<Language, string>> = {
     'received_by_line': { arabic: 'تم الاستلام بواسطة', english: 'Received by', french: 'Reçu par' },
     'solved_by_line': { arabic: 'تم الحل بواسطة', english: 'Solved by', french: 'Résolu par' },
     'now': { arabic: 'الآن', english: 'now', french: 'maintenant' },
+    'minutes_format': { arabic: '{0} دقيقة', english: '{0}m', french: '{0} min' },
+    'hours_format': { arabic: '{0} ساعة', english: '{0}h', french: '{0}h' },
 
     // Stats Page
     'statistics': { arabic: 'الإحصائيات', english: 'Statistics', french: 'Statistiques' },

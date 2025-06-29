@@ -19,8 +19,6 @@ import {
   DropdownMenuTrigger,
 } from "@/components/ui/dropdown-menu";
 import { useToast } from "@/hooks/use-toast";
-import { formatDistanceToNow } from 'date-fns';
-import { arSA, enUS, fr } from 'date-fns/locale';
 
 interface PostCardProps {
   post: Post;
@@ -66,16 +64,37 @@ export default function PostCard({ post, currentUser }: PostCardProps) {
   
   const isAd = post.type === 'ad';
 
-  const locales = {
-    arabic: arSA,
-    english: enUS,
-    french: fr,
+  const formatTimeAgo = (date: Date) => {
+    const now = new Date();
+    const diffInSeconds = Math.floor((now.getTime() - date.getTime()) / 1000);
+
+    if (diffInSeconds < 5) {
+      return t('now');
+    }
+    
+    const diffInMinutes = Math.floor(diffInSeconds / 60);
+    if (diffInMinutes < 60) {
+      return t('minutes_format', diffInMinutes);
+    }
+
+    const diffInHours = Math.floor(diffInMinutes / 60);
+    if (diffInHours < 24) {
+      return t('hours_format', diffInHours);
+    }
+    
+    // For older dates, show month and day, and year if it's not the current year.
+    const formatter = new Intl.DateTimeFormat(
+      language === 'arabic' ? 'ar-SA' : language === 'english' ? 'en-US' : 'fr-FR', 
+      { 
+        month: 'short', 
+        day: 'numeric',
+        year: date.getFullYear() === now.getFullYear() ? undefined : 'numeric'
+      }
+    );
+    return formatter.format(date);
   };
 
-  const timeAgo = formatDistanceToNow(post.createdAt, {
-    addSuffix: true,
-    locale: locales[language],
-  });
+  const timeAgo = formatTimeAgo(post.createdAt);
 
 
   const handleCardClick = (cardType: 'yellow' | 'red') => {
