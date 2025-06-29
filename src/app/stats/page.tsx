@@ -5,9 +5,7 @@ import { useMemo, useState } from "react";
 import AppShell from "@/components/app-shell";
 import { Card, CardContent, CardHeader, CardTitle, CardDescription } from "@/components/ui/card";
 import { useLanguage } from "@/context/language-context";
-import { Search, TrendingUp } from "lucide-react";
-import { Input } from "@/components/ui/input";
-import { Button } from "@/components/ui/button";
+import { TrendingUp } from "lucide-react";
 import { mockPosts } from "@/lib/mock-data";
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/components/ui/table";
 import type { Post } from "@/lib/types";
@@ -37,7 +35,7 @@ const chartConfig = {
 } satisfies ChartConfig
 
 export default function StatsPage() {
-  const { t, direction } = useLanguage();
+  const { t } = useLanguage();
   const [timeRange, setTimeRange] = useState("3"); // Default to last 3 months
   
   const filteredPosts = useMemo(() => {
@@ -87,12 +85,6 @@ export default function StatsPage() {
                             {t('statistics_for_city', 'الرياض')}
                         </CardTitle>
                         <div className="flex w-full flex-col sm:flex-row sm:w-auto items-center gap-2">
-                             <div className="flex w-full sm:w-auto items-center space-x-2 space-x-reverse">
-                                <Input type="text" placeholder={t('search_by_city')} dir={direction} className="w-full sm:w-auto" />
-                                <Button type="submit" size="icon">
-                                    <Search className="h-4 w-4"/>
-                                </Button>
-                            </div>
                            <Select value={timeRange} onValueChange={setTimeRange}>
                                 <SelectTrigger className="w-full sm:w-[180px]">
                                     <SelectValue placeholder={t('time_range')} />
