@@ -2,7 +2,7 @@
 
 import AppShell from "@/components/app-shell";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
-import { Settings, Languages, Sun, Moon, User, LogOut, ChevronRight, X } from "lucide-react";
+import { Settings, Languages, Sun, Moon, User, LogOut, ChevronRight, X, Gem } from "lucide-react";
 import { useLanguage } from "@/context/language-context";
 import { Switch } from "@/components/ui/switch";
 import { useState, useEffect } from "react";
@@ -86,8 +86,22 @@ export default function SettingsPage() {
               />
             </div>
 
+            {/* Guest User View */}
+            {!user && (
+              <Link href="/auth" className="block w-full">
+                <div className="flex items-center justify-between rounded-lg border p-4 hover:bg-accent transition-colors cursor-pointer">
+                  <div className="flex items-center gap-3">
+                    <User className="h-5 w-5 text-muted-foreground" />
+                    <span className="font-medium">{t('signup')}</span>
+                  </div>
+                  <ChevronRight className="h-5 w-5 text-muted-foreground" />
+                </div>
+              </Link>
+            )}
+
+            {/* Logged-in User View */}
             {user && (
-              <>
+              <div className="space-y-2">
                 <Link href="/account" className="block w-full">
                   <div className="flex items-center justify-between rounded-lg border p-4 hover:bg-accent transition-colors cursor-pointer">
                     <div className="flex items-center gap-3">
@@ -98,11 +112,20 @@ export default function SettingsPage() {
                   </div>
                 </Link>
 
+                {/* Upgrade Button (for regular users only) */}
+                {!user.isPremium && (
+                  <Button className="w-full justify-start p-4 text-base">
+                    <Gem className="h-5 w-5" />
+                    <span>{t('upgrade_account')}</span>
+                  </Button>
+                )}
+
+                {/* Logout Button (for all logged-in users) */}
                 <Button variant="outline" className="w-full justify-start p-4 text-base" onClick={handleLogout}>
                   <LogOut className="h-5 w-5 text-muted-foreground" />
                   <span>{t('logout')}</span>
                 </Button>
-              </>
+              </div>
             )}
 
           </CardContent>

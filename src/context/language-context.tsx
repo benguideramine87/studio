@@ -76,6 +76,8 @@ const translations: Record<string, Record<Language, string>> = {
     'terms_of_service': { arabic: 'شروط الخدمة', english: 'Terms of Service', french: 'Conditions d\'utilisation' },
     'and': { arabic: 'و', english: 'and', french: 'et' },
     'privacy_policy': { arabic: 'سياسة الخصوصية', english: 'Privacy Policy', french: 'Politique de confidentialité' },
+    'signup': { arabic: 'تسجيل', english: 'Sign Up', french: 'Inscription' },
+    'upgrade_account': { arabic: 'ترقية', english: 'Upgrade', french: 'Mettre à niveau' },
 
     // New Post Page
     'create_new_post': { arabic: 'إنشاء منشور جديد', english: 'Create New Post', french: 'Créer une nouvelle publication' },
