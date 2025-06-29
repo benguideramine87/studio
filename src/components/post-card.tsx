@@ -39,14 +39,15 @@ const RedCardIcon = ({ className }: { className?: string }) => (
 );
 
 function StatusUpdate({ user, timestamp, label }: { user: User; timestamp: string; label: string }) {
+  const fullName = `${user.firstName} ${user.lastName}`;
   return (
     <div className="flex items-center gap-2 rounded-md bg-muted/50 p-2">
       <Avatar className="h-8 w-8">
-        <AvatarImage src={user.avatarUrl} alt={user.name} />
-        <AvatarFallback>{user.name.charAt(0)}</AvatarFallback>
+        <AvatarImage src={user.avatarUrl} alt={fullName} />
+        <AvatarFallback>{user.firstName?.charAt(0)}{user.lastName?.charAt(0)}</AvatarFallback>
       </Avatar>
       <div className="text-sm">
-        <p className="text-muted-foreground">{label} <span className="font-bold text-foreground">{user.name}</span></p>
+        <p className="text-muted-foreground">{label} <span className="font-bold text-foreground">{fullName}</span></p>
         <p className="text-xs text-muted-foreground">{timestamp}</p>
       </div>
     </div>
@@ -114,6 +115,7 @@ export default function PostCard({ post, currentUser }: PostCardProps) {
 
   const timeAgo = formatTimeAgo(post.createdAt);
   const fullDate = formatFullDate(post.createdAt);
+  const postUserFullName = `${post.user.firstName} ${post.user.lastName}`;
 
 
   const handleCardAnimation = (iconType: 'yellow' | 'red') => {
@@ -125,7 +127,7 @@ export default function PostCard({ post, currentUser }: PostCardProps) {
 
     setAnimatingIcon(iconType);
 
-    const animationDuration = 1200;
+    const animationDuration = 800;
     setTimeout(() => {
       setAnimatingIcon(null);
     }, animationDuration);
@@ -175,13 +177,13 @@ export default function PostCard({ post, currentUser }: PostCardProps) {
       <CardContent className="p-4 pb-4">
         <div className="flex items-start gap-3">
           <Avatar className="h-12 w-12">
-            <AvatarImage src={post.user.avatarUrl} alt={post.user.name} data-ai-hint="person avatar" />
-            <AvatarFallback>{post.user.name.charAt(0)}</AvatarFallback>
+            <AvatarImage src={post.user.avatarUrl} alt={postUserFullName} data-ai-hint="person avatar" />
+            <AvatarFallback>{post.user.firstName?.charAt(0)}{post.user.lastName?.charAt(0)}</AvatarFallback>
           </Avatar>
           <div className="flex-1 min-w-0">
             <div className="flex items-center justify-between">
                 <div className="flex items-center gap-2 min-w-0">
-                    <span className="font-bold text-base truncate">{post.user.name}</span>
+                    <span className="font-bold text-base truncate">{postUserFullName}</span>
                     {post.user.isPremium && <CheckCircle2 className="h-4 w-4 text-primary flex-shrink-0" />}
                     <span className="text-muted-foreground text-sm truncate">{post.user.handle}</span>
                 </div>
@@ -305,7 +307,7 @@ export default function PostCard({ post, currentUser }: PostCardProps) {
           <div className="flex flex-nowrap items-center justify-between text-muted-foreground">
               <div className="flex items-center">
                   <Button variant="ghost" size="sm" className="gap-1 px-2" onClick={handleLikeClick}>
-                      <ThumbsUp className={cn("h-5 w-5 text-primary", isLiked && "fill-primary")} />
+                      <ThumbsUp className={cn("h-5 w-5", isLiked ? "text-primary fill-primary" : "text-primary")} />
                       <span className="text-muted-foreground">{likes}</span>
                   </Button>
                   <Button variant="ghost" size="sm" className="gap-1 px-2 text-yellow-400 hover:text-yellow-500" onClick={() => handleCardAnimation('yellow')}>
@@ -334,9 +336,7 @@ export default function PostCard({ post, currentUser }: PostCardProps) {
 
       {animatingIcon && (
         <div className="fixed inset-0 z-50 flex items-center justify-center bg-zinc-300/50">
-          <div className={cn({
-            'animate-pop': animatingIcon === 'yellow' || animatingIcon === 'red',
-          })}>
+          <div className={cn('animate-pop')}>
             {animatingIcon === 'yellow' && <YellowCardIcon className="!h-64 !w-auto text-yellow-400" />}
             {animatingIcon === 'red' && <RedCardIcon className="!h-64 !w-auto text-red-500" />}
           </div>

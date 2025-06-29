@@ -3,11 +3,16 @@ import type { LucideIcon } from "lucide-react";
 
 export type User = {
   id: string;
-  name: string;
+  firstName: string;
+  lastName: string;
   handle: string;
   avatarUrl: string;
   isPremium: boolean;
+  birthDate?: Date;
+  country?: string;
   city?: string;
+  occupation?: string;
+  education?: string;
 };
 
 export type Post = {

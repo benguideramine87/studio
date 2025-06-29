@@ -78,6 +78,22 @@ const translations: Record<string, Record<Language, string>> = {
     'privacy_policy': { arabic: 'سياسة الخصوصية', english: 'Privacy Policy', french: 'Politique de confidentialité' },
     'signup': { arabic: 'تسجيل', english: 'Sign Up', french: 'Inscription' },
     'upgrade_account': { arabic: 'ترقية', english: 'Upgrade', french: 'Mettre à niveau' },
+    'firstName': { arabic: 'الاسم الأول', english: 'First Name', french: 'Prénom' },
+    'lastName': { arabic: 'اسم العائلة', english: 'Last Name', french: 'Nom de famille' },
+    'handle': { arabic: 'اسم المستخدم', english: 'Username', french: 'Nom d\'utilisateur' },
+    'birthDate': { arabic: 'تاريخ الميلاد', english: 'Date of Birth', french: 'Date de naissance' },
+    'occupation': { arabic: 'المهنة (اختياري)', english: 'Occupation (Optional)', french: 'Profession (Optionnel)' },
+    'education': { arabic: 'المؤسسة التعليمية (اختياري)', english: 'Education/Institution (Optional)', french: 'Éducation/Institution (Optionnel)' },
+    'firstName_required': { arabic: 'الاسم الأول مطلوب', english: 'First name is required', french: 'Le prénom est requis' },
+    'lastName_required': { arabic: 'اسم العائلة مطلوب', english: 'Last name is required', french: 'Le nom de famille est requis' },
+    'handle_min_length': { arabic: 'يجب أن يكون اسم المستخدم {0} أحرف على الأقل', english: 'Username must be at least {0} characters', french: 'Le nom d\'utilisateur doit contenir au moins {0} caractères' },
+    'handle_invalid': { arabic: 'اسم مستخدم غير صالح', english: 'Invalid username', french: 'Nom d\'utilisateur invalide' },
+    'birthDate_required': { arabic: 'تاريخ الميلاد مطلوب', english: 'Date of birth is required', french: 'La date de naissance est requise' },
+    'age_restriction_error': { arabic: 'يجب أن يكون عمرك 18 سنة على الأقل', english: 'You must be at least 18 years old', french: 'Vous devez avoir au moins 18 ans' },
+    'country_required': { arabic: 'الدولة مطلوبة', english: 'Country is required', french: 'Le pays est requis' },
+    'city_required': { arabic: 'المدينة مطلوبة', english: 'City is required', french: 'La ville est requise' },
+    'select_date': { arabic: 'اختر تاريخ', english: 'Select a date', french: 'Sélectionnez une date' },
+
 
     // New Post Page
     'create_new_post': { arabic: 'إنشاء منشور جديد', english: 'Create New Post', french: 'Créer une nouvelle publication' },

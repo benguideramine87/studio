@@ -8,7 +8,7 @@ import AppShell from "@/components/app-shell";
 import { Button } from "@/components/ui/button";
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
 import PostCard from "@/components/post-card";
-import { mockPosts, mockUser } from "@/lib/mock-data";
+import { mockPosts } from "@/lib/mock-data";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
 import { useLanguage } from '@/context/language-context';
@@ -30,6 +30,8 @@ export default function AccountPage() {
       </AppShell>
     );
   }
+  
+  const fullName = `${user.firstName} ${user.lastName}`;
 
   return (
     <AppShell>
@@ -46,14 +48,14 @@ export default function AccountPage() {
         <div className="p-4">
           <div className="relative -mt-20 flex justify-between">
             <Avatar className="h-32 w-32 border-4 border-background">
-              <AvatarImage src={user.avatarUrl} alt={user.name} />
-              <AvatarFallback>{user.name.charAt(0)}</AvatarFallback>
+              <AvatarImage src={user.avatarUrl} alt={fullName} />
+              <AvatarFallback>{user.firstName?.charAt(0)}{user.lastName?.charAt(0)}</AvatarFallback>
             </Avatar>
             <Button variant="outline" className="mt-24">{t('edit_profile')} <Edit className="mr-2 h-4 w-4" /></Button>
           </div>
           <div className="mt-4">
             <div className="flex items-center gap-1">
-                <h2 className="text-2xl font-bold">{user.name}</h2>
+                <h2 className="text-2xl font-bold">{fullName}</h2>
                 {user.isPremium && <CheckCircle className="h-5 w-5 text-primary" />}
             </div>
             <p className="text-muted-foreground">{user.handle}</p>

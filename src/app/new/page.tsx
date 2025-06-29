@@ -74,6 +74,8 @@ export default function NewPostPage() {
       </AppShell>
     );
   }
+  
+  const fullName = `${currentUser.firstName} ${currentUser.lastName}`;
 
   return (
     <AppShell>
@@ -86,10 +88,10 @@ export default function NewPostPage() {
             <div className="flex items-center gap-3 mb-4">
                 <Avatar>
                     <AvatarImage src={currentUser.avatarUrl} />
-                    <AvatarFallback>{currentUser.name.charAt(0)}</AvatarFallback>
+                    <AvatarFallback>{currentUser.firstName?.charAt(0)}{currentUser.lastName?.charAt(0)}</AvatarFallback>
                 </Avatar>
                 <div>
-                    <p className="font-bold">{currentUser.name}</p>
+                    <p className="font-bold">{fullName}</p>
                 </div>
             </div>
             <Form {...form}>

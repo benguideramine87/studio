@@ -4,46 +4,65 @@ import { subMonths, subHours, subDays } from 'date-fns';
 
 export const mockUser: User = {
   id: 'user-1',
-  name: 'أحمد محمود',
+  firstName: 'أحمد',
+  lastName: 'محمود',
   handle: '@ahmad_mahmoud',
   avatarUrl: 'https://placehold.co/100x100.png',
   isPremium: true,
   city: 'الرياض',
+  country: 'المملكة العربية السعودية',
+  birthDate: new Date('1990-05-15'),
+  occupation: 'مهندس برمجيات',
+  education: 'جامعة الملك سعود'
 };
 
 export const mockUsers: User[] = [
   mockUser,
   {
     id: 'user-2',
-    name: 'فاطمة الزهراء',
+    firstName: 'فاطمة',
+    lastName: 'الزهراء',
     handle: '@fatima_z',
     avatarUrl: 'https://placehold.co/100x100.png',
     isPremium: false,
     city: 'جدة',
+    country: 'المملكة العربية السعودية',
+    birthDate: new Date('1995-02-20'),
+    occupation: 'طبيبة',
+    education: 'جامعة الملك عبد العزيز'
   },
   {
     id: 'user-3',
-    name: 'خالد عبد الله',
+    firstName: 'خالد',
+    lastName: 'عبد الله',
     handle: '@khalid_a',
     avatarUrl: 'https://placehold.co/100x100.png',
     isPremium: false,
     city: 'الدمام',
+    country: 'المملكة العربية السعودية',
+    birthDate: new Date('1988-11-30'),
+    occupation: 'محاسب',
+    education: 'جامعة الإمام عبد الرحمن بن فيصل'
   },
    {
     id: 'user-4',
-    name: 'بلدية الرياض',
+    firstName: 'بلدية',
+    lastName: 'الرياض',
     handle: '@RiyadhMunicipality',
     avatarUrl: 'https://placehold.co/100x100.png',
     isPremium: true,
     city: 'الرياض',
+    country: 'المملكة العربية السعودية',
   },
   {
     id: 'user-5',
-    name: 'شركة XYZ العقارية',
+    firstName: 'شركة XYZ',
+    lastName: 'العقارية',
     handle: '@xyz_properties',
     avatarUrl: 'https://placehold.co/100x100.png',
     isPremium: true,
     city: 'الرياض',
+    country: 'المملكة العربية السعودية',
   }
 ];
 

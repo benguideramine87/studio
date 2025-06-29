@@ -1,3 +1,4 @@
+
 "use client";
 
 import Link from "next/link";
@@ -61,7 +62,7 @@ export default function LeftSidebar() {
   return (
     <div className="flex h-full flex-col justify-between">
       <div>
-        <div className="flex h-32 items-center justify-center px-2 xl:justify-start xl:px-2">
+        <div className="flex h-32 items-center px-2 xl:px-4">
           <Link href="/">
             <div className="inline-block">
                 <h1 className="hidden font-headline text-5xl font-bold text-black dark:text-white xl:block">{t('app_name')}</h1>
@@ -115,11 +116,11 @@ export default function LeftSidebar() {
                     <div key={user.id} className="flex items-center justify-between">
                         <div className="flex items-center gap-2 overflow-hidden">
                             <Avatar className="h-10 w-10 flex-shrink-0">
-                                <AvatarImage src={user.avatarUrl} alt={user.name} />
-                                <AvatarFallback>{user.name.charAt(0)}</AvatarFallback>
+                                <AvatarImage src={user.avatarUrl} alt={`${user.firstName} ${user.lastName}`} />
+                                <AvatarFallback>{user.firstName?.charAt(0)}{user.lastName?.charAt(0)}</AvatarFallback>
                             </Avatar>
                             <div className="flex flex-col overflow-hidden">
-                                <span className="truncate font-bold text-sm">{user.name}</span>
+                                <span className="truncate font-bold text-sm">{user.firstName} {user.lastName}</span>
                                 <span className="truncate text-xs text-muted-foreground">{user.handle}</span>
                             </div>
                         </div>
@@ -139,11 +140,11 @@ export default function LeftSidebar() {
               <Button variant="ghost" className="h-auto w-full justify-center rounded-full p-2 hover:bg-accent xl:justify-between">
                 <div className="flex flex-shrink items-center gap-3 overflow-hidden text-start">
                   <Avatar className="h-10 w-10">
-                    <AvatarImage src={user.avatarUrl} alt={user.name} />
-                    <AvatarFallback>{user.name.charAt(0)}</AvatarFallback>
+                    <AvatarImage src={user.avatarUrl} alt={`${user.firstName} ${user.lastName}`} />
+                    <AvatarFallback>{user.firstName?.charAt(0)}{user.lastName?.charAt(0)}</AvatarFallback>
                   </Avatar>
                   <div className="hidden flex-col xl:flex">
-                    <span className="truncate font-bold">{user.name}</span>
+                    <span className="truncate font-bold">{user.firstName} {user.lastName}</span>
                     <span className="truncate text-sm text-muted-foreground">{user.handle}</span>
                   </div>
                 </div>
