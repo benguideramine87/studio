@@ -8,7 +8,7 @@ import BottomNav from '@/components/bottom-nav';
 import LeftSidebar from '@/components/left-sidebar';
 import RightSidebar from '@/components/right-sidebar';
 import { cn } from '@/lib/utils';
-import { useState, useEffect } from 'react';
+import { useState, useEffect, useRef } from 'react';
 
 interface AppShellProps {
   children: ReactNode;
@@ -26,17 +26,18 @@ export default function AppShell({ children }: AppShellProps) {
 
   // Scroll logic for mobile header/nav
   const [isVisible, setIsVisible] = useState(true);
-  const [lastScrollY, setLastScrollY] = useState(0);
+  const lastScrollY = useRef(0);
 
   useEffect(() => {
     const controlNavbar = () => {
       if (typeof window !== 'undefined' && window.innerWidth < 1024) {
-        if (window.scrollY > lastScrollY && window.scrollY > 56) {
+        const currentScrollY = window.scrollY;
+        if (currentScrollY > lastScrollY.current && currentScrollY > 56) {
           setIsVisible(false);
         } else {
           setIsVisible(true);
         }
-        setLastScrollY(window.scrollY);
+        lastScrollY.current = currentScrollY;
       } else {
         setIsVisible(true); // Always visible on desktop
       }
@@ -51,7 +52,7 @@ export default function AppShell({ children }: AppShellProps) {
       window.removeEventListener('scroll', controlNavbar);
       window.removeEventListener('resize', handleResize);
     };
-  }, [lastScrollY]);
+  }, []);
   
   const headerOffset = isVisible ? '0px' : '-56px';
 
