@@ -15,7 +15,7 @@ export default function Header({ className }: { className?: string }) {
       "sticky top-0 z-10 flex h-14 items-center justify-between border-b bg-card px-4",
       className
     )}>
-      <Link href="/" className="text-xl font-bold text-primary">
+      <Link href="/" className="font-headline text-2xl font-bold text-foreground">
         {t('app_name')}
       </Link>
       <div className="flex items-center gap-2">
