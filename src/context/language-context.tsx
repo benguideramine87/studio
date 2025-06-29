@@ -32,7 +32,6 @@ const translations: Record<string, Record<Language, string>> = {
     'search': { arabic: 'بحث', english: 'Search', french: 'Rechercher' },
     'notifications': { arabic: 'الإشعارات', english: 'Notifications', french: 'Notifications' },
     'app_name': { arabic: 'RADAR', english: 'RADAR', french: 'RADAR' },
-    'search_advanced_link': { arabic: 'أو استخدم البحث المتقدم', english: 'Or use Advanced Search', french: 'Ou utiliser la recherche avancée' },
     'keywords_placeholder': { arabic: 'ابحث عن أي شيء...', english: 'Search for anything...', french: 'Rechercher quelque chose...' },
     
     // Bottom Nav
@@ -119,7 +118,7 @@ const translations: Record<string, Record<Language, string>> = {
     // Post Card
     'save_post': { arabic: 'حفظ المنشور', english: 'Save Post', french: 'Sauvegarder la publication' },
     'problem_solved': { arabic: 'تم حل البلاغ', english: 'Report Resolved', french: 'Signalement Résolu' },
-    'officials_only_toast': { arabic: 'خاص بالجهات المسؤولة', english: 'For responsible authorities only', french: 'Pour les autorités responsables uniquement' },
+    'officials_only_toast': { arabic: 'خاص بالحسابات المميزة', english: 'For premium accounts only', french: 'Pour les comptes premium uniquement' },
     'report_post': { arabic: 'الإبلاغ عن المنشور', english: 'Report Post', french: 'Signaler la publication' },
     'follow_user': { arabic: 'متابعة المستخدم', english: 'Follow User', french: 'Suivre l\'utilisateur' },
     'unfollow_user': { arabic: 'إلغاء متابعة المستخدم', english: 'Unfollow User', french: 'Ne plus suivre l\'utilisateur' },
@@ -199,6 +198,7 @@ export const LanguageProvider = ({ children }: { children: ReactNode }) => {
   const setLanguage = (lang: Language) => {
     setLanguageState(lang);
     localStorage.setItem('language', lang);
+    // document.documentElement.dir = lang === 'arabic' ? 'rtl' : 'ltr';
   };
 
   const t = (key: string, ...args: (string | number)[]): string => {
