@@ -57,7 +57,7 @@ function StatusUpdate({ user, timestamp, label }: { user: User; timestamp: strin
 export default function PostCard({ post, currentUser }: PostCardProps) {
   const { t, language } = useLanguage();
   const { toast } = useToast();
-  const [animatingIcon, setAnimatingIcon] = useState<'yellow' | 'red' | 'like' | null>(null);
+  const [animatingIcon, setAnimatingIcon] = useState<'yellow' | 'red' | null>(null);
   
   const [problemStatus, setProblemStatus] = useState(post.problemStatus);
   const [receivedBy, setReceivedBy] = useState(post.receivedByInfo);
@@ -116,30 +116,28 @@ export default function PostCard({ post, currentUser }: PostCardProps) {
   const fullDate = formatFullDate(post.createdAt);
 
 
-  const handleIconClick = (iconType: 'yellow' | 'red' | 'like') => {
+  const handleCardAnimation = (iconType: 'yellow' | 'red') => {
     if (animatingIcon) return;
 
     if (navigator.vibrate) {
       navigator.vibrate(100);
     }
 
-    if (iconType === 'like') {
-      const newLikedState = !isLiked;
-      setIsLiked(newLikedState);
-      setLikes(newLikedState ? likes + 1 : likes - 1);
-      if (newLikedState) {
-        setAnimatingIcon('like');
-      } else {
-        return;
-      }
-    } else {
-      setAnimatingIcon(iconType);
-    }
+    setAnimatingIcon(iconType);
 
-    const animationDuration = iconType === 'like' ? 600 : 1200;
+    const animationDuration = 1200;
     setTimeout(() => {
       setAnimatingIcon(null);
     }, animationDuration);
+  };
+
+  const handleLikeClick = () => {
+    if (navigator.vibrate) {
+        navigator.vibrate(100);
+    }
+    const newLikedState = !isLiked;
+    setIsLiked(newLikedState);
+    setLikes(newLikedState ? likes + 1 : likes - 1);
   };
   
   const handleAuthAction = (action: () => void) => {
@@ -306,15 +304,15 @@ export default function PostCard({ post, currentUser }: PostCardProps) {
         <CardContent className="p-4 pt-2">
           <div className="flex flex-nowrap items-center justify-between text-muted-foreground">
               <div className="flex items-center">
-                  <Button variant="ghost" size="sm" className="gap-1 px-2" onClick={() => handleIconClick('like')}>
+                  <Button variant="ghost" size="sm" className="gap-1 px-2" onClick={handleLikeClick}>
                       <ThumbsUp className={cn("h-5 w-5 text-primary", isLiked && "fill-primary")} />
                       <span className="text-muted-foreground">{likes}</span>
                   </Button>
-                  <Button variant="ghost" size="sm" className="gap-1 px-2 text-yellow-400 hover:text-yellow-500" onClick={() => handleIconClick('yellow')}>
+                  <Button variant="ghost" size="sm" className="gap-1 px-2 text-yellow-400 hover:text-yellow-500" onClick={() => handleCardAnimation('yellow')}>
                       <YellowCardIcon />
                       <span className="text-muted-foreground">{post.stats.yellowCards}</span>
                   </Button>
-                  <Button variant="ghost" size="sm" className="gap-1 px-2 text-red-500 hover:text-red-600" onClick={() => handleIconClick('red')}>
+                  <Button variant="ghost" size="sm" className="gap-1 px-2 text-red-500 hover:text-red-600" onClick={() => handleCardAnimation('red')}>
                       <RedCardIcon />
                       <span className="text-muted-foreground">{post.stats.redCards}</span>
                   </Button>
@@ -338,11 +336,9 @@ export default function PostCard({ post, currentUser }: PostCardProps) {
         <div className="fixed inset-0 z-50 flex items-center justify-center bg-zinc-300/50">
           <div className={cn({
             'animate-brandish-card': animatingIcon === 'yellow' || animatingIcon === 'red',
-            'animate-like-pop': animatingIcon === 'like',
           })}>
             {animatingIcon === 'yellow' && <YellowCardIcon className="!h-64 !w-auto text-yellow-400" />}
             {animatingIcon === 'red' && <RedCardIcon className="!h-64 !w-auto text-red-500" />}
-            {animatingIcon === 'like' && <ThumbsUp className="!h-64 !w-auto text-primary fill-primary" />}
           </div>
         </div>
       )}

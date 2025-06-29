@@ -95,17 +95,11 @@ export default {
           '70%': { transform: 'translateY(0) scale(1.1) rotate(12deg)', opacity: '1' },
           '100%': { transform: 'translateY(300px) scale(0.5) rotate(-12deg)', opacity: '0' },
         },
-        'like-pop': {
-          '0%': { transform: 'scale(0.9)', opacity: '0' },
-          '50%': { transform: 'scale(1.2)', opacity: '1' },
-          '100%': { transform: 'scale(1.2)', opacity: '0' },
-        },
       },
       animation: {
         'accordion-down': 'accordion-down 0.2s ease-out',
         'accordion-up': 'accordion-up 0.2s ease-out',
         'brandish-card': 'brandish-card 1.2s ease-in-out forwards',
-        'like-pop': 'like-pop 0.6s ease-out forwards',
       },
     },
   },
