@@ -26,7 +26,7 @@ export default function NewPostPage() {
 
   const postSchema = z.object({
     content: z.string().optional(),
-    postType: z.enum(["news", "problem", "announcement"], { required_error: t('post_type_required') }),
+    postType: z.enum(["news", "problem", "notification"], { required_error: t('post_type_required') }),
     problemType: z.string().optional(),
     location: z.string().optional(),
     media: z.any().optional(),
@@ -126,10 +126,10 @@ export default function NewPostPage() {
                         >
                            <FormItem className="flex items-center space-x-2 space-x-reverse">
                             <FormControl>
-                              <RadioGroupItem value="announcement" disabled={!currentUser.isPremium} />
+                              <RadioGroupItem value="notification" disabled={!currentUser.isPremium} />
                             </FormControl>
                             <FormLabel className={cn("font-normal", !currentUser.isPremium && "cursor-not-allowed opacity-60")}>
-                              {t('announcement')}
+                              {t('notification')}
                               {!currentUser.isPremium && <span className="text-xs text-primary/80 font-medium mx-1">({t('premium_only')})</span>}
                             </FormLabel>
                           </FormItem>

@@ -55,7 +55,7 @@ function SearchDialog() {
                     <SelectValue placeholder={t('choose_problem_type')} />
                   </SelectTrigger>
                   <SelectContent>
-                    <SelectItem value="announcement">{t('announcement')}</SelectItem>
+                    <SelectItem value="notification">{t('notification')}</SelectItem>
                     <SelectItem value="news">{t('news')}</SelectItem>
                     <SelectItem value="problem">{t('problem')}</SelectItem>
                     <SelectItem value="infrastructure">{t('infrastructure')}</SelectItem>

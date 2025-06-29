@@ -86,7 +86,7 @@ const translations: Record<string, Record<Language, string>> = {
     'post_type': { arabic: 'نوع المنشور', english: 'Post Type', french: 'Type de publication' },
     'news': { arabic: 'أخبار', english: 'News', french: 'Actualités' },
     'problem': { arabic: 'بلاغ', english: 'Report', french: 'Signalement' },
-    'announcement': { arabic: 'إعلان', english: 'Announcement', french: 'Annonce' },
+    'notification': { arabic: 'إعلام', english: 'Notification', french: 'Notification' },
     'post_type_required': { arabic: 'الرجاء اختيار نوع المنشور.', english: 'Please select a post type.', french: 'Veuillez sélectionner un type de publication.' },
     'content_min_length': { arabic: 'الرجاء كتابة وصف لا يقل عن {0} أحرف.', english: 'Please enter a description of at least {0} characters.', french: 'Veuillez saisir une description d\'au moins {0} caractères.' },
     'choose_problem_type': { arabic: 'اختر نوع البلاغ', english: 'Choose report type', french: 'Choisissez le type de signalement' },
