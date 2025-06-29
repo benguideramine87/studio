@@ -68,21 +68,30 @@ export default function PostCard({ post, currentUser }: PostCardProps) {
     const now = new Date();
     const diffInSeconds = Math.floor((now.getTime() - date.getTime()) / 1000);
 
-    if (diffInSeconds < 5) {
+    // Show 'now' for very recent posts
+    if (diffInSeconds < 10) {
       return t('now');
+    }
+    if (diffInSeconds < 60) {
+      return t('seconds_short', diffInSeconds);
     }
     
     const diffInMinutes = Math.floor(diffInSeconds / 60);
     if (diffInMinutes < 60) {
-      return t('minutes_format', diffInMinutes);
+      return t('minutes_short', diffInMinutes);
     }
 
     const diffInHours = Math.floor(diffInMinutes / 60);
     if (diffInHours < 24) {
-      return t('hours_format', diffInHours);
+      return t('hours_short', diffInHours);
     }
     
-    // For older dates, show month and day, and year if it's not the current year.
+    const diffInDays = Math.floor(diffInHours / 24);
+    if (diffInDays < 7) {
+      return t('days_short', diffInDays);
+    }
+    
+    // For older dates (a week or more), show month and day, and year if it's not the current year.
     const formatter = new Intl.DateTimeFormat(
       language === 'arabic' ? 'ar-SA' : language === 'english' ? 'en-US' : 'fr-FR', 
       { 
