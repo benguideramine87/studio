@@ -19,6 +19,7 @@ import {
   DropdownMenuTrigger,
 } from "@/components/ui/dropdown-menu";
 import { useToast } from "@/hooks/use-toast";
+import { Tooltip, TooltipContent, TooltipProvider, TooltipTrigger } from "@/components/ui/tooltip";
 
 interface PostCardProps {
   post: Post;
@@ -68,7 +69,6 @@ export default function PostCard({ post, currentUser }: PostCardProps) {
     const now = new Date();
     const diffInSeconds = Math.floor((now.getTime() - date.getTime()) / 1000);
 
-    // Show 'now' for very recent posts
     if (diffInSeconds < 10) {
       return t('now');
     }
@@ -91,19 +91,27 @@ export default function PostCard({ post, currentUser }: PostCardProps) {
       return t('days_short', diffInDays);
     }
     
-    // For older dates (a week or more), show month and day, and year if it's not the current year.
     const formatter = new Intl.DateTimeFormat(
       language === 'arabic' ? 'ar-SA' : language === 'english' ? 'en-US' : 'fr-FR', 
       { 
         month: 'short', 
         day: 'numeric',
-        year: date.getFullYear() === now.getFullYear() ? undefined : 'numeric'
       }
     );
     return formatter.format(date);
   };
 
+  const formatFullDate = (date: Date) => {
+    const locale = language === 'arabic' ? 'ar-SA' : language === 'english' ? 'en-US' : 'fr-FR';
+    const formatter = new Intl.DateTimeFormat(locale, { 
+      dateStyle: 'long',
+      timeStyle: 'short',
+    });
+    return formatter.format(date);
+  };
+
   const timeAgo = formatTimeAgo(post.createdAt);
+  const fullDate = formatFullDate(post.createdAt);
 
 
   const handleCardClick = (cardType: 'yellow' | 'red') => {
@@ -165,10 +173,8 @@ export default function PostCard({ post, currentUser }: PostCardProps) {
             <div className="flex items-center justify-between">
                 <div className="flex items-center gap-2 min-w-0">
                     <span className="font-bold text-base truncate">{post.user.name}</span>
-                    <div className="flex items-center gap-2 flex-shrink-0">
-                        {post.user.isPremium && <CheckCircle2 className="h-4 w-4 text-primary" />}
-                        <span className="text-muted-foreground">· {timeAgo}</span>
-                    </div>
+                    {post.user.isPremium && <CheckCircle2 className="h-4 w-4 text-primary flex-shrink-0" />}
+                    <span className="text-muted-foreground text-sm truncate">{post.user.handle}</span>
                 </div>
                 {!isAd && (
                     <div className="flex items-center gap-2 flex-shrink-0">
@@ -206,12 +212,31 @@ export default function PostCard({ post, currentUser }: PostCardProps) {
 
             {isAd ? (
               <span className="text-xs text-muted-foreground">{t('advertisement')}</span>
-            ) : post.location && (
-                <div className="flex items-center gap-1 text-sm text-muted-foreground mt-1">
-                    <MapPin className="h-4 w-4" />
-                    <span>{post.location}</span>
+            ) : (
+                <div className="flex items-center gap-2 text-sm text-muted-foreground mt-1">
+                    <TooltipProvider>
+                        <Tooltip>
+                            <TooltipTrigger asChild>
+                                <span className="hover:underline cursor-default">{timeAgo}</span>
+                            </TooltipTrigger>
+                            <TooltipContent>
+                                <p>{fullDate}</p>
+                            </TooltipContent>
+                        </Tooltip>
+                    </TooltipProvider>
+
+                    {post.location && (
+                    <>
+                        <span>·</span>
+                        <div className="flex items-center gap-1">
+                            <MapPin className="h-4 w-4" />
+                            <span>{post.location}</span>
+                        </div>
+                    </>
+                    )}
                 </div>
             )}
+
 
             <div className="mt-2 text-start">
                 {post.type === 'problem' && post.problemType && (
