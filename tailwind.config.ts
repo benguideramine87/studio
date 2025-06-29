@@ -91,15 +91,15 @@ export default {
         },
         'pop': {
           '0%': { transform: 'scale(0.5) rotate(12deg)', opacity: '0' },
-          '40%': { transform: 'scale(1.1) rotate(12deg)', opacity: '1' },
-          '70%': { transform: 'scale(1.1) rotate(12deg)', opacity: '1' },
+          '30%': { transform: 'scale(1.2) rotate(12deg)', opacity: '1' },
+          '50%': { transform: 'scale(1.1) rotate(12deg)', opacity: '1' },
           '100%': { transform: 'scale(0.5) rotate(-12deg)', opacity: '0' },
         },
       },
       animation: {
         'accordion-down': 'accordion-down 0.2s ease-out',
         'accordion-up': 'accordion-up 0.2s ease-out',
-        'pop': 'pop 1.2s ease-in-out forwards',
+        'pop': 'pop 0.8s ease-out forwards',
       },
     },
   },
