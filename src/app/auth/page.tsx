@@ -20,6 +20,7 @@ import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@
 import { format, subYears } from "date-fns";
 import { countries } from "@/lib/countries";
 import { cn } from "@/lib/utils";
+import { Logo } from "@/components/logo";
 
 function SocialButtons() {
     const { t } = useLanguage();
@@ -325,9 +326,9 @@ export default function AuthPage() {
   return (
     <div className="flex min-h-screen items-center justify-center bg-background p-4">
       <div className="w-full max-w-md">
-         <div className="text-center mb-6">
-            <h1 className="text-3xl font-bold text-primary">{t('app_name')}</h1>
-            <p className="text-muted-foreground">{t('welcome_message')}</p>
+         <div className="text-center mb-6 flex flex-col items-center">
+            <Logo className="h-10 w-auto text-primary" />
+            <p className="text-muted-foreground mt-2">{t('welcome_message')}</p>
         </div>
         <Tabs defaultValue="login" className="w-full">
             <TabsList className="grid w-full grid-cols-2">

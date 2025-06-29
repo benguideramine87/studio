@@ -6,6 +6,7 @@ import { Button } from "@/components/ui/button";
 import { cn } from "@/lib/utils";
 import { useLanguage } from "@/context/language-context";
 import SearchPopover from "@/components/search-popover";
+import { Logo } from "./logo";
 
 export default function Header({ className }: { className?: string }) {
   const { t } = useLanguage();
@@ -15,8 +16,8 @@ export default function Header({ className }: { className?: string }) {
       "sticky top-0 z-10 flex h-14 items-center justify-between border-b bg-card px-4",
       className
     )}>
-      <Link href="/" className="font-headline text-2xl font-bold text-foreground">
-        {t('app_name')}
+      <Link href="/">
+        <Logo className="h-8 w-auto" />
       </Link>
       <div className="flex items-center gap-2">
         <SearchPopover>
