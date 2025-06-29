@@ -85,12 +85,12 @@ export default function StatsPage() {
         <div className="flex flex-col gap-4">
             <Card>
                 <CardHeader>
-                    <div className="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4">
+                    <div className="flex flex-col sm:flex-row justify-between items-start gap-4">
                         <CardTitle className="flex items-center gap-2">
                             <TrendingUp />
                             {t('statistics_for_city', selectedCity)}
                         </CardTitle>
-                        <div className="flex w-full flex-col sm:flex-row sm:w-auto items-stretch sm:items-center gap-2">
+                        <div className="flex w-full flex-col items-stretch gap-2 sm:w-auto">
                            <Select onValueChange={setSelectedCountry}>
                                 <SelectTrigger className="w-full sm:w-[180px]">
                                     <SelectValue placeholder={t('country_placeholder')} />
