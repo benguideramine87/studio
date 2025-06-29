@@ -62,9 +62,9 @@ export default function LeftSidebar() {
   return (
     <div className="flex h-full flex-col justify-between">
       <div>
-        <div className="px-2 py-3">
+        <div className="flex h-32 items-center justify-center px-2 xl:justify-start">
           <Link href="/">
-            <h1 className="hidden text-3xl font-bold text-primary xl:block">{t('app_name')}</h1>
+            <h1 className="hidden font-headline text-3xl font-bold text-primary xl:block">{t('app_name')}</h1>
              <div className="flex justify-center xl:hidden">
                 <svg role="img" aria-label={t('app_name')} className="h-8 w-8 text-primary" viewBox="0 0 24 24" fill="currentColor" xmlns="http://www.w3.org/2000/svg"><path d="M12 2.5a3.5 3.5 0 0 0-3.5 3.5v.5a8.5 8.5 0 0 0-4.5 7.5c0 1.95 1.05 3.6 2.5 4.5v.5a3.5 3.5 0 0 0 7 0v-.5c1.45-.9 2.5-2.55 2.5-4.5a8.5 8.5 0 0 0-4.5-7.5v-.5A3.5 3.5 0 0 0 12 2.5zM12 4a2 2 0 0 1 2 2v1a.5.5 0 0 0 .5.5 7 7 0 0 1 3.5 6c0 .75-.25 1.45-.65 2.05a.5.5 0 0 0 .15.65L18 16.7a2 2 0 0 1-1.4 3.45.5.5 0 0 0-.5.5v1.05a2 2 0 0 1-4 0v-1.05a.5.5 0 0 0-.5-.5 2 2 0 0 1-1.4-3.45l.5-.5a.5.5 0 0 0 .15-.65c-.4-.6-.65-1.3-.65-2.05a7 7 0 0 1 3.5-6 .5.5 0 0 0 .5-.5V6a2 2 0 0 1 2-2z"/></svg>
             </div>
