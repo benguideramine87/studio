@@ -2,7 +2,7 @@
 "use client";
 
 import Image from "next/image";
-import { useState } from "react";
+import { useState, useEffect, useRef } from "react";
 import { MessageCircle, MoreVertical, CheckCircle2, ThumbsUp, Share2, Flag, UserMinus, UserPlus, MapPin, Bookmark } from "lucide-react";
 import type { Post, User } from "@/lib/types";
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
@@ -58,12 +58,19 @@ export default function PostCard({ post, currentUser }: PostCardProps) {
   const { t, language } = useLanguage();
   const { toast } = useToast();
   const [animatingCard, setAnimatingCard] = useState<'yellow' | 'red' | null>(null);
+  const audioRef = useRef<HTMLAudioElement | null>(null);
   
   const [problemStatus, setProblemStatus] = useState(post.problemStatus);
   const [receivedBy, setReceivedBy] = useState(post.receivedByInfo);
   const [solvedBy, setSolvedBy] = useState(post.solvedByInfo);
   
   const isAd = post.type === 'ad';
+
+  useEffect(() => {
+    // This effect runs only on the client side, preventing SSR issues.
+    audioRef.current = new Audio('https://actions.google.com/sounds/v1/sports/referee_whistle.ogg');
+    audioRef.current.preload = 'auto';
+  }, []);
 
   const formatTimeAgo = (date: Date) => {
     const now = new Date();
@@ -116,6 +123,15 @@ export default function PostCard({ post, currentUser }: PostCardProps) {
 
   const handleCardClick = (cardType: 'yellow' | 'red') => {
     if (animatingCard) return;
+
+    if (audioRef.current) {
+      audioRef.current.currentTime = 0; // Rewind to start
+      audioRef.current.play().catch(error => {
+        // Autoplay might be blocked by browser policies.
+        console.error("Audio play failed:", error);
+      });
+    }
+
     setAnimatingCard(cardType);
     setTimeout(() => {
       setAnimatingCard(null);
@@ -123,7 +139,7 @@ export default function PostCard({ post, currentUser }: PostCardProps) {
   };
   
   const handleAuthAction = (action: () => void) => {
-    if (!currentUser?.isPremium) {
+    if (!currentUser) {
        toast({
         title: t('officials_only_toast'),
         variant: "destructive"
@@ -135,6 +151,13 @@ export default function PostCard({ post, currentUser }: PostCardProps) {
   
   const handleReceiveClick = () => {
     handleAuthAction(() => {
+      if (!currentUser?.isPremium) {
+        toast({
+            title: t('officials_only_toast'),
+            variant: "destructive"
+        });
+        return;
+      }
       if (problemStatus === 'pending') {
         setProblemStatus('received');
         setReceivedBy({ user: currentUser!, at: t('now') || 'الآن' });
@@ -144,6 +167,13 @@ export default function PostCard({ post, currentUser }: PostCardProps) {
   
   const handleSolveClick = () => {
      handleAuthAction(() => {
+        if (!currentUser?.isPremium) {
+            toast({
+                title: t('officials_only_toast'),
+                variant: "destructive"
+            });
+            return;
+        }
         if (problemStatus === 'received') {
             setProblemStatus('solved');
             setSolvedBy({ user: currentUser!, at: t('now') || 'الآن' });
