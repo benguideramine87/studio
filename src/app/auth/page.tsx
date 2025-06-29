@@ -117,8 +117,6 @@ function RegisterForm() {
     birthDate: z.date({ required_error: t('birthDate_required') }),
     country: z.string({ required_error: t('country_required') }),
     city: z.string().min(1, { message: t('city_required') }),
-    occupation: z.string().optional(),
-    education: z.string().optional(),
     email: z.string().email({ message: t('invalid_email') }),
     password: z.string().min(8, { message: t('password_min_length', 8) }),
     confirmPassword: z.string(),
@@ -141,8 +139,6 @@ function RegisterForm() {
       handle: "",
       country: undefined,
       city: "",
-      occupation: "",
-      education: "",
       email: "",
       password: "",
       confirmPassword: "",
@@ -277,32 +273,6 @@ function RegisterForm() {
               )}
             />
         </div>
-         <FormField
-          control={form.control}
-          name="occupation"
-          render={({ field }) => (
-            <FormItem>
-              <FormLabel>{t('occupation')}</FormLabel>
-              <FormControl>
-                <Input {...field} />
-              </FormControl>
-              <FormMessage />
-            </FormItem>
-          )}
-        />
-        <FormField
-          control={form.control}
-          name="education"
-          render={({ field }) => (
-            <FormItem>
-              <FormLabel>{t('education')}</FormLabel>
-              <FormControl>
-                <Input {...field} />
-              </FormControl>
-              <FormMessage />
-            </FormItem>
-          )}
-        />
         <FormField
           control={form.control}
           name="email"
