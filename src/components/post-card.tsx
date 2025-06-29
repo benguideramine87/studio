@@ -64,6 +64,8 @@ export default function PostCard({ post, currentUser }: PostCardProps) {
   const [receivedBy, setReceivedBy] = useState(post.receivedByInfo);
   const [solvedBy, setSolvedBy] = useState(post.solvedByInfo);
   
+  const isAd = post.type === 'ad';
+
   const locales = {
     arabic: arSA,
     english: enUS,
@@ -138,39 +140,43 @@ export default function PostCard({ post, currentUser }: PostCardProps) {
                     <div className="flex items-center gap-2 flex-shrink-0">
                         {post.user.isPremium && <CheckCircle2 className="h-4 w-4 text-primary" />}
                         <span className="text-muted-foreground">· {timeAgo}</span>
-                        <Badge variant="outline" className="whitespace-nowrap text-primary border-primary">{t(post.type)}</Badge>
+                        {!isAd && <Badge variant="outline" className="whitespace-nowrap text-primary border-primary">{t(post.type)}</Badge>}
                     </div>
                 </div>
-                <DropdownMenu>
-                  <DropdownMenuTrigger asChild>
-                    <Button variant="ghost" size="icon" className="h-8 w-8 flex-shrink-0">
-                        <MoreVertical className="h-4 w-4" />
-                    </Button>
-                  </DropdownMenuTrigger>
-                  <DropdownMenuContent align="end">
-                    <DropdownMenuItem>
-                        <Bookmark className="mr-2 h-4 w-4" />
-                        <span>{t('save_post')}</span>
-                    </DropdownMenuItem>
-                    <DropdownMenuSeparator />
-                     <DropdownMenuItem>
-                        <UserPlus className="mr-2 h-4 w-4" />
-                        <span>{t('follow_user')}</span>
-                    </DropdownMenuItem>
-                    <DropdownMenuItem>
-                        <UserMinus className="mr-2 h-4 w-4" />
-                        <span>{t('unfollow_user')}</span>
-                    </DropdownMenuItem>
-                    <DropdownMenuSeparator />
-                    <DropdownMenuItem>
-                        <Flag className="mr-2 h-4 w-4" />
-                        <span>{t('report_post')}</span>
-                    </DropdownMenuItem>
-                  </DropdownMenuContent>
-                </DropdownMenu>
+                {!isAd && (
+                  <DropdownMenu>
+                    <DropdownMenuTrigger asChild>
+                      <Button variant="ghost" size="icon" className="h-8 w-8 flex-shrink-0">
+                          <MoreVertical className="h-4 w-4" />
+                      </Button>
+                    </DropdownMenuTrigger>
+                    <DropdownMenuContent align="end">
+                      <DropdownMenuItem>
+                          <Bookmark className="mr-2 h-4 w-4" />
+                          <span>{t('save_post')}</span>
+                      </DropdownMenuItem>
+                      <DropdownMenuSeparator />
+                      <DropdownMenuItem>
+                          <UserPlus className="mr-2 h-4 w-4" />
+                          <span>{t('follow_user')}</span>
+                      </DropdownMenuItem>
+                      <DropdownMenuItem>
+                          <UserMinus className="mr-2 h-4 w-4" />
+                          <span>{t('unfollow_user')}</span>
+                      </DropdownMenuItem>
+                      <DropdownMenuSeparator />
+                      <DropdownMenuItem>
+                          <Flag className="mr-2 h-4 w-4" />
+                          <span>{t('report_post')}</span>
+                      </DropdownMenuItem>
+                    </DropdownMenuContent>
+                  </DropdownMenu>
+                )}
             </div>
 
-            {post.location && (
+            {isAd ? (
+              <span className="text-xs text-muted-foreground">{t('advertisement')}</span>
+            ) : post.location && (
                 <div className="flex items-center gap-1 text-sm text-muted-foreground mt-1">
                     <MapPin className="h-4 w-4" />
                     <span>{post.location}</span>
@@ -225,40 +231,43 @@ export default function PostCard({ post, currentUser }: PostCardProps) {
             width={600}
             height={400}
             className="h-auto w-full object-cover"
-            data-ai-hint="pothole street"
+            data-ai-hint={isAd ? "advertisement house" : "pothole street"}
           />
         </div>
       )}
 
-      <CardContent className="p-4 pt-2">
-        <div className="flex flex-nowrap items-center justify-between text-muted-foreground">
-            <div className="flex items-center">
-                <Button variant="ghost" size="sm" className="gap-1 px-2 text-primary hover:text-primary/90">
-                    <ThumbsUp className="h-5 w-5 text-primary" />
-                    <span className="text-muted-foreground">{post.stats.likes}</span>
-                </Button>
-                <Button variant="ghost" size="sm" className="gap-1 px-2 text-yellow-400 hover:text-yellow-500" onClick={() => handleCardClick('yellow')}>
-                    <YellowCardIcon />
-                    <span className="text-muted-foreground">{post.stats.yellowCards}</span>
-                </Button>
-                <Button variant="ghost" size="sm" className="gap-1 px-2 text-red-500 hover:text-red-600" onClick={() => handleCardClick('red')}>
-                    <RedCardIcon />
-                    <span className="text-muted-foreground">{post.stats.redCards}</span>
-                </Button>
-            </div>
-          
-            <div className="flex items-center">
-                <Button variant="ghost" size="sm" className="gap-1 px-2">
-                    <MessageCircle className="h-5 w-5" />
-                    <span className="text-muted-foreground">{post.stats.comments}</span>
-                </Button>
-                <Button variant="ghost" size="sm" className="gap-1 px-2">
-                    <Share2 className="h-5 w-5" />
-                    <span className="text-muted-foreground">{post.stats.shares}</span>
-                </Button>
-            </div>
-        </div>
-      </CardContent>
+      {!isAd && (
+        <CardContent className="p-4 pt-2">
+          <div className="flex flex-nowrap items-center justify-between text-muted-foreground">
+              <div className="flex items-center">
+                  <Button variant="ghost" size="sm" className="gap-1 px-2 text-primary hover:text-primary/90">
+                      <ThumbsUp className="h-5 w-5 text-primary" />
+                      <span className="text-muted-foreground">{post.stats.likes}</span>
+                  </Button>
+                  <Button variant="ghost" size="sm" className="gap-1 px-2 text-yellow-400 hover:text-yellow-500" onClick={() => handleCardClick('yellow')}>
+                      <YellowCardIcon />
+                      <span className="text-muted-foreground">{post.stats.yellowCards}</span>
+                  </Button>
+                  <Button variant="ghost" size="sm" className="gap-1 px-2 text-red-500 hover:text-red-600" onClick={() => handleCardClick('red')}>
+                      <RedCardIcon />
+                      <span className="text-muted-foreground">{post.stats.redCards}</span>
+                  </Button>
+              </div>
+            
+              <div className="flex items-center">
+                  <Button variant="ghost" size="sm" className="gap-1 px-2">
+                      <MessageCircle className="h-5 w-5" />
+                      <span className="text-muted-foreground">{post.stats.comments}</span>
+                  </Button>
+                  <Button variant="ghost" size="sm" className="gap-1 px-2">
+                      <Share2 className="h-5 w-5" />
+                      <span className="text-muted-foreground">{post.stats.shares}</span>
+                  </Button>
+              </div>
+          </div>
+        </CardContent>
+      )}
+
       {animatingCard && (
         <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/50 animate-fade-in-out-fast">
           <div className="animate-scale-up-down-fast">

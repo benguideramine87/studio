@@ -33,6 +33,13 @@ export const mockUsers: User[] = [
     avatarUrl: 'https://placehold.co/100x100.png',
     isPremium: true,
   },
+  {
+    id: 'user-5',
+    name: 'شركة XYZ العقارية',
+    handle: '@xyz_properties',
+    avatarUrl: 'https://placehold.co/100x100.png',
+    isPremium: true,
+  }
 ];
 
 export const mockPosts: Post[] = [
@@ -71,6 +78,22 @@ export const mockPosts: Post[] = [
       shares: 25,
     },
     createdAt: subHours(new Date(), 1),
+  },
+  {
+    id: 'ad-1',
+    user: mockUsers[4],
+    content: 'تملك فيلا أحلامك في شمال الرياض! مساحات تبدأ من 300م وبأسعار تنافسية. تواصل معنا الآن.',
+    mediaUrl: 'https://placehold.co/600x337.png',
+    mediaType: 'image',
+    type: 'ad',
+    stats: {
+      likes: 0,
+      yellowCards: 0,
+      redCards: 0,
+      comments: 0,
+      shares: 0,
+    },
+    createdAt: subHours(new Date(), 3),
   },
   {
     id: 'post-5',

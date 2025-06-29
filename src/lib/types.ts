@@ -15,7 +15,7 @@ export type Post = {
   content: string;
   mediaUrl?: string;
   mediaType?: 'image' | 'video';
-  type: 'news' | 'problem' | 'announcement';
+  type: 'news' | 'problem' | 'announcement' | 'ad';
   problemType?: 'infrastructure' | 'health' | 'administrative' | 'other';
   location?: string;
   problemStatus?: 'pending' | 'received' | 'solved';
