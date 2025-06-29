@@ -4,11 +4,9 @@
 import React, { createContext, useState, useContext, ReactNode, useEffect } from 'react';
 
 type Language = 'arabic' | 'english' | 'french';
-type Direction = 'ltr' | 'rtl';
 
 interface LanguageContextType {
   language: Language;
-  direction: Direction;
   setLanguage: (language: Language) => void;
   t: (key: string, ...args: (string | number)[]) => string; 
 }
@@ -186,7 +184,6 @@ const LanguageContext = createContext<LanguageContextType | undefined>(undefined
 
 export const LanguageProvider = ({ children }: { children: ReactNode }) => {
   const [language, setLanguageState] = useState<Language>('arabic');
-  const [direction, setDirection] = useState<Direction>('rtl');
 
   useEffect(() => {
     // On mount, check local storage
@@ -201,7 +198,6 @@ export const LanguageProvider = ({ children }: { children: ReactNode }) => {
 
   const setLanguage = (lang: Language) => {
     setLanguageState(lang);
-    setDirection(lang === 'arabic' ? 'rtl' : 'ltr');
     localStorage.setItem('language', lang);
   };
 
@@ -216,7 +212,7 @@ export const LanguageProvider = ({ children }: { children: ReactNode }) => {
   };
 
   return (
-    <LanguageContext.Provider value={{ language, direction, setLanguage, t }}>
+    <LanguageContext.Provider value={{ language, setLanguage, t }}>
       {children}
     </LanguageContext.Provider>
   );

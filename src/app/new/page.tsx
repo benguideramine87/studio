@@ -124,7 +124,7 @@ export default function NewPostPage() {
                           defaultValue={field.value}
                           className="flex flex-wrap gap-x-4 gap-y-2"
                         >
-                           <FormItem className="flex items-center space-x-2 space-x-reverse">
+                           <FormItem className="flex items-center space-x-2">
                             <FormControl>
                               <RadioGroupItem value="notification" disabled={!currentUser.isPremium} />
                             </FormControl>
@@ -133,13 +133,13 @@ export default function NewPostPage() {
                               {!currentUser.isPremium && <span className="text-xs text-primary/80 font-medium mx-1">({t('premium_only')})</span>}
                             </FormLabel>
                           </FormItem>
-                          <FormItem className="flex items-center space-x-2 space-x-reverse">
+                          <FormItem className="flex items-center space-x-2">
                             <FormControl>
                               <RadioGroupItem value="news" />
                             </FormControl>
                             <FormLabel className="font-normal">{t('news')}</FormLabel>
                           </FormItem>
-                          <FormItem className="flex items-center space-x-2 space-x-reverse">
+                          <FormItem className="flex items-center space-x-2">
                             <FormControl>
                               <RadioGroupItem value="problem" />
                             </FormControl>
