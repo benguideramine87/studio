@@ -1,4 +1,3 @@
-
 "use client";
 
 import Image from "next/image";
@@ -20,6 +19,7 @@ import {
 } from "@/components/ui/dropdown-menu";
 import { useToast } from "@/hooks/use-toast";
 import { Tooltip, TooltipContent, TooltipProvider, TooltipTrigger } from "@/components/ui/tooltip";
+import { Skeleton } from "./ui/skeleton";
 
 interface PostCardProps {
   post: Post;
@@ -66,55 +66,61 @@ export default function PostCard({ post, currentUser }: PostCardProps) {
   const [likes, setLikes] = useState(post.stats.likes);
   const [isLiked, setIsLiked] = useState(false);
   
+  const [timeAgo, setTimeAgo] = useState("");
+  const [fullDate, setFullDate] = useState("");
+  
   const isAd = post.type === 'ad';
 
-  const formatTimeAgo = (date: Date) => {
-    const now = new Date();
-    const diffInSeconds = Math.floor((now.getTime() - date.getTime()) / 1000);
+  useEffect(() => {
+    const formatTimeAgo = (date: Date) => {
+      const now = new Date();
+      const diffInSeconds = Math.floor((now.getTime() - date.getTime()) / 1000);
 
-    if (diffInSeconds < 10) {
-      return t('now');
-    }
-    if (diffInSeconds < 60) {
-      return t('seconds_short', diffInSeconds);
-    }
-    
-    const diffInMinutes = Math.floor(diffInSeconds / 60);
-    if (diffInMinutes < 60) {
-      return t('minutes_short', diffInMinutes);
-    }
-
-    const diffInHours = Math.floor(diffInMinutes / 60);
-    if (diffInHours < 24) {
-      return t('hours_short', diffInHours);
-    }
-    
-    const diffInDays = Math.floor(diffInHours / 24);
-    if (diffInDays < 7) {
-      return t('days_short', diffInDays);
-    }
-    
-    const formatter = new Intl.DateTimeFormat(
-      language === 'arabic' ? 'ar-SA' : language === 'english' ? 'en-US' : 'fr-FR', 
-      { 
-        month: 'short', 
-        day: 'numeric',
+      if (diffInSeconds < 10) {
+        return t('now');
       }
-    );
-    return formatter.format(date);
-  };
+      if (diffInSeconds < 60) {
+        return t('seconds_short', diffInSeconds);
+      }
+      
+      const diffInMinutes = Math.floor(diffInSeconds / 60);
+      if (diffInMinutes < 60) {
+        return t('minutes_short', diffInMinutes);
+      }
 
-  const formatFullDate = (date: Date) => {
-    const locale = language === 'arabic' ? 'ar-SA' : language === 'english' ? 'en-US' : 'fr-FR';
-    const formatter = new Intl.DateTimeFormat(locale, { 
-      dateStyle: 'long',
-      timeStyle: 'short',
-    });
-    return formatter.format(date);
-  };
+      const diffInHours = Math.floor(diffInMinutes / 60);
+      if (diffInHours < 24) {
+        return t('hours_short', diffInHours);
+      }
+      
+      const diffInDays = Math.floor(diffInHours / 24);
+      if (diffInDays < 7) {
+        return t('days_short', diffInDays);
+      }
+      
+      const formatter = new Intl.DateTimeFormat(
+        language === 'arabic' ? 'ar-SA' : language === 'english' ? 'en-US' : 'fr-FR', 
+        { 
+          month: 'short', 
+          day: 'numeric',
+        }
+      );
+      return formatter.format(date);
+    };
 
-  const timeAgo = formatTimeAgo(post.createdAt);
-  const fullDate = formatFullDate(post.createdAt);
+    const formatFullDate = (date: Date) => {
+      const locale = language === 'arabic' ? 'ar-SA' : language === 'english' ? 'en-US' : 'fr-FR';
+      const formatter = new Intl.DateTimeFormat(locale, { 
+        dateStyle: 'long',
+        timeStyle: 'short',
+      });
+      return formatter.format(date);
+    };
+
+    setTimeAgo(formatTimeAgo(post.createdAt));
+    setFullDate(formatFullDate(post.createdAt));
+  }, [post.createdAt, language, t]);
+
   const postUserFullName = `${post.user.firstName} ${post.user.lastName}`;
 
 
@@ -228,7 +234,11 @@ export default function PostCard({ post, currentUser }: PostCardProps) {
                     <TooltipProvider>
                         <Tooltip>
                             <TooltipTrigger asChild>
-                                <span className="hover:underline cursor-default">{timeAgo}</span>
+                                {timeAgo ? (
+                                    <span className="hover:underline cursor-default">{timeAgo}</span>
+                                ) : (
+                                    <Skeleton className="h-4 w-12" />
+                                )}
                             </TooltipTrigger>
                             <TooltipContent>
                                 <p>{fullDate}</p>
