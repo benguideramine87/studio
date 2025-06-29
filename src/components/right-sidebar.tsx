@@ -1,6 +1,7 @@
 
 "use client";
 
+import Image from "next/image";
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
@@ -13,11 +14,26 @@ export default function RightSidebar() {
   return (
     <>
       <Card>
+        <CardHeader className="pb-2">
+          <CardTitle className="text-sm font-normal text-muted-foreground">{t('advertisement')}</CardTitle>
+        </CardHeader>
+        <CardContent>
+            <Image 
+                src="https://placehold.co/300x250.png"
+                width={300}
+                height={250}
+                alt="Advertisement"
+                className="w-full h-auto rounded-lg"
+                data-ai-hint="advertisement banner"
+            />
+        </CardContent>
+      </Card>
+      <Card>
         <CardHeader>
           <CardTitle>{t('trends_for_you')}</CardTitle>
         </CardHeader>
         <CardContent className="flex flex-col gap-4">
-          {mockTrends.map((trend) => (
+          {mockTrends.slice(0, 3).map((trend) => (
             <div key={trend.topic} className="flex flex-col">
               <span className="text-xs text-muted-foreground">{t(trend.category)}</span>
               <span className="font-bold text-sm">{trend.topic}</span>

@@ -156,6 +156,7 @@ const translations: Record<string, Record<Language, string>> = {
     'last_year': { arabic: 'آخر سنة', english: 'Last Year', french: 'Dernière année' },
 
     // Right Sidebar
+    'advertisement': { arabic: 'إعلان', english: 'Advertisement', french: 'Publicité' },
     'trends_for_you': { arabic: 'أهم المواضيع في مدينتك', english: 'Trends for you', french: 'Tendances pour vous' },
     'who_to_follow': { arabic: 'مقترحات للمتابعة', english: 'Who to follow', french: 'Qui suivre' },
     'trending_in_riyadh': { arabic: 'الأكثر تداولاً في الرياض', english: 'Trending in Riyadh', french: 'Tendances à Riyad' },
