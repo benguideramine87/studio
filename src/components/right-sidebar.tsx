@@ -33,7 +33,7 @@ export default function RightSidebar() {
           <CardTitle>{t('trends_for_you')}</CardTitle>
         </CardHeader>
         <CardContent className="flex flex-col gap-4">
-          {mockTrends.slice(0, 3).map((trend) => (
+          {mockTrends.slice(0, 2).map((trend) => (
             <div key={trend.topic} className="flex flex-col">
               <span className="text-xs text-muted-foreground">{t(trend.category)}</span>
               <span className="font-bold text-sm">{trend.topic}</span>
