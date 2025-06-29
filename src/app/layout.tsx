@@ -6,7 +6,7 @@ import { Toaster } from "@/components/ui/toaster";
 import { MainProvider } from './main-provider';
 
 export const metadata: Metadata = {
-  title: 'Mawtini Radar',
+  title: 'RADAR',
   description: 'A platform to report and track local issues.',
 };
 
