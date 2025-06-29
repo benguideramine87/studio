@@ -2,7 +2,7 @@
 "use client";
 
 import Image from "next/image";
-import { useState, useEffect, useRef } from "react";
+import { useState } from "react";
 import { MessageCircle, MoreVertical, CheckCircle2, ThumbsUp, Share2, Flag, UserMinus, UserPlus, MapPin, Bookmark } from "lucide-react";
 import type { Post, User } from "@/lib/types";
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
@@ -58,20 +58,12 @@ export default function PostCard({ post, currentUser }: PostCardProps) {
   const { t, language } = useLanguage();
   const { toast } = useToast();
   const [animatingCard, setAnimatingCard] = useState<'yellow' | 'red' | null>(null);
-  const audioRef = useRef<HTMLAudioElement | null>(null);
   
   const [problemStatus, setProblemStatus] = useState(post.problemStatus);
   const [receivedBy, setReceivedBy] = useState(post.receivedByInfo);
   const [solvedBy, setSolvedBy] = useState(post.solvedByInfo);
   
   const isAd = post.type === 'ad';
-
-  useEffect(() => {
-    // This effect runs only on the client side, preventing SSR issues.
-    // Use a reliable, CORS-friendly MP3 URL for better compatibility.
-    audioRef.current = new Audio('https://upload.wikimedia.org/wikipedia/commons/f/f3/Whistle.mp3');
-    audioRef.current.preload = 'auto';
-  }, []);
 
   const formatTimeAgo = (date: Date) => {
     const now = new Date();
@@ -125,12 +117,8 @@ export default function PostCard({ post, currentUser }: PostCardProps) {
   const handleCardClick = (cardType: 'yellow' | 'red') => {
     if (animatingCard) return;
 
-    if (audioRef.current) {
-      audioRef.current.currentTime = 0; // Rewind to start
-      audioRef.current.play().catch(error => {
-        // Autoplay might be blocked by browser policies.
-        console.error("Audio play failed:", error);
-      });
+    if (navigator.vibrate) {
+      navigator.vibrate(100); // Vibrate for 100ms
     }
 
     setAnimatingCard(cardType);
