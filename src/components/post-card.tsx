@@ -1,4 +1,3 @@
-
 "use client";
 
 import Image from "next/image";
@@ -123,16 +122,7 @@ export default function PostCard({ post, currentUser }: PostCardProps) {
   };
   
   const handleAuthAction = (action: () => void) => {
-    if (!currentUser) {
-      toast({
-        title: t('login_required_title'),
-        description: t('login_required_desc'),
-        variant: "destructive"
-      });
-      return;
-    }
-    
-    if (!currentUser.isPremium) {
+    if (!currentUser || !currentUser.isPremium) {
        toast({
         description: t('officials_only_toast'),
         variant: "destructive"
@@ -140,7 +130,7 @@ export default function PostCard({ post, currentUser }: PostCardProps) {
       return;
     }
     action();
-  }
+  };
   
   const handleReceiveClick = () => {
     handleAuthAction(() => {
