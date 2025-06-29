@@ -122,7 +122,7 @@ export default function PostCard({ post, currentUser }: PostCardProps) {
   };
   
   const handleAuthAction = (action: () => void) => {
-    if (!currentUser || !currentUser.isPremium) {
+    if (!currentUser?.isPremium) {
        toast({
         description: t('officials_only_toast'),
         variant: "destructive"
