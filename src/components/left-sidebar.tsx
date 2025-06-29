@@ -62,7 +62,7 @@ export default function LeftSidebar() {
   return (
     <div className="flex h-full flex-col justify-between">
       <div>
-        <div className="flex h-32 items-center justify-center px-2 xl:justify-start xl:pl-1">
+        <div className="flex h-32 items-center justify-center px-2 xl:justify-start xl:px-2">
           <Link href="/">
             <h1 className="hidden font-headline text-5xl font-bold text-black dark:text-white xl:block">{t('app_name')}</h1>
              <div className="flex justify-center xl:hidden">
