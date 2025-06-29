@@ -68,7 +68,8 @@ export default function PostCard({ post, currentUser }: PostCardProps) {
 
   useEffect(() => {
     // This effect runs only on the client side, preventing SSR issues.
-    audioRef.current = new Audio('https://actions.google.com/sounds/v1/sports/referee_whistle.ogg');
+    // Use a reliable, CORS-friendly MP3 URL for better compatibility.
+    audioRef.current = new Audio('https://ssl.gstatic.com/dictionary/static/sounds/oxford/whistle--_gb_1.mp3');
     audioRef.current.preload = 'auto';
   }, []);
 
@@ -139,7 +140,7 @@ export default function PostCard({ post, currentUser }: PostCardProps) {
   };
   
   const handleAuthAction = (action: () => void) => {
-    if (!currentUser) {
+    if (!currentUser?.isPremium) {
        toast({
         title: t('officials_only_toast'),
         variant: "destructive"
@@ -151,13 +152,6 @@ export default function PostCard({ post, currentUser }: PostCardProps) {
   
   const handleReceiveClick = () => {
     handleAuthAction(() => {
-      if (!currentUser?.isPremium) {
-        toast({
-            title: t('officials_only_toast'),
-            variant: "destructive"
-        });
-        return;
-      }
       if (problemStatus === 'pending') {
         setProblemStatus('received');
         setReceivedBy({ user: currentUser!, at: t('now') || 'الآن' });
@@ -167,13 +161,6 @@ export default function PostCard({ post, currentUser }: PostCardProps) {
   
   const handleSolveClick = () => {
      handleAuthAction(() => {
-        if (!currentUser?.isPremium) {
-            toast({
-                title: t('officials_only_toast'),
-                variant: "destructive"
-            });
-            return;
-        }
         if (problemStatus === 'received') {
             setProblemStatus('solved');
             setSolvedBy({ user: currentUser!, at: t('now') || 'الآن' });
