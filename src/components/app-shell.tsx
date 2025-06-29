@@ -75,7 +75,7 @@ export default function AppShell({ children }: AppShellProps) {
           
           {/* Right Sidebar */}
           <aside className="sticky top-0 hidden h-screen min-w-[350px] flex-shrink-0 p-4 lg:block">
-              <div className='flex h-fit flex-col gap-4 py-3'>
+              <div className='h-full flex flex-col gap-4 py-3 overflow-y-auto'>
                   <RightSidebar />
               </div>
           </aside>
