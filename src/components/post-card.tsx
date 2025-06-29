@@ -2,7 +2,7 @@
 "use client";
 
 import Image from "next/image";
-import { useState } from "react";
+import { useState, useRef, useEffect } from "react";
 import { MessageCircle, MoreVertical, CheckCircle2, ThumbsUp, Share2, Flag, UserMinus, UserPlus, MapPin, Bookmark } from "lucide-react";
 import type { Post, User } from "@/lib/types";
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
@@ -335,7 +335,10 @@ export default function PostCard({ post, currentUser }: PostCardProps) {
 
       {animatingIcon && (
         <div className="fixed inset-0 z-50 flex items-center justify-center bg-zinc-300/50">
-          <div className="animate-brandish-card">
+          <div className={cn({
+            'animate-brandish-card': animatingIcon === 'yellow' || animatingIcon === 'red',
+            'animate-like-pop': animatingIcon === 'like',
+          })}>
             {animatingIcon === 'yellow' && <YellowCardIcon className="!h-64 !w-auto text-yellow-400" />}
             {animatingIcon === 'red' && <RedCardIcon className="!h-64 !w-auto text-red-500" />}
             {animatingIcon === 'like' && <ThumbsUp className="!h-64 !w-auto text-primary fill-primary" />}
