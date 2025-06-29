@@ -22,8 +22,6 @@ import {
 } from "@/components/ui/dropdown-menu";
 import { Switch } from "./ui/switch";
 import { useState, useEffect } from "react";
-import { Card, CardContent, CardHeader, CardTitle } from "./ui/card";
-import { mockSuggestions } from "@/lib/mock-data";
 
 export default function LeftSidebar() {
   const pathname = usePathname();
@@ -106,31 +104,6 @@ export default function LeftSidebar() {
             <span className="hidden xl:block">{t('publish')}</span>
           </Button>
         </Link>
-        <div className="mt-4 hidden px-2 xl:block">
-            <Card>
-                <CardHeader className="p-4 pb-2">
-                    <CardTitle className="text-base font-bold">{t('who_to_follow')}</CardTitle>
-                </CardHeader>
-                <CardContent className="flex flex-col gap-4 p-4 pt-2">
-                    {mockSuggestions.map((user) => (
-                    <div key={user.id} className="flex items-center justify-between">
-                        <div className="flex items-center gap-2 overflow-hidden">
-                            <Avatar className="h-10 w-10 flex-shrink-0">
-                                <AvatarImage src={user.avatarUrl} alt={`${user.firstName} ${user.lastName}`} />
-                                <AvatarFallback>{user.firstName?.charAt(0)}{user.lastName?.charAt(0)}</AvatarFallback>
-                            </Avatar>
-                            <div className="flex flex-col overflow-hidden">
-                                <span className="truncate font-bold text-sm">{user.firstName} {user.lastName}</span>
-                                <span className="truncate text-xs text-muted-foreground">{user.handle}</span>
-                            </div>
-                        </div>
-                        <Button size="sm" variant="outline" className="flex-shrink-0">{t('follow')}</Button>
-                    </div>
-                    ))}
-                    <Button variant="link" className="p-0 h-auto justify-start text-sm">{t('show_more')}</Button>
-                </CardContent>
-            </Card>
-        </div>
       </div>
 
       {user && (
