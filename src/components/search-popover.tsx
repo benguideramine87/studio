@@ -21,12 +21,12 @@ export default function SearchPopover({ children }: { children: React.ReactNode 
           <div className="flex flex-col gap-4">
             <Input placeholder={t('keywords_placeholder')} />
             <Button className="w-full">{t('search')}</Button>
-            <Button 
-              variant="link" 
-              className="p-0 h-auto justify-center text-sm" 
+            <Button
+              variant="outline"
+              className="w-full"
               onClick={() => setDialogOpen(true)}
             >
-              {t('search_advanced_link')}
+              {t('search_advanced')}
             </Button>
           </div>
         </PopoverContent>
