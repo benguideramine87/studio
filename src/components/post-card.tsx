@@ -315,7 +315,7 @@ export default function PostCard({ post, currentUser }: PostCardProps) {
       )}
 
       {animatingCard && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center bg-background/80 backdrop-blur-sm animate-fade-in-out-fast">
+        <div className="fixed inset-0 z-50 flex items-center justify-center bg-zinc-300/50 backdrop-blur-sm animate-fade-in-out-fast">
           <div className="animate-scale-up-down-fast">
             {animatingCard === 'yellow' && <YellowCardIcon className="!h-64 !w-auto text-yellow-400" />}
             {animatingCard === 'red' && <RedCardIcon className="!h-64 !w-auto text-red-500" />}
