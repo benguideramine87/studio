@@ -7,6 +7,7 @@ export type User = {
   handle: string;
   avatarUrl: string;
   isPremium: boolean;
+  city?: string;
 };
 
 export type Post = {

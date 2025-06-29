@@ -19,6 +19,7 @@ import {
 import { subMonths } from "date-fns";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import { Input } from "@/components/ui/input";
+import { useAuth } from "@/context/auth-context";
 
 const chartConfig = {
     solved: {
@@ -37,10 +38,11 @@ const chartConfig = {
 
 export default function StatsPage() {
   const { t } = useLanguage();
+  const { user } = useAuth();
   const [timeRange, setTimeRange] = useState("3"); // Default to last 3 months
   const [selectedCountry, setSelectedCountry] = useState<string | undefined>();
   const [citySearch, setCitySearch] = useState("");
-  const [selectedCity, setSelectedCity] = useState("الرياض");
+  const [selectedCity, setSelectedCity] = useState(user?.city || "الرياض");
   
   const filteredPosts = useMemo(() => {
     const now = new Date();

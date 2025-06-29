@@ -8,6 +8,7 @@ export const mockUser: User = {
   handle: '@ahmad_mahmoud',
   avatarUrl: 'https://placehold.co/100x100.png',
   isPremium: true,
+  city: 'الرياض',
 };
 
 export const mockUsers: User[] = [
@@ -18,6 +19,7 @@ export const mockUsers: User[] = [
     handle: '@fatima_z',
     avatarUrl: 'https://placehold.co/100x100.png',
     isPremium: false,
+    city: 'جدة',
   },
   {
     id: 'user-3',
@@ -25,6 +27,7 @@ export const mockUsers: User[] = [
     handle: '@khalid_a',
     avatarUrl: 'https://placehold.co/100x100.png',
     isPremium: false,
+    city: 'الدمام',
   },
    {
     id: 'user-4',
@@ -32,6 +35,7 @@ export const mockUsers: User[] = [
     handle: '@RiyadhMunicipality',
     avatarUrl: 'https://placehold.co/100x100.png',
     isPremium: true,
+    city: 'الرياض',
   },
   {
     id: 'user-5',
@@ -39,6 +43,7 @@ export const mockUsers: User[] = [
     handle: '@xyz_properties',
     avatarUrl: 'https://placehold.co/100x100.png',
     isPremium: true,
+    city: 'الرياض',
   }
 ];
 
