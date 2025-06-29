@@ -89,17 +89,17 @@ export default {
             height: '0',
           },
         },
-        'brandish-card': {
-          '0%': { transform: 'translateY(300px) scale(0.5) rotate(12deg)', opacity: '0' },
-          '40%': { transform: 'translateY(0) scale(1.1) rotate(12deg)', opacity: '1' },
-          '70%': { transform: 'translateY(0) scale(1.1) rotate(12deg)', opacity: '1' },
-          '100%': { transform: 'translateY(300px) scale(0.5) rotate(-12deg)', opacity: '0' },
+        'pop': {
+          '0%': { transform: 'scale(0.5) rotate(12deg)', opacity: '0' },
+          '40%': { transform: 'scale(1.1) rotate(12deg)', opacity: '1' },
+          '70%': { transform: 'scale(1.1) rotate(12deg)', opacity: '1' },
+          '100%': { transform: 'scale(0.5) rotate(-12deg)', opacity: '0' },
         },
       },
       animation: {
         'accordion-down': 'accordion-down 0.2s ease-out',
         'accordion-up': 'accordion-up 0.2s ease-out',
-        'brandish-card': 'brandish-card 1.2s ease-in-out forwards',
+        'pop': 'pop 1.2s ease-in-out forwards',
       },
     },
   },
