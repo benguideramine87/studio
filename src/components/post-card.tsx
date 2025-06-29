@@ -122,23 +122,24 @@ export default function PostCard({ post, currentUser }: PostCardProps) {
     if (navigator.vibrate) {
       navigator.vibrate(100);
     }
-    
+
     if (iconType === 'like') {
-        const newLikedState = !isLiked;
-        setIsLiked(newLikedState);
-        setLikes(newLikedState ? likes + 1 : likes - 1);
-        if (newLikedState) {
-            setAnimatingIcon('like');
-        } else {
-            return; 
-        }
+      const newLikedState = !isLiked;
+      setIsLiked(newLikedState);
+      setLikes(newLikedState ? likes + 1 : likes - 1);
+      if (newLikedState) {
+        setAnimatingIcon('like');
+      } else {
+        return;
+      }
     } else {
-        setAnimatingIcon(iconType);
+      setAnimatingIcon(iconType);
     }
 
+    const animationDuration = iconType === 'like' ? 600 : 1200;
     setTimeout(() => {
       setAnimatingIcon(null);
-    }, 1200);
+    }, animationDuration);
   };
   
   const handleAuthAction = (action: () => void) => {
