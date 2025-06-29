@@ -140,37 +140,39 @@ export default function PostCard({ post, currentUser }: PostCardProps) {
                     <div className="flex items-center gap-2 flex-shrink-0">
                         {post.user.isPremium && <CheckCircle2 className="h-4 w-4 text-primary" />}
                         <span className="text-muted-foreground">· {timeAgo}</span>
-                        {!isAd && <Badge variant="outline" className="whitespace-nowrap text-primary border-primary">{t(post.type)}</Badge>}
                     </div>
                 </div>
                 {!isAd && (
-                  <DropdownMenu>
-                    <DropdownMenuTrigger asChild>
-                      <Button variant="ghost" size="icon" className="h-8 w-8 flex-shrink-0">
-                          <MoreVertical className="h-4 w-4" />
-                      </Button>
-                    </DropdownMenuTrigger>
-                    <DropdownMenuContent align="end">
-                      <DropdownMenuItem>
-                          <Bookmark className="mr-2 h-4 w-4" />
-                          <span>{t('save_post')}</span>
-                      </DropdownMenuItem>
-                      <DropdownMenuSeparator />
-                      <DropdownMenuItem>
-                          <UserPlus className="mr-2 h-4 w-4" />
-                          <span>{t('follow_user')}</span>
-                      </DropdownMenuItem>
-                      <DropdownMenuItem>
-                          <UserMinus className="mr-2 h-4 w-4" />
-                          <span>{t('unfollow_user')}</span>
-                      </DropdownMenuItem>
-                      <DropdownMenuSeparator />
-                      <DropdownMenuItem>
-                          <Flag className="mr-2 h-4 w-4" />
-                          <span>{t('report_post')}</span>
-                      </DropdownMenuItem>
-                    </DropdownMenuContent>
-                  </DropdownMenu>
+                    <div className="flex items-center gap-2 flex-shrink-0">
+                        <Badge variant="outline" className="whitespace-nowrap text-primary border-primary">{t(post.type)}</Badge>
+                        <DropdownMenu>
+                            <DropdownMenuTrigger asChild>
+                            <Button variant="ghost" size="icon" className="h-8 w-8 flex-shrink-0">
+                                <MoreVertical className="h-4 w-4" />
+                            </Button>
+                            </DropdownMenuTrigger>
+                            <DropdownMenuContent align="end">
+                            <DropdownMenuItem>
+                                <Bookmark className="mr-2 h-4 w-4" />
+                                <span>{t('save_post')}</span>
+                            </DropdownMenuItem>
+                            <DropdownMenuSeparator />
+                            <DropdownMenuItem>
+                                <UserPlus className="mr-2 h-4 w-4" />
+                                <span>{t('follow_user')}</span>
+                            </DropdownMenuItem>
+                            <DropdownMenuItem>
+                                <UserMinus className="mr-2 h-4 w-4" />
+                                <span>{t('unfollow_user')}</span>
+                            </DropdownMenuItem>
+                            <DropdownMenuSeparator />
+                            <DropdownMenuItem>
+                                <Flag className="mr-2 h-4 w-4" />
+                                <span>{t('report_post')}</span>
+                            </DropdownMenuItem>
+                            </DropdownMenuContent>
+                        </DropdownMenu>
+                    </div>
                 )}
             </div>
 
