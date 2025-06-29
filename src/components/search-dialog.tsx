@@ -1,0 +1,75 @@
+"use client"
+
+import * as React from "react"
+import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogTrigger } from "@/components/ui/dialog"
+import { Input } from "@/components/ui/input"
+import { Label } from "@/components/ui/label"
+import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select"
+import { Form } from "./ui/form"
+import { useForm } from "react-hook-form"
+import { useLanguage } from "@/context/language-context"
+import { Button } from "./ui/button"
+
+export default function SearchDialog({ children }: { children: React.ReactNode }) {
+  const form = useForm();
+  const { t } = useLanguage();
+  
+  const onSubmit = (data: any) => {
+    console.log(data);
+  };
+
+  return (
+    <Dialog>
+      <DialogTrigger asChild>
+        {children}
+      </DialogTrigger>
+      <DialogContent className="sm:max-w-[425px]">
+        <DialogHeader>
+          <DialogTitle>{t('search_advanced')}</DialogTitle>
+        </DialogHeader>
+        <Form {...form}>
+          <form onSubmit={form.handleSubmit(onSubmit)} className="grid gap-4 py-4">
+            <div className="grid grid-cols-4 items-center gap-4">
+              <Label htmlFor="country" className="text-right">
+                {t('country')}
+              </Label>
+              <Input id="country" placeholder="مثال: السعودية" className="col-span-3" />
+            </div>
+            <div className="grid grid-cols-4 items-center gap-4">
+              <Label htmlFor="city" className="text-right">
+                {t('city')}
+              </Label>
+              <Input id="city" placeholder="مثال: الرياض" className="col-span-3" />
+            </div>
+            <div className="grid grid-cols-4 items-center gap-4">
+              <Label htmlFor="report-type" className="text-right">
+                {t('report_type')}
+              </Label>
+               <Select>
+                  <SelectTrigger className="col-span-3">
+                    <SelectValue placeholder={t('choose_problem_type')} />
+                  </SelectTrigger>
+                  <SelectContent>
+                    <SelectItem value="notification">{t('notification')}</SelectItem>
+                    <SelectItem value="news">{t('news')}</SelectItem>
+                    <SelectItem value="problem">{t('problem')}</SelectItem>
+                    <SelectItem value="infrastructure">{t('infrastructure')}</SelectItem>
+                    <SelectItem value="health">{t('health')}</SelectItem>
+                    <SelectItem value="administrative">{t('administrative')}</SelectItem>
+                    <SelectItem value="other">{t('other')}</SelectItem>
+                  </SelectContent>
+                </Select>
+            </div>
+             <div className="grid grid-cols-4 items-center gap-4">
+              <Label htmlFor="keywords" className="text-right">
+                {t('keywords')}
+              </Label>
+              <Input id="keywords" placeholder="مثال: حفرة, انقطاع ماء" className="col-span-3" />
+            </div>
+            <Button type="submit">{t('search')}</Button>
+          </form>
+        </Form>
+      </DialogContent>
+    </Dialog>
+  );
+}
