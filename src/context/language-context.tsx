@@ -223,7 +223,11 @@ const translations: Record<string, Record<Language, string>> = {
     'priority_low': { arabic: 'منخفضة', english: 'Low', french: 'Faible' },
     'premium_feature_title': { arabic: 'ميزة للحسابات المميزة', english: 'Premium Feature', french: 'Fonctionnalité Premium' },
     'premium_feature_desc': { arabic: 'هذه الميزة متاحة فقط للمستخدمين المميزين. يرجى الترقية للوصول.', english: 'This feature is available only for premium users. Please upgrade to access.', french: 'Cette fonctionnalité est disponible uniquement pour les utilisateurs premium. Veuillez mettre à niveau pour y accéder.' },
-
+    
+    // Map Page
+    'map': { arabic: 'الخريطة', english: 'Map', french: 'Carte' },
+    'interactive_map': { arabic: 'الخريطة التفاعلية', english: 'Interactive Map', french: 'Carte interactive' },
+    'interactive_map_desc': { arabic: 'تصفح البلاغات والأخبار مباشرة على الخريطة.', english: 'Browse reports and news directly on the map.', french: 'Parcourez les rapports et les actualités directement sur la carte.' },
 };
 
 const LanguageContext = createContext<LanguageContextType | undefined>(undefined);

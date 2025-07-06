@@ -1,4 +1,3 @@
-
 import type { User, Post, Trend } from './types';
 import { subMonths, subHours, subDays } from 'date-fns';
 
@@ -87,6 +86,7 @@ export const mockPosts: Post[] = [
       shares: 12,
     },
     createdAt: subHours(new Date(), 2),
+    coordinates: { x: 55, y: 45 },
   },
   {
     id: 'ad-1',
@@ -104,6 +104,7 @@ export const mockPosts: Post[] = [
       shares: 0,
     },
     createdAt: subHours(new Date(), 3),
+    coordinates: { x: 58, y: 42 },
   },
   {
     id: 'post-2',
@@ -119,6 +120,7 @@ export const mockPosts: Post[] = [
       shares: 25,
     },
     createdAt: subHours(new Date(), 1),
+    coordinates: { x: 56, y: 46 },
   },
   {
     id: 'post-5',
@@ -134,6 +136,7 @@ export const mockPosts: Post[] = [
       shares: 80,
     },
     createdAt: subDays(new Date(), 1),
+    coordinates: { x: 50, y: 40 },
   },
   {
     id: 'post-3',
@@ -153,6 +156,7 @@ export const mockPosts: Post[] = [
       shares: 5,
     },
     createdAt: subMonths(new Date(), 4), // older post
+    coordinates: { x: 25, y: 65 },
   },
     {
     id: 'post-4',
@@ -171,6 +175,7 @@ export const mockPosts: Post[] = [
       shares: 30,
     },
     createdAt: subMonths(new Date(), 7), // even older
+    coordinates: { x: 75, y: 35 },
   },
   {
     id: 'post-6',
@@ -188,6 +193,7 @@ export const mockPosts: Post[] = [
       shares: 8,
     },
     createdAt: subDays(new Date(), 10),
+    coordinates: { x: 53, y: 38 },
   },
   {
     id: 'post-7',
@@ -196,7 +202,8 @@ export const mockPosts: Post[] = [
     type: 'problem',
     problemType: 'health',
     location: 'الرياض, السعودية',
-    problemStatus: 'pending',
+    problemStatus: 'received',
+    receivedByInfo: { user: mockUsers[3], at: 'منذ 3 أيام' },
     stats: {
       likes: 50,
       yellowCards: 110,
@@ -205,6 +212,7 @@ export const mockPosts: Post[] = [
       shares: 15,
     },
     createdAt: subMonths(new Date(), 10), // older
+    coordinates: { x: 60, y: 50 },
   },
 ];
 

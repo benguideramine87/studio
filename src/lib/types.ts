@@ -1,4 +1,3 @@
-
 import type { LucideIcon } from "lucide-react";
 
 export type User = {
@@ -35,6 +34,7 @@ export type Post = {
     shares: number;
   };
   createdAt: Date;
+  coordinates?: { x: number; y: number };
 };
 
 export type NavItem = {

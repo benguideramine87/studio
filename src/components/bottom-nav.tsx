@@ -3,7 +3,7 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { Home, PlusSquare, User, BarChart3 } from "lucide-react";
+import { Home, PlusSquare, User, BarChart3, Map } from "lucide-react";
 import { cn } from "@/lib/utils";
 import type { NavItem } from "@/lib/types";
 import { useLanguage } from "@/context/language-context";
@@ -14,8 +14,9 @@ export default function BottomNav({ className }: { className?: string }) {
 
   const navItems: NavItem[] = [
     { href: "/", label: t("home"), icon: Home },
-    { href: "/stats", label: t("statistics"), icon: BarChart3 },
+    { href: "/map", label: t("map"), icon: Map },
     { href: "/new", label: t("add_post"), icon: PlusSquare },
+    { href: "/stats", label: t("statistics"), icon: BarChart3 },
     { href: "/account", label: t("my_account"), icon: User },
   ];
 
@@ -24,7 +25,7 @@ export default function BottomNav({ className }: { className?: string }) {
       "fixed bottom-0 z-10 w-full border-t bg-card",
       className
     )}>
-      <div className="mx-auto flex h-16 max-w-md items-center justify-around px-4">
+      <div className="mx-auto grid h-16 max-w-md grid-cols-5 items-center justify-items-center px-4">
         {navItems.map((item) => {
           const isActive = pathname === item.href;
           return (
