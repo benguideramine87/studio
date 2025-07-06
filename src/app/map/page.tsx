@@ -2,16 +2,18 @@
 "use client";
 
 import Image from "next/image";
-import { useState } from "react";
+import { useState, useMemo } from "react";
 import AppShell from "@/components/app-shell";
-import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { useLanguage } from "@/context/language-context";
 import { mockPosts } from "@/lib/mock-data";
-import { Map as MapIcon, MapPin } from "lucide-react";
+import { Map as MapIcon, MapPin, Search } from "lucide-react";
 import { Popover, PopoverContent, PopoverTrigger } from "@/components/ui/popover";
 import { cn } from "@/lib/utils";
 import type { Post } from "@/lib/types";
 import { Avatar, AvatarImage, AvatarFallback } from "@/components/ui/avatar";
+import { useAuth } from "@/context/auth-context";
+import { Input } from "@/components/ui/input";
+
 
 function getPinColor(post: Post): string {
     if (post.type === 'problem') {
@@ -67,16 +69,43 @@ function MapPostPopover({ post }: { post: Post }) {
 
 export default function MapPage() {
     const { t } = useLanguage();
-    const [posts] = useState(mockPosts.filter(p => p.coordinates));
+    const { user } = useAuth();
+    
+    const [citySearch, setCitySearch] = useState("");
+    const [selectedCity, setSelectedCity] = useState(user?.city || "الرياض");
+
+    const posts = useMemo(() => {
+        return mockPosts.filter(p => p.coordinates && p.location?.includes(selectedCity));
+    }, [selectedCity]);
+    
+    const handleSearch = (e: React.FormEvent<HTMLFormElement>) => {
+        e.preventDefault();
+        // In a real app, you might have more complex logic to find a city
+        // For now, we'll just set the searched city or default back.
+        setSelectedCity(citySearch || (user?.city || "الرياض"));
+    };
 
     return (
         <AppShell>
             <main className="w-full">
-                <div className="border-b p-4">
-                    <h1 className="text-xl font-bold flex items-center gap-2"><MapIcon className="h-6 w-6" /> {t('interactive_map')}</h1>
-                    <p className="text-muted-foreground">{t('interactive_map_desc')}</p>
+                <div className="border-b p-4 flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4">
+                    <div>
+                        <h1 className="text-xl font-bold flex items-center gap-2">
+                            <MapIcon className="h-6 w-6" /> {t('map_for_city', selectedCity)}
+                        </h1>
+                        <p className="text-muted-foreground">{t('interactive_map_desc')}</p>
+                    </div>
+                    <form onSubmit={handleSearch} className="relative w-full sm:w-auto">
+                         <Search className="absolute rtl:right-3 ltr:left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-muted-foreground" />
+                        <Input 
+                            placeholder={t('search_by_city')} 
+                            className="rtl:pr-10 ltr:pl-10 w-full sm:w-[180px]" 
+                            value={citySearch}
+                            onChange={(e) => setCitySearch(e.target.value)}
+                        />
+                    </form>
                 </div>
-                <div className="relative w-full h-[calc(100vh-140px)] lg:h-[calc(100vh-70px)]">
+                <div className="relative w-full h-[calc(100vh-196px)] lg:h-[calc(100vh-84px)]">
                     <Image
                         src="https://placehold.co/1200x800.png"
                         alt="City Map"

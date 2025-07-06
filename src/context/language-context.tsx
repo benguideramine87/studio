@@ -228,6 +228,7 @@ const translations: Record<string, Record<Language, string>> = {
     'map': { arabic: 'الخريطة', english: 'Map', french: 'Carte' },
     'interactive_map': { arabic: 'الخريطة التفاعلية', english: 'Interactive Map', french: 'Carte interactive' },
     'interactive_map_desc': { arabic: 'تصفح البلاغات والأخبار مباشرة على الخريطة.', english: 'Browse reports and news directly on the map.', french: 'Parcourez les rapports et les actualités directement sur la carte.' },
+    'map_for_city': { arabic: 'خريطة مدينة {0}', english: 'Map for {0}', french: 'Carte de {0}' },
 };
 
 const LanguageContext = createContext<LanguageContextType | undefined>(undefined);
