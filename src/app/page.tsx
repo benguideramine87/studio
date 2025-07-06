@@ -1,7 +1,7 @@
 
 "use client";
 
-import { useState, useRef } from "react";
+import { useState, useRef, useEffect } from "react";
 import AppShell from "@/components/app-shell";
 import PostCard from "@/components/post-card";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
@@ -9,6 +9,7 @@ import { mockPosts } from "@/lib/mock-data";
 import type { Post, User } from "@/lib/types";
 import { useLanguage } from "@/context/language-context";
 import { useAuth } from "@/context/auth-context";
+import { cn } from "@/lib/utils";
 
 function PostFeed({ posts, currentUser }: { posts: Post[], currentUser: User | null }) {
   return (
@@ -26,6 +27,31 @@ export default function HomePage() {
   const [allPosts] = useState<Post[]>(mockPosts);
   const [cityPosts] = useState<Post[]>(mockPosts.filter(p => p.location?.includes('الرياض')));
   const [activeTab, setActiveTab] = useState("all");
+
+  const [isNavbarVisible, setIsNavbarVisible] = useState(true);
+  const lastScrollY = useRef(0);
+
+  useEffect(() => {
+    const controlNavbar = () => {
+      if (typeof window !== "undefined" && window.innerWidth < 1024) {
+        const currentScrollY = window.scrollY;
+        if (currentScrollY > lastScrollY.current && currentScrollY > 56) {
+          setIsNavbarVisible(false);
+        } else {
+          setIsNavbarVisible(true);
+        }
+        lastScrollY.current = currentScrollY;
+      } else {
+        setIsNavbarVisible(true);
+      }
+    };
+
+    window.addEventListener("scroll", controlNavbar);
+    return () => {
+      window.removeEventListener("scroll", controlNavbar);
+    };
+  }, []);
+
 
   const touchStartX = useRef(0);
   const touchStartY = useRef(0);
@@ -81,7 +107,10 @@ export default function HomePage() {
         className="w-full"
       >
         <Tabs value={activeTab} onValueChange={setActiveTab} className="w-full">
-          <TabsList className="sticky top-0 z-[9] grid w-full grid-cols-2 rounded-none border-b bg-card/80 backdrop-blur-sm transition-all duration-300 ease-in-out">
+          <TabsList className={cn(
+              "sticky z-[9] grid w-full grid-cols-2 rounded-none border-b bg-card/80 backdrop-blur-sm transition-all duration-300 ease-in-out",
+              isNavbarVisible ? "top-14" : "-top-10"
+            )}>
             <TabsTrigger value="all" className={activeTabTriggerStyle}>{t('all')}</TabsTrigger>
             <TabsTrigger value="my-city" className={activeTabTriggerStyle}>{t('my_city')}</TabsTrigger>
           </TabsList>
