@@ -159,13 +159,14 @@ const translations: Record<string, Record<Language, string>> = {
     // Stats Page
     'statistics': { arabic: 'الإحصائيات', english: 'Statistics', french: 'Statistiques' },
     'statistics_for_city': { arabic: 'إحصائيات مدينة {0}', english: 'Statistics for {0}', french: 'Statistiques pour {0}' },
+    'statistics_page_desc': { arabic: 'تحليل اتجاهات البلاغات والإحصائيات لأي مدينة.', english: 'Analyze report trends and statistics for any city.', french: 'Analysez les tendances et les statistiques des rapports pour n\'importe quelle ville.' },
     'search_by_city': { arabic: 'البحث عن مدينة أخرى...', english: 'Search for another city...', french: 'Rechercher une autre ville...' },
     'total_reports': { arabic: 'إجمالي البلاغات', english: 'Total Reports', french: 'Total des signalements' },
     'solved_reports': { arabic: 'تم حلها', english: 'Solved', french: 'Résolus' },
     'received_reports': { arabic: 'تم استلامها', english: 'Received', french: 'Reçus' },
     'pending_reports': { arabic: 'قيد الانتظار', english: 'Pending', french: 'En attente' },
     'problems_by_type': { arabic: 'البلاغات حسب النوع', english: 'Reports by Type', french: 'Signalements par type' },
-    'problems_by_type_desc': { arabic: 'توزيع البلاغات حسب النوع في المدينة المحددة.', english: 'Distribution of reports by type in the selected city.', french: 'Répartition des signalements par type dans la ville sélectionnée.' },
+    'problems_by_type_desc': { arabic: 'توزيع البلاغات حسب النوع في مدينة {0}.', english: 'Distribution of reports by type in {0}.', french: 'Répartition des signalements par type à {0}.' },
     'reports_of_type': { arabic: 'بلاغات {0}', english: '{0} Reports', french: 'Signalements {0}' },
     'table_type': { arabic: 'النوع', english: 'Type', french: 'Type' },
     'table_total': { arabic: 'الإجمالي', english: 'Total', french: 'Total' },
@@ -173,7 +174,7 @@ const translations: Record<string, Record<Language, string>> = {
     'table_solved': { arabic: 'تم حلها', english: 'Solved', french: 'Résolus' },
     'table_pending': { arabic: 'قيد الانتظار', english: 'Pending', french: 'En attente' },
     'reports_overview': { arabic: 'نظرة عامة على البلاغات', english: 'Reports Overview', french: 'Aperçu des signalements' },
-    'reports_overview_desc': { arabic: 'توزيع البلاغات التي تم حلها والتي قيد الانتظar.', english: 'Distribution of solved and pending reports', french: 'Distribution des signalements résolus et en attente' },
+    'reports_overview_desc': { arabic: 'توزيع البلاغات التي تم حلها والتي قيد الانتظار.', english: 'Distribution of solved and pending reports.', french: 'Distribution des signalements résolus et en attente.' },
     'time_range': { arabic: 'النطاق الزمني', english: 'Time Range', french: 'Période' },
     'last_3_months': { arabic: 'آخر 3 أشهر', english: 'Last 3 Months', french: '3 derniers mois' },
     'last_6_months': { arabic: 'آخر 6 أشهر', english: 'Last 6 Months', french: '6 derniers mois' },
@@ -192,6 +193,7 @@ const translations: Record<string, Record<Language, string>> = {
     'morocco': { arabic: 'المغرب', english: 'Morocco', french: 'Maroc' },
     'algeria': { arabic: 'الجزائر', english: 'Algeria', french: 'Algérie' },
     'tunisia': { arabic: 'تونس', english: 'Tunisia', french: 'Tunisie' },
+    'no_stats_for_city': { arabic: 'لا توجد بيانات إحصائية لمدينة {0} حالياً.', english: 'No statistical data for {0} currently.', french: 'Aucune donnée statistique pour {0} actuellement.' },
 
 
     // Right Sidebar
