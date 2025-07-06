@@ -4,7 +4,9 @@
 import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import * as z from "zod";
-import { Image as ImageIcon, Video, MapPin } from "lucide-react";
+import { Loader2, MapPin, UploadCloud } from "lucide-react";
+import { useState, useRef } from "react";
+import { useRouter } from "next/navigation";
 
 import AppShell from "@/components/app-shell";
 import { Button } from "@/components/ui/button";
@@ -19,17 +21,25 @@ import { useLanguage } from "@/context/language-context";
 import { cn } from "@/lib/utils";
 import { useAuth } from "@/context/auth-context";
 import LoginPrompt from "@/components/login-prompt";
+import { useToast } from "@/hooks/use-toast";
+import { analyzeReport } from "@/ai/flows/analyze-report-flow";
+import type { AnalyzeReportOutput } from "@/ai/flows/analyze-report-flow";
 
 export default function NewPostPage() {
   const { t } = useLanguage();
   const { user: currentUser } = useAuth();
+  const router = useRouter();
+  const { toast } = useToast();
+
+  const [isLoading, setIsLoading] = useState(false);
+  const [imagePreview, setImagePreview] = useState<string | null>(null);
+  const fileInputRef = useRef<HTMLInputElement>(null);
 
   const postSchema = z.object({
-    content: z.string().optional(),
+    content: z.string().min(10, { message: t('content_min_length', 10)}),
     postType: z.enum(["news", "problem", "notification"], { required_error: t('post_type_required') }),
     problemType: z.string().optional(),
     location: z.string().optional(),
-    media: z.any().optional(),
   }).refine(data => {
       if (data.postType === "problem") {
         return !!data.problemType;
@@ -59,9 +69,66 @@ export default function NewPostPage() {
   
   const watchedPostType = form.watch("postType");
 
-  function onSubmit(values: z.infer<typeof postSchema>) {
-    console.log(values);
-    // Handle post submission logic
+  const handleFileChange = (event: React.ChangeEvent<HTMLInputElement>) => {
+    const file = event.target.files?.[0];
+    if (file) {
+      const reader = new FileReader();
+      reader.onloadend = () => {
+          setImagePreview(reader.result as string);
+      };
+      reader.readAsDataURL(file);
+    }
+  };
+
+  async function onSubmit(values: z.infer<typeof postSchema>) {
+    setIsLoading(true);
+    try {
+      let analysisResult: AnalyzeReportOutput | null = null;
+      // If it's a problem report with content, run the analysis.
+      if (values.postType === "problem" && values.content) {
+        toast({ title: "يقوم المحلل الذكي بتحليل بلاغك..." });
+        analysisResult = await analyzeReport({
+            reportText: values.content,
+            photoDataUri: imagePreview || undefined,
+        });
+
+        // Use AI result to auto-populate the problemType.
+        // User can still override it.
+        if (analysisResult.category) {
+            form.setValue('problemType', analysisResult.category);
+            // We need to re-validate the form if a value was set
+            await form.trigger("problemType");
+        }
+      }
+
+      const finalPostData = {
+          ...values,
+          analysis: analysisResult,
+      };
+
+      // In a real app, you would save `finalPostData` to your database.
+      console.log("Submitting Post to server:", finalPostData);
+      
+      toast({
+        title: "تم نشر المنشور بنجاح!",
+      });
+
+      // Reset form and navigate away
+      form.reset();
+      setImagePreview(null);
+      if(fileInputRef.current) fileInputRef.current.value = "";
+      router.push('/');
+
+    } catch (error) {
+        console.error("Post submission failed:", error);
+        toast({
+            title: "فشل نشر المنشور",
+            description: "حدث خطأ أثناء تحليل أو نشر البلاغ. يرجى المحاولة مرة أخرى.",
+            variant: 'destructive',
+        });
+    } finally {
+        setIsLoading(false);
+    }
   }
 
   if (!currentUser) {
@@ -109,9 +176,25 @@ export default function NewPostPage() {
                   )}
                 />
                 
-                <div className="flex gap-4">
-                    <Button variant="outline" type="button"><ImageIcon className="mr-2 h-4 w-4"/> {t('add_image')}</Button>
-                    <Button variant="outline" type="button"><Video className="mr-2 h-4 w-4"/> {t('add_video')}</Button>
+                <div 
+                    className="border-2 border-dashed border-muted rounded-lg p-6 text-center cursor-pointer hover:border-primary transition-colors"
+                    onClick={() => fileInputRef.current?.click()}
+                >
+                    <input 
+                        type="file" 
+                        accept="image/*" 
+                        className="hidden" 
+                        ref={fileInputRef}
+                        onChange={handleFileChange}
+                    />
+                    {imagePreview ? (
+                        <img src={imagePreview} alt="معاينة الصورة" className="max-h-40 mx-auto rounded-md" />
+                    ) : (
+                        <div className='text-muted-foreground'>
+                            <UploadCloud className="mx-auto h-12 w-12" />
+                            <p>{t('add_image')}</p>
+                        </div>
+                    )}
                 </div>
 
                 <FormField
@@ -202,7 +285,10 @@ export default function NewPostPage() {
                   )}
                 />
 
-                <Button type="submit" className="w-full">{t('publish')}</Button>
+                <Button type="submit" className="w-full" disabled={isLoading}>
+                    {isLoading && <Loader2 className="mr-2 h-4 w-4 animate-spin" />}
+                    {t('publish')}
+                </Button>
               </form>
             </Form>
           </CardContent>

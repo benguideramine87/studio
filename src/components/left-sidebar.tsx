@@ -3,7 +3,7 @@
 
 import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
-import { Home, BarChart3, Bell, User, Settings, MoreHorizontal, Sun, Moon, Languages, LogOut, PenSquare, BrainCircuit } from "lucide-react";
+import { Home, BarChart3, Bell, User, Settings, MoreHorizontal, Sun, Moon, Languages, LogOut, PenSquare } from "lucide-react";
 import { useLanguage } from "@/context/language-context";
 import { useAuth } from "@/context/auth-context";
 import { Button } from "./ui/button";
@@ -53,7 +53,6 @@ export default function LeftSidebar() {
   const navItems = [
     { href: "/", label: t("home"), icon: Home },
     { href: "/stats", label: t("statistics"), icon: BarChart3 },
-    { href: "/ai-analyst", label: t("ai_analyst"), icon: BrainCircuit },
     ...(user ? [{ href: "/notifications", label: t("notifications"), icon: Bell }] : []),
     ...(user ? [{ href: "/account", label: t("my_account"), icon: User }] : []),
     { href: "/settings", label: t("settings"), icon: Settings },

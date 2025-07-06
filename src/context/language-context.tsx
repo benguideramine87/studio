@@ -210,27 +210,16 @@ const translations: Record<string, Record<Language, string>> = {
     'notifications_access_denied_title': { arabic: 'الإشعارات خاصة بالأعضاء', english: 'Notifications for Members Only', french: 'Notifications pour les membres seulement' },
     'notifications_access_denied_desc': { arabic: 'يرجى تسجيل الدخول لعرض إشعاراتك.', english: 'Please log in to view your notifications.', french: 'Veuillez vous connecter pour voir vos notifications.' },
 
-    // AI Analyst Page
-    'ai_analyst': { arabic: 'المحلل الذكي', english: 'AI Analyst', french: 'Analyse IA' },
-    'ai_analyst_desc': { arabic: 'استخدم الذكاء الاصطناعي لتحليل البلاغات وتصنيفها وتلخيصها للجهات المعنية.', english: 'Use AI to analyze, classify, and summarize reports for the concerned authorities.', french: 'Utilisez l\'IA pour analyser, classer et résumer les rapports pour les autorités compétentes.' },
-    'analyze_report': { arabic: 'تحليل البلاغ', english: 'Analyze Report', french: 'Analyser le rapport' },
-    'paste_report_here': { arabic: 'الصق نص البلاغ هنا...', english: 'Paste the report text here...', french: 'Collez le texte du rapport ici...' },
-    'report_text': { arabic: 'نص البلاغ', english: 'Report Text', french: 'Texte du rapport' },
-    'add_optional_image': { arabic: 'إضافة صورة (اختياري)', english: 'Add Image (Optional)', french: 'Ajouter une image (Optionnel)' },
-    'analysis_result': { arabic: 'نتائج التحليل', english: 'Analysis Result', french: 'Résultat de l\'analyse' },
+    // AI Related (Shared)
     'category': { arabic: 'التصنيف', english: 'Category', french: 'Catégorie' },
     'priority': { arabic: 'الأهمية', english: 'Priority', french: 'Priorité' },
     'summary': { arabic: 'الملخص', english: 'Summary', french: 'Résumé' },
     'priority_high': { arabic: 'عالية', english: 'High', french: 'Élevée' },
     'priority_medium': { arabic: 'متوسطة', english: 'Medium', french: 'Moyenne' },
     'priority_low': { arabic: 'منخفضة', english: 'Low', french: 'Faible' },
-    'suggested_title': { arabic: 'عنوان مقترح', english: 'Suggested Title', french: 'Titre suggéré' },
-    'report_text_required': { arabic: 'نص البلاغ مطلوب للتحليل.', english: 'Report text is required for analysis.', french: 'Le texte du rapport est requis pour l\'analyse.' },
-    'analysis_failed_title': { arabic: 'فشل التحليل', english: 'Analysis Failed', french: 'L\'analyse a échoué' },
-    'analysis_failed_desc': { arabic: 'حدث خطأ أثناء محاولة تحليل البلاغ. يرجى المحاولة مرة أخرى.', english: 'An error occurred while trying to analyze the report. Please try again.', french: 'Une erreur s\'est produite lors de la tentative d\'analyse du rapport. Veuillez réessayer.' },
     'premium_feature_title': { arabic: 'ميزة للحسابات المميزة', english: 'Premium Feature', french: 'Fonctionnalité Premium' },
     'premium_feature_desc': { arabic: 'هذه الميزة متاحة فقط للمستخدمين المميزين. يرجى الترقية للوصول.', english: 'This feature is available only for premium users. Please upgrade to access.', french: 'Cette fonctionnalité est disponible uniquement pour les utilisateurs premium. Veuillez mettre à niveau pour y accéder.' },
-    'upload_image_prompt': { arabic: 'انقر هنا لتحميل صورة', english: 'Click to upload an image', french: 'Cliquez pour télécharger une image' },
+
 };
 
 const LanguageContext = createContext<LanguageContextType | undefined>(undefined);
