@@ -22,7 +22,7 @@ export default function AppShell({ children }: AppShellProps) {
   }
 
   // Mobile-only bottom nav
-  const showBottomNav = ['/', '/new', '/account', '/notifications', '/stats'].includes(pathname);
+  const showBottomNav = ['/', '/map', '/new', '/account', '/notifications', '/stats'].includes(pathname);
 
   // Scroll logic for mobile header/nav
   const [isVisible, setIsVisible] = useState(true);
