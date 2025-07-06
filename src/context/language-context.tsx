@@ -169,7 +169,7 @@ const translations: Record<string, Record<Language, string>> = {
     'table_solved': { arabic: 'تم حلها', english: 'Solved', french: 'Résolus' },
     'table_pending': { arabic: 'قيد الانتظار', english: 'Pending', french: 'En attente' },
     'reports_overview': { arabic: 'نظرة عامة على البلاغات', english: 'Reports Overview', french: 'Aperçu des signalements' },
-    'reports_overview_desc': { arabic: 'توزيع البلاغات التي تم حلها والتي قيد الانتظار', english: 'Distribution of solved and pending reports', french: 'Distribution des signalements résolus et en attente' },
+    'reports_overview_desc': { arabic: 'توزيع البلاغات التي تم حلها والتي قيد الانتظar.', english: 'Distribution of solved and pending reports', french: 'Distribution des signalements résolus et en attente' },
     'time_range': { arabic: 'النطاق الزمني', english: 'Time Range', french: 'Période' },
     'last_3_months': { arabic: 'آخر 3 أشهر', english: 'Last 3 Months', french: '3 derniers mois' },
     'last_6_months': { arabic: 'آخر 6 أشهر', english: 'Last 6 Months', french: '6 derniers mois' },
@@ -209,6 +209,28 @@ const translations: Record<string, Record<Language, string>> = {
     'posting_access_denied_desc': { arabic: 'يرجى تسجيل الدخول أو إنشاء حساب لتتمكن من نشر البلاغات والأخبار.', english: 'Please log in or create an account to post reports and news.', french: 'Veuillez vous connecter ou créer un compte pour publier des rapports et des actualités.' },
     'notifications_access_denied_title': { arabic: 'الإشعارات خاصة بالأعضاء', english: 'Notifications for Members Only', french: 'Notifications pour les membres seulement' },
     'notifications_access_denied_desc': { arabic: 'يرجى تسجيل الدخول لعرض إشعاراتك.', english: 'Please log in to view your notifications.', french: 'Veuillez vous connecter pour voir vos notifications.' },
+
+    // AI Analyst Page
+    'ai_analyst': { arabic: 'المحلل الذكي', english: 'AI Analyst', french: 'Analyse IA' },
+    'ai_analyst_desc': { arabic: 'استخدم الذكاء الاصطناعي لتحليل البلاغات وتصنيفها وتلخيصها للجهات المعنية.', english: 'Use AI to analyze, classify, and summarize reports for the concerned authorities.', french: 'Utilisez l\'IA pour analyser, classer et résumer les rapports pour les autorités compétentes.' },
+    'analyze_report': { arabic: 'تحليل البلاغ', english: 'Analyze Report', french: 'Analyser le rapport' },
+    'paste_report_here': { arabic: 'الصق نص البلاغ هنا...', english: 'Paste the report text here...', french: 'Collez le texte du rapport ici...' },
+    'report_text': { arabic: 'نص البلاغ', english: 'Report Text', french: 'Texte du rapport' },
+    'add_optional_image': { arabic: 'إضافة صورة (اختياري)', english: 'Add Image (Optional)', french: 'Ajouter une image (Optionnel)' },
+    'analysis_result': { arabic: 'نتائج التحليل', english: 'Analysis Result', french: 'Résultat de l\'analyse' },
+    'category': { arabic: 'التصنيف', english: 'Category', french: 'Catégorie' },
+    'priority': { arabic: 'الأهمية', english: 'Priority', french: 'Priorité' },
+    'summary': { arabic: 'الملخص', english: 'Summary', french: 'Résumé' },
+    'priority_high': { arabic: 'عالية', english: 'High', french: 'Élevée' },
+    'priority_medium': { arabic: 'متوسطة', english: 'Medium', french: 'Moyenne' },
+    'priority_low': { arabic: 'منخفضة', english: 'Low', french: 'Faible' },
+    'suggested_title': { arabic: 'عنوان مقترح', english: 'Suggested Title', french: 'Titre suggéré' },
+    'report_text_required': { arabic: 'نص البلاغ مطلوب للتحليل.', english: 'Report text is required for analysis.', french: 'Le texte du rapport est requis pour l\'analyse.' },
+    'analysis_failed_title': { arabic: 'فشل التحليل', english: 'Analysis Failed', french: 'L\'analyse a échoué' },
+    'analysis_failed_desc': { arabic: 'حدث خطأ أثناء محاولة تحليل البلاغ. يرجى المحاولة مرة أخرى.', english: 'An error occurred while trying to analyze the report. Please try again.', french: 'Une erreur s\'est produite lors de la tentative d\'analyse du rapport. Veuillez réessayer.' },
+    'premium_feature_title': { arabic: 'ميزة للحسابات المميزة', english: 'Premium Feature', french: 'Fonctionnalité Premium' },
+    'premium_feature_desc': { arabic: 'هذه الميزة متاحة فقط للمستخدمين المميزين. يرجى الترقية للوصول.', english: 'This feature is available only for premium users. Please upgrade to access.', french: 'Cette fonctionnalité est disponible uniquement pour les utilisateurs premium. Veuillez mettre à niveau pour y accéder.' },
+    'upload_image_prompt': { arabic: 'انقر هنا لتحميل صورة', english: 'Click to upload an image', french: 'Cliquez pour télécharger une image' },
 };
 
 const LanguageContext = createContext<LanguageContextType | undefined>(undefined);
