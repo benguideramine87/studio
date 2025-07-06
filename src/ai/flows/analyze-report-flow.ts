@@ -10,7 +10,7 @@
 import {ai} from '@/ai/genkit';
 import {z} from 'genkit';
 
-export const AnalyzeReportInputSchema = z.object({
+const AnalyzeReportInputSchema = z.object({
   reportText: z.string().describe('The user-submitted text describing the problem.'),
   photoDataUri: z
     .string()
@@ -21,7 +21,7 @@ export const AnalyzeReportInputSchema = z.object({
 });
 export type AnalyzeReportInput = z.infer<typeof AnalyzeReportInputSchema>;
 
-export const AnalyzeReportOutputSchema = z.object({
+const AnalyzeReportOutputSchema = z.object({
   category: z.enum(['infrastructure', 'health', 'administrative', 'other']).describe("The category of the report."),
   priority: z.enum(['High', 'Medium', 'Low']).describe("The priority level of the report."),
   summary: z.string().describe("A concise summary of the problem and suggested action for officials."),
