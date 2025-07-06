@@ -1,3 +1,4 @@
+
 "use client"
 
 import Link from "next/link";
@@ -21,17 +22,17 @@ export default function Header({ className }: { className?: string }) {
       </Link>
       <div className="flex items-center gap-2">
         <SearchPopover>
-          <Button variant="ghost" size="icon" aria-label="Search">
+          <Button variant="ghost" size="icon" aria-label="Search" className="text-black dark:text-white">
             <Search className="h-6 w-6" />
           </Button>
         </SearchPopover>
         <Link href="/notifications">
-          <Button variant="ghost" size="icon" aria-label={t('notifications')}>
+          <Button variant="ghost" size="icon" aria-label={t('notifications')} className="text-black dark:text-white">
               <Bell className="h-6 w-6" />
           </Button>
         </Link>
         <Link href="/settings">
-          <Button variant="ghost" size="icon" aria-label={t('settings')}>
+          <Button variant="ghost" size="icon" aria-label={t('settings')} className="text-black dark:text-white">
             <Settings className="h-6 w-6" />
           </Button>
         </Link>
