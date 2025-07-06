@@ -6,11 +6,8 @@ import AppShell from "@/components/app-shell";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { Textarea } from '@/components/ui/textarea';
-import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
 import { useLanguage } from '@/context/language-context';
-import { useAuth } from '@/context/auth-context';
-import LoginPrompt from '@/components/login-prompt';
 import { BrainCircuit, Loader2, UploadCloud } from 'lucide-react';
 import type { AnalyzeReportOutput } from '@/ai/flows/analyze-report-flow';
 import { analyzeReport } from '@/ai/flows/analyze-report-flow';
@@ -63,7 +60,6 @@ function AnalysisResult({ result }: { result: AnalyzeReportOutput }) {
 
 export default function AiAnalystPage() {
     const { t } = useLanguage();
-    const { user } = useAuth();
     const { toast } = useToast();
     const [reportText, setReportText] = useState('');
     const [imageFile, setImageFile] = useState<File | null>(null);
@@ -72,17 +68,6 @@ export default function AiAnalystPage() {
     const [analysisResult, setAnalysisResult] = useState<AnalyzeReportOutput | null>(null);
     const fileInputRef = useRef<HTMLInputElement>(null);
 
-    if (!user || !user.isPremium) {
-        return (
-            <AppShell>
-                <LoginPrompt 
-                    title={t('premium_feature_title')}
-                    description={t('premium_feature_desc')}
-                />
-            </AppShell>
-        );
-    }
-    
     const handleFileChange = (event: React.ChangeEvent<HTMLInputElement>) => {
         const file = event.target.files?.[0];
         if (file) {

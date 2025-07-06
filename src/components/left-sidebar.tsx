@@ -53,7 +53,7 @@ export default function LeftSidebar() {
   const navItems = [
     { href: "/", label: t("home"), icon: Home },
     { href: "/stats", label: t("statistics"), icon: BarChart3 },
-    ...(user?.isPremium ? [{ href: "/ai-analyst", label: t("ai_analyst"), icon: BrainCircuit }] : []),
+    { href: "/ai-analyst", label: t("ai_analyst"), icon: BrainCircuit },
     ...(user ? [{ href: "/notifications", label: t("notifications"), icon: Bell }] : []),
     ...(user ? [{ href: "/account", label: t("my_account"), icon: User }] : []),
     { href: "/settings", label: t("settings"), icon: Settings },
