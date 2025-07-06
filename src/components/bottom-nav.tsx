@@ -33,14 +33,13 @@ export default function BottomNav({ className }: { className?: string }) {
               href={item.href}
               aria-label={item.label}
               className={cn(
-                "flex flex-col items-center gap-1 rounded-md p-2 text-xs font-medium transition-colors sm:p-3 sm:text-sm",
+                "rounded-md p-2 transition-colors",
                 isActive
                   ? "text-primary"
-                  : "text-black/60 dark:text-neutral-400"
+                  : "text-black dark:text-white"
               )}
             >
-              <item.icon className="h-6 w-6 sm:h-7 sm:w-7" />
-              <span>{item.label}</span>
+              <item.icon className="h-7 w-7" />
             </Link>
           );
         })}
