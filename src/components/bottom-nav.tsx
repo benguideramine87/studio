@@ -3,7 +3,7 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { Home, PlusSquare, User, BarChart3 } from "lucide-react";
+import { Home, PlusSquare, User, BarChart3, BrainCircuit } from "lucide-react";
 import { cn } from "@/lib/utils";
 import type { NavItem } from "@/lib/types";
 import { useLanguage } from "@/context/language-context";
@@ -16,6 +16,7 @@ export default function BottomNav({ className }: { className?: string }) {
     { href: "/", label: t("home"), icon: Home },
     { href: "/stats", label: t("statistics"), icon: BarChart3 },
     { href: "/new", label: t("add_post"), icon: PlusSquare },
+    { href: "/ai-analyst", label: t("ai_analyst"), icon: BrainCircuit },
     { href: "/account", label: t("my_account"), icon: User },
   ];
 
