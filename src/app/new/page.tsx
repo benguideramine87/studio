@@ -86,7 +86,7 @@ export default function NewPostPage() {
       let analysisResult: AnalyzeReportOutput | null = null;
       // If it's a problem report with content, run the analysis.
       if (values.postType === "problem" && values.content) {
-        toast({ title: "يقوم المحلل الذكي بتحليل بلاغك..." });
+        toast({ title: t('analyzing_report') });
         analysisResult = await analyzeReport({
             reportText: values.content,
             photoDataUri: imagePreview || undefined,
@@ -110,7 +110,7 @@ export default function NewPostPage() {
       console.log("Submitting Post to server:", finalPostData);
       
       toast({
-        title: "تم نشر المنشور بنجاح!",
+        title: t('post_published'),
       });
 
       // Reset form and navigate away
@@ -122,8 +122,8 @@ export default function NewPostPage() {
     } catch (error) {
         console.error("Post submission failed:", error);
         toast({
-            title: "فشل نشر المنشور",
-            description: "حدث خطأ أثناء تحليل أو نشر البلاغ. يرجى المحاولة مرة أخرى.",
+            title: t('post_failed_title'),
+            description: t('post_failed_desc'),
             variant: 'destructive',
         });
     } finally {

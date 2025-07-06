@@ -118,6 +118,10 @@ const translations: Record<string, Record<Language, string>> = {
     'location_required_err': { arabic: 'تحديد المكان إجباري عند الإبلاغ عن مشكلة.', english: 'Location is required when reporting a problem.', french: 'L\'emplacement est requis lors du signalement d\'un problème.' },
     'publish': { arabic: 'نشر', english: 'Publish', french: 'Publier' },
     'premium_only': { arabic: 'خاص بالحسابات المميزة', english: 'For premium accounts', french: 'Pour les comptes premium' },
+    'analyzing_report': { arabic: 'يقوم المحلل الذكي بتحليل بلاغك...', english: 'AI is analyzing your report...', french: 'L\'IA analyse votre rapport...' },
+    'post_published': { arabic: 'تم نشر المنشور بنجاح!', english: 'Post published successfully!', french: 'Publication réussie !' },
+    'post_failed_title': { arabic: 'فشل نشر المنشور', english: 'Failed to publish post', french: 'Échec de la publication' },
+    'post_failed_desc': { arabic: 'حدث خطأ أثناء تحليل أو نشر البلاغ. يرجى المحاولة مرة أخرى.', english: 'An error occurred while analyzing or posting. Please try again.', french: 'Une erreur est survenue lors de l\'analyse ou de la publication. Veuillez réessayer.' },
 
     // Notifications Page
     'no_new_notifications': { arabic: 'لا توجد إشعارات جديدة.', english: 'No new notifications.', french: 'Aucune nouvelle notification.' },
