@@ -6,8 +6,8 @@ import { Toaster } from "@/components/ui/toaster";
 import { MainProvider } from './main-provider';
 
 export const metadata: Metadata = {
-  title: 'RADAR',
-  description: 'A platform to report and track local issues.',
+  title: 'MY CITY',
+  description: 'Your city in your hands. Report issues, get news, and connect with your community.',
 };
 
 export default function RootLayout({

@@ -37,7 +37,7 @@ const prompt = ai.definePrompt({
   name: 'analyzeReportPrompt',
   input: {schema: AnalyzeReportInputSchema},
   output: {schema: AnalyzeReportOutputSchema},
-  prompt: `You are an expert city operations analyst for a platform named RADAR. Your role is to analyze reports submitted by citizens and classify them for the responsible authorities.
+  prompt: `You are an expert city operations analyst for a platform named MY CITY. Your role is to analyze reports submitted by citizens and classify them for the responsible authorities.
 
 Analyze the following report:
 Report Text: {{{reportText}}}

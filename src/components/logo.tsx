@@ -5,7 +5,7 @@ import { cn } from "@/lib/utils";
 export function Logo({ className, ...props }: React.SVGProps<SVGSVGElement>) {
   return (
     <svg
-      viewBox="0 0 240 50"
+      viewBox="0 0 295 50"
       xmlns="http://www.w3.org/2000/svg"
       className={cn("text-black dark:text-white", className)}
       {...props}
@@ -18,9 +18,9 @@ export function Logo({ className, ...props }: React.SVGProps<SVGSVGElement>) {
         fontWeight="700"
         fill="currentColor"
       >
-        RADAR
+        MY CITY
       </text>
-      <g transform="translate(185, 0)">
+      <g transform="translate(240, 0)">
         <circle cx="25" cy="25" r="22" stroke="currentColor" strokeWidth="3" fill="none" />
         <circle cx="25" cy="25" r="11" stroke="currentColor" strokeWidth="3" fill="none" />
         <line x1="25" y1="0" x2="25" y2="8" stroke="currentColor" strokeWidth="3" />

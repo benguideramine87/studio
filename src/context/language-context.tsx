@@ -31,7 +31,7 @@ const translations: Record<string, Record<Language, string>> = {
     'keywords': { arabic: 'كلمات مفتاحية', english: 'Keywords', french: 'Mots-clés' },
     'search': { arabic: 'بحث', english: 'Search', french: 'Rechercher' },
     'notifications': { arabic: 'الإشعارات', english: 'Notifications', french: 'Notifications' },
-    'app_name': { arabic: 'RADAR', english: 'RADAR', french: 'RADAR' },
+    'app_name': { arabic: 'مدينتي', english: 'MY CITY', french: 'MA VILLE' },
     'keywords_placeholder': { arabic: 'ابحث عن أي شيء...', english: 'Search for anything...', french: 'Rechercher quelque chose...' },
     
     // Bottom Nav
@@ -129,7 +129,7 @@ const translations: Record<string, Record<Language, string>> = {
     // Home Page
     'all': { arabic: 'الكل', english: 'All', french: 'Tous' },
     'my_city': { arabic: 'مدينتي', english: 'My City', french: 'Ma Ville' },
-    'welcome_to_app': { arabic: 'مرحباً بك في RADAR', english: 'Welcome to RADAR', french: 'Bienvenue à RADAR' },
+    'welcome_to_app': { arabic: 'مرحباً بك في مدينتي', english: 'Welcome to MY CITY', french: 'Bienvenue à MA VILLE' },
     'login_prompt': { arabic: 'سجل الدخول أو أنشئ حسابًا جديدًا لمشاركة التقارير والتفاعل مع مجتمعك.', english: 'Log in or create a new account to share reports and interact with your community.', french: 'Connectez-vous ou créez un nouveau compte pour partager des rapports et interagir avec votre communauté.' },
     
     // Settings Page
