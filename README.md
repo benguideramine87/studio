@@ -1,5 +1,5 @@
-# Firebase Studio
+# MY CITY
 
-This is a NextJS starter in Firebase Studio.
+This is the repository for the "MY CITY" application, a platform for citizens to report issues, stay informed with local news, and connect with their community.
 
-To get started, take a look at src/app/page.tsx.
+Built with Next.js, Genkit, and Firebase in Firebase Studio.
