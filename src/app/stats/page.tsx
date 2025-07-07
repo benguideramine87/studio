@@ -22,6 +22,7 @@ import { Input } from "@/components/ui/input";
 import { useAuth } from "@/context/auth-context";
 import { countries } from "@/lib/countries";
 import { Button } from "@/components/ui/button";
+import StarRating from "@/components/star-rating";
 
 const chartConfig = {
     solved: {
@@ -76,6 +77,10 @@ export default function StatsPage() {
   const solvedReports = filteredPosts.filter(p => p.type === 'problem' && p.problemStatus === 'solved').length;
   const receivedReports = filteredPosts.filter(p => p.type === 'problem' && p.problemStatus === 'received').length;
   const pendingReports = totalReports - solvedReports - receivedReports;
+  const hasData = totalReports > 0;
+
+  const effectivenessScore = hasData ? (solvedReports / totalReports) * 5 : 0;
+  const effectivenessPercentage = hasData ? (solvedReports / totalReports) * 100 : 0;
 
   const chartData = [
     { name: t('pending_reports'), value: pendingReports, fill: "var(--color-pending)" },
@@ -97,8 +102,6 @@ export default function StatsPage() {
       const pending = total - solved - received;
       return { type, total, solved, received, pending };
   });
-
-  const hasData = totalReports > 0;
 
   return (
     <AppShell>
@@ -160,6 +163,20 @@ export default function StatsPage() {
                 </Card>
             ) : (
                 <>
+                    <Card>
+                        <CardHeader>
+                            <CardTitle>{t('city_performance_rating')}</CardTitle>
+                            <CardDescription>{t('city_performance_rating_desc')}</CardDescription>
+                        </CardHeader>
+                        <CardContent className="flex flex-col items-center gap-2 pt-2">
+                            <StarRating rating={effectivenessScore} />
+                            <p className="text-3xl font-bold">{effectivenessScore.toFixed(1)} / 5</p>
+                            <p className="text-sm text-muted-foreground">
+                                {t('based_on_solved_reports', solvedReports, totalReports, effectivenessPercentage.toFixed(0))}
+                            </p>
+                        </CardContent>
+                    </Card>
+
                     <Card>
                         <CardHeader>
                             <CardTitle>{t('reports_overview')}</CardTitle>

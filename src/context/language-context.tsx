@@ -196,6 +196,9 @@ const translations: Record<string, Record<Language, string>> = {
     'algeria': { arabic: 'الجزائر', english: 'Algeria', french: 'Algérie' },
     'tunisia': { arabic: 'تونس', english: 'Tunisia', french: 'Tunisie' },
     'no_stats_for_city': { arabic: 'لا توجد بيانات إحصائية لمدينة {0} حالياً.', english: 'No statistical data for {0} currently.', french: 'Aucune donnée statistique pour {0} actuellement.' },
+    'city_performance_rating': { arabic: 'تقييم أداء المدينة', english: 'City Performance Rating', french: 'Évaluation de la performance de la ville' },
+    'city_performance_rating_desc': { arabic: 'يعكس هذا التقييم فعالية الجهات المسؤولة في حل البلاغات.', english: 'This rating reflects the effectiveness of authorities in resolving reports.', french: 'Cette note reflète l\'efficacité des autorités à résoudre les signalements.' },
+    'based_on_solved_reports': { arabic: 'بناءً على حل {0} من أصل {1} بلاغ (بنسبة {2}%)', english: 'Based on {0} of {1} reports resolved ({2}%)', french: 'Basé sur {0} signalements résolus sur {1} ({2}%)' },
 
 
     // Right Sidebar
