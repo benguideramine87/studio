@@ -1,4 +1,3 @@
-
 "use client";
 
 import Link from "next/link";
@@ -54,8 +53,8 @@ export default function LeftSidebar() {
     { href: "/", label: t("home"), icon: Home },
     { href: "/map", label: t("map"), icon: Map },
     { href: "/stats", label: t("statistics"), icon: BarChart3 },
-    ...(user ? [{ href: "/notifications", label: t("notifications"), icon: Bell }] : []),
-    ...(user ? [{ href: "/account", label: t("my_account"), icon: User }] : []),
+    { href: "/notifications", label: t("notifications"), icon: Bell },
+    { href: "/account", label: t("my_account"), icon: User },
     { href: "/settings", label: t("settings"), icon: Settings },
   ];
 
