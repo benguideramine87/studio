@@ -51,3 +51,12 @@ export type Trend = {
   topic: string;
   postsCount: number;
 };
+
+export type CityRanking = {
+  rank: number;
+  city: string;
+  population: number;
+  totalReports: number;
+  solvedReports: number;
+  performanceScore: number;
+};

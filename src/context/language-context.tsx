@@ -209,6 +209,15 @@ const translations: Record<string, Record<Language, string>> = {
     'posts_count': { arabic: '{0} منشور', english: '{0} posts', french: '{0} publications' },
     'show_more': { arabic: 'عرض المزيد', english: 'Show more', french: 'Voir plus' },
     'follow': { arabic: 'متابعة', english: 'Follow', french: 'Suivre' },
+    
+    // Rankings Page
+    'rankings': { arabic: 'التصنيف', english: 'Rankings', french: 'Classements' },
+    'rankings_page_desc': { arabic: 'قارن أداء المدن بناءً على المقاييس الرئيسية مثل سرعة الاستجابة وحل البلاغات.', english: 'Compare city performance based on key metrics like response speed and report resolution.', french: 'Comparez les performances des villes en fonction de métriques clés comme la vitesse de réponse et la résolution des rapports.' },
+    'city_rankings_for_country': { arabic: 'تصنيف المدن في {0}', english: 'City Rankings for {0}', french: 'Classement des villes pour {0}' },
+    'table_rank': { arabic: 'الترتيب', english: 'Rank', french: 'Rang' },
+    'table_city': { arabic: 'المدينة', english: 'City', french: 'Ville' },
+    'table_performance': { arabic: 'مؤشر الأداء', english: 'Performance Score', french: 'Score de Performance' },
+    'table_resolution_rate': { arabic: 'معدل الحل (%)', english: 'Resolution Rate (%)', french: 'Taux de Résolution (%)' },
 
 
     // Auth flow
