@@ -14,6 +14,7 @@ import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/com
 import { useLanguage } from '@/context/language-context';
 import { useAuth } from '@/context/auth-context';
 import LoginPrompt from '@/components/login-prompt';
+import StarRating from '@/components/star-rating';
 
 export default function AccountPage() {
   const { t } = useLanguage();
@@ -53,12 +54,20 @@ export default function AccountPage() {
             </Avatar>
             <Button variant="outline" className="mt-24">{t('edit_profile')} <Edit className="mr-2 h-4 w-4" /></Button>
           </div>
-          <div className="mt-4">
-            <div className="flex items-center gap-1">
+          <div className="mt-4 space-y-1">
+            <div className="flex items-center gap-2">
                 <h2 className="text-2xl font-bold">{fullName}</h2>
                 {user.isPremium && <CheckCircle className="h-5 w-5 text-primary" />}
             </div>
             <p className="text-muted-foreground">{user.handle}</p>
+            {user.isPremium && user.rating && user.reviewCount && (
+                <div className="flex items-center gap-2">
+                    <StarRating rating={user.rating} />
+                    <span className="text-sm text-muted-foreground">
+                        {t('rating_from_reviews', user.rating.toFixed(1), user.reviewCount)}
+                    </span>
+                </div>
+            )}
           </div>
           <div className="mt-4 text-foreground">
             <p>{t('premium_user_bio')}</p>

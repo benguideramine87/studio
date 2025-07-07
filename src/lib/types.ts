@@ -13,6 +13,8 @@ export type User = {
   city?: string;
   occupation?: string;
   education?: string;
+  rating?: number;
+  reviewCount?: number;
 };
 
 export type Post = {
