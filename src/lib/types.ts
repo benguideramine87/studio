@@ -7,6 +7,7 @@ export type User = {
   handle: string;
   avatarUrl: string;
   isPremium: boolean;
+  isAdmin?: boolean;
   birthDate?: Date;
   country?: string;
   city?: string;
@@ -25,7 +26,7 @@ export type Post = {
   location?: string;
   problemStatus?: 'pending' | 'received' | 'solved';
   receivedByInfo?: { user: User; at: string };
-  solvedByInfo?: { user: User; at: string };
+  solvedByInfo?: { user: User; at:string };
   stats: {
     likes: number;
     yellowCards: number;

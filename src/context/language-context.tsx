@@ -216,6 +216,11 @@ const translations: Record<string, Record<Language, string>> = {
     'posting_access_denied_desc': { arabic: 'يرجى تسجيل الدخول أو إنشاء حساب لتتمكن من نشر البلاغات والأخبار.', english: 'Please log in or create an account to post reports and news.', french: 'Veuillez vous connecter ou créer un compte pour publier des rapports et des actualités.' },
     'notifications_access_denied_title': { arabic: 'الإشعارات خاصة بالأعضاء', english: 'Notifications for Members Only', french: 'Notifications pour les membres seulement' },
     'notifications_access_denied_desc': { arabic: 'يرجى تسجيل الدخول لعرض إشعاراتك.', english: 'Please log in to view your notifications.', french: 'Veuillez vous connecter pour voir vos notifications.' },
+    'admin_panel': { arabic: 'لوحة التحكم', english: 'Admin Panel', french: 'Panneau d\'administration' },
+    'admin_access_denied_title': { arabic: 'الوصول مرفوض', english: 'Access Denied', french: 'Accès Refusé' },
+    'admin_access_denied_desc': { arabic: 'هذه الصفحة مخصصة للمديرين فقط.', english: 'This page is for administrators only.', french: 'Cette page est réservée aux administrateurs.' },
+    'reports_list': { arabic: 'قائمة البلاغات', english: 'Reports List', french: 'Liste des signalements' },
+    'no_reports_to_review': { arabic: 'لا توجد بلاغات للمراجعة حالياً.', english: 'No reports to review at this time.', french: 'Aucun rapport à examiner pour le moment.' },
 
     // AI Related (Shared)
     'category': { arabic: 'التصنيف', english: 'Category', french: 'Catégorie' },

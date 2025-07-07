@@ -8,6 +8,7 @@ export const mockUser: User = {
   handle: '@ahmad_mahmoud',
   avatarUrl: 'https://placehold.co/100x100.png',
   isPremium: true,
+  isAdmin: true,
   city: 'الرياض',
   country: 'المملكة العربية السعودية',
   birthDate: new Date('1990-05-15'),
