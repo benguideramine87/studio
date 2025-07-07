@@ -25,6 +25,22 @@ export default function RightSidebar() {
       </SearchPopover>
 
       <Card>
+        <CardHeader className="pb-2">
+          <CardTitle className="text-sm font-normal text-muted-foreground">{t('advertisement')}</CardTitle>
+        </CardHeader>
+        <CardContent>
+            <Image 
+                src="https://placehold.co/300x250.png"
+                width={300}
+                height={250}
+                alt="Advertisement"
+                className="w-full h-auto rounded-lg"
+                data-ai-hint="advertisement banner"
+            />
+        </CardContent>
+      </Card>
+
+      <Card>
         <CardHeader>
           <CardTitle>{t('who_to_follow')}</CardTitle>
         </CardHeader>
@@ -45,22 +61,6 @@ export default function RightSidebar() {
             </div>
             ))}
             <Button variant="link" className="p-0 h-auto justify-start text-sm">{t('show_more')}</Button>
-        </CardContent>
-      </Card>
-
-      <Card>
-        <CardHeader className="pb-2">
-          <CardTitle className="text-sm font-normal text-muted-foreground">{t('advertisement')}</CardTitle>
-        </CardHeader>
-        <CardContent>
-            <Image 
-                src="https://placehold.co/300x250.png"
-                width={300}
-                height={250}
-                alt="Advertisement"
-                className="w-full h-auto rounded-lg"
-                data-ai-hint="advertisement banner"
-            />
         </CardContent>
       </Card>
     </>
