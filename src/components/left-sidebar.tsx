@@ -22,6 +22,8 @@ import {
 import { Switch } from "./ui/switch";
 import { useState, useEffect } from "react";
 import { Logo, LogoIcon } from "./logo";
+import { Card, CardContent, CardHeader, CardTitle } from "./ui/card";
+import { mockTrends } from "@/lib/mock-data";
 
 export default function LeftSidebar() {
   const pathname = usePathname();
@@ -104,6 +106,24 @@ export default function LeftSidebar() {
             <span className="hidden xl:block">{t('publish')}</span>
           </Button>
         </Link>
+        
+        <div className="mt-4 hidden px-2 xl:block">
+            <Card>
+                <CardHeader className="p-4">
+                    <CardTitle className="text-base">{t('trends_for_you')}</CardTitle>
+                </CardHeader>
+                <CardContent className="flex flex-col gap-3 p-4 pt-0">
+                    {mockTrends.slice(0, 2).map((trend) => (
+                        <div key={trend.topic} className="flex flex-col">
+                            <span className="text-xs text-muted-foreground">{t(trend.category)}</span>
+                            <span className="font-bold text-sm">{trend.topic}</span>
+                            <span className="text-xs text-muted-foreground">{t('posts_count', trend.postsCount)}</span>
+                        </div>
+                    ))}
+                </CardContent>
+            </Card>
+        </div>
+
       </div>
 
       {user && (
