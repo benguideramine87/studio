@@ -13,6 +13,8 @@ import type { Post } from "@/lib/types";
 import { Avatar, AvatarImage, AvatarFallback } from "@/components/ui/avatar";
 import { useAuth } from "@/context/auth-context";
 import { Input } from "@/components/ui/input";
+import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
+import { subMonths } from "date-fns";
 
 
 function getPinColor(post: Post): string {
@@ -73,10 +75,26 @@ export default function MapPage() {
     
     const [citySearch, setCitySearch] = useState("");
     const [selectedCity, setSelectedCity] = useState(user?.city || "الرياض");
+    const [timeRange, setTimeRange] = useState("all");
 
     const posts = useMemo(() => {
-        return mockPosts.filter(p => p.coordinates && p.location?.includes(selectedCity));
-    }, [selectedCity]);
+        const now = new Date();
+        const monthsToSubtract = parseInt(timeRange, 10);
+        const cutoffDate = timeRange === "all" || isNaN(monthsToSubtract) ? null : subMonths(now, monthsToSubtract);
+
+        return mockPosts.filter(p => {
+            const cityMatch = p.coordinates && p.location?.includes(selectedCity);
+            if (!cityMatch) {
+                return false;
+            }
+
+            if (cutoffDate && p.createdAt < cutoffDate) {
+                return false;
+            }
+
+            return true;
+        });
+    }, [selectedCity, timeRange]);
     
     const handleSearch = (e: React.FormEvent<HTMLFormElement>) => {
         e.preventDefault();
@@ -95,17 +113,30 @@ export default function MapPage() {
                         </h1>
                         <p className="text-muted-foreground">{t('interactive_map_desc')}</p>
                     </div>
-                    <form onSubmit={handleSearch} className="relative w-full sm:w-auto">
-                         <Search className="absolute rtl:right-3 ltr:left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-muted-foreground" />
-                        <Input 
-                            placeholder={t('search_by_city')} 
-                            className="rtl:pr-10 ltr:pl-10 w-full sm:w-[180px]" 
-                            value={citySearch}
-                            onChange={(e) => setCitySearch(e.target.value)}
-                        />
-                    </form>
+                     <div className="flex flex-col sm:flex-row gap-2 w-full sm:w-auto">
+                        <form onSubmit={handleSearch} className="relative w-full sm:w-auto">
+                            <Search className="absolute rtl:right-3 ltr:left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-muted-foreground" />
+                            <Input 
+                                placeholder={t('search_by_city')} 
+                                className="rtl:pr-10 ltr:pl-10 w-full sm:w-[180px]" 
+                                value={citySearch}
+                                onChange={(e) => setCitySearch(e.target.value)}
+                            />
+                        </form>
+                        <Select value={timeRange} onValueChange={setTimeRange}>
+                            <SelectTrigger className="w-full sm:w-[180px]">
+                                <SelectValue placeholder={t('time_range')} />
+                            </SelectTrigger>
+                            <SelectContent>
+                                <SelectItem value="all">{t('all_time')}</SelectItem>
+                                <SelectItem value="3">{t('last_3_months')}</SelectItem>
+                                <SelectItem value="6">{t('last_6_months')}</SelectItem>
+                                <SelectItem value="12">{t('last_year')}</SelectItem>
+                            </SelectContent>
+                        </Select>
+                    </div>
                 </div>
-                <div className="relative w-full h-[calc(100vh-196px)] lg:h-[calc(100vh-84px)]">
+                <div className="relative w-full h-[calc(100vh-238px)] lg:h-[calc(100vh-126px)]">
                     <Image
                         src="https://placehold.co/1200x800.png"
                         alt="City Map"
