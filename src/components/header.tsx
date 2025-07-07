@@ -26,16 +26,16 @@ export default function Header({ className }: { className?: string }) {
             <Search className="h-6 w-6" />
           </Button>
         </SearchPopover>
-        <Link href="/notifications">
-          <Button variant="ghost" size="icon" aria-label={t('notifications')} className="text-black dark:text-white">
+        <Button variant="ghost" size="icon" aria-label={t('notifications')} className="text-black dark:text-white" asChild>
+          <Link href="/notifications">
               <Bell className="h-6 w-6" />
-          </Button>
-        </Link>
-        <Link href="/settings">
-          <Button variant="ghost" size="icon" aria-label={t('settings')} className="text-black dark:text-white">
+          </Link>
+        </Button>
+        <Button variant="ghost" size="icon" aria-label={t('settings')} className="text-black dark:text-white" asChild>
+          <Link href="/settings">
             <Settings className="h-6 w-6" />
-          </Button>
-        </Link>
+          </Link>
+        </Button>
       </div>
     </header>
   );

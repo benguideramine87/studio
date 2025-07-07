@@ -77,15 +77,17 @@ export default function LeftSidebar() {
           {navItems.map((item) => {
             const isActive = pathname === item.href;
             return (
-              <Link key={item.href} href={item.href} className="block w-full" title={item.label}>
-                <Button
-                  variant={isActive ? "secondary" : "ghost"}
-                  className="w-auto justify-center rounded-full p-3 text-xl xl:w-full xl:justify-start xl:px-4 xl:py-3"
-                >
+              <Button
+                key={item.href}
+                variant={isActive ? "secondary" : "ghost"}
+                className="w-auto justify-center rounded-full p-3 text-xl xl:w-full xl:justify-start xl:px-4 xl:py-3"
+                asChild
+              >
+                <Link href={item.href} title={item.label}>
                   <item.icon className="h-7 w-7" />
                   <span className="hidden font-bold xl:block">{item.label}</span>
-                </Button>
-              </Link>
+                </Link>
+              </Button>
             );
           })}
           {user && (
@@ -100,12 +102,14 @@ export default function LeftSidebar() {
             </Button>
           )}
         </nav>
-        <Link href="/new" className="mt-4 block px-2">
-          <Button className="w-full rounded-full py-3 text-lg font-bold">
-            <PenSquare className="h-7 w-7 xl:hidden" />
-            <span className="hidden xl:block">{t('publish')}</span>
-          </Button>
-        </Link>
+        <div className="mt-4 px-2">
+            <Button className="w-full rounded-full py-3 text-lg font-bold" asChild>
+                <Link href="/new">
+                    <PenSquare className="h-7 w-7 xl:hidden" />
+                    <span className="hidden xl:block">{t('publish')}</span>
+                </Link>
+            </Button>
+        </div>
         
         <div className="mt-4 hidden px-2 xl:block">
             <Card>

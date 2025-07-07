@@ -94,29 +94,29 @@ export default function SettingsPage() {
 
             {/* Guest User View */}
             {!user && (
-              <Link href="/auth" className="block w-full">
-                <div className="flex items-center justify-between rounded-lg border p-4 hover:bg-accent transition-colors cursor-pointer">
+              <Button variant="outline" className="h-auto w-full justify-between p-4 text-base font-medium" asChild>
+                <Link href="/auth">
                   <div className="flex items-center gap-3">
                     <User className="h-5 w-5 text-muted-foreground" />
-                    <span className="font-medium">{t('signup')}</span>
+                    <span>{t('signup')}</span>
                   </div>
                   <ChevronRight className="h-5 w-5 text-muted-foreground" />
-                </div>
-              </Link>
+                </Link>
+              </Button>
             )}
 
             {/* Logged-in User View */}
             {user && (
               <div className="space-y-2">
-                <Link href="/account" className="block w-full">
-                  <div className="flex items-center justify-between rounded-lg border p-4 hover:bg-accent transition-colors cursor-pointer">
-                    <div className="flex items-center gap-3">
-                      <User className="h-5 w-5 text-muted-foreground" />
-                      <span className="font-medium">{t('account_settings_link')}</span>
-                    </div>
-                    <ChevronRight className="h-5 w-5 text-muted-foreground" />
-                  </div>
-                </Link>
+                  <Button variant="outline" className="h-auto w-full justify-between p-4 text-base font-medium" asChild>
+                    <Link href="/account">
+                        <div className="flex items-center gap-3">
+                          <User className="h-5 w-5 text-muted-foreground" />
+                          <span>{t('account_settings_link')}</span>
+                        </div>
+                        <ChevronRight className="h-5 w-5 text-muted-foreground" />
+                    </Link>
+                  </Button>
 
                 {/* Upgrade Button (for regular users only) */}
                 {!user.isPremium && (
