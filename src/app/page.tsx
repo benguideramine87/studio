@@ -108,7 +108,7 @@ export default function HomePage() {
       >
         <Tabs value={activeTab} onValueChange={setActiveTab} className="w-full">
           <TabsList className={cn(
-              "sticky z-[9] grid w-full grid-cols-2 rounded-none border-b bg-card/80 backdrop-blur-sm transition-all duration-300 ease-in-out",
+              "sticky z-[9] grid w-full grid-cols-2 rounded-none border-b bg-card/80 backdrop-blur-sm transition-all duration-300 ease-in-out lg:top-0",
               isNavbarVisible ? "top-14" : "-top-10"
             )}>
             <TabsTrigger value="all" className={activeTabTriggerStyle}>{t('all')}</TabsTrigger>
