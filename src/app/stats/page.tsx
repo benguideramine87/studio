@@ -117,8 +117,8 @@ export default function StatsPage() {
         const received = filteredPosts.filter(p => p.problemType === type && p.problemStatus === 'received').length;
         const pending = total - solved - received;
         return { type, total, solved, received, pending };
-    }).filter(item => item.total > 0); // Ensure all types are included
-  }, [filteredPosts]);
+    });
+  }, [filteredPosts, problemTypes]);
 
   const barChartData = useMemo(() => {
     return problemTypes.map(type => ({
