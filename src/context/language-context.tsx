@@ -177,7 +177,7 @@ const translations: Record<string, Record<Language, string>> = {
     'table_received': { arabic: 'تم استلامها', english: 'Received', french: 'Reçus' },
     'table_solved': { arabic: 'تم حلها', english: 'Solved', french: 'Résolus' },
     'table_pending': { arabic: 'قيد الانتظار', english: 'Pending', french: 'En attente' },
-    'reports_overview': { arabic: 'نظرة عامة على البلاغات', english: 'Reports Overview', french: 'Aperçu des signalements' },
+    'reports_overview': { arabic: 'نظرة عامة عن حالة البلاغات', english: 'Overview of report statuses', french: 'Aperçu de l\'état des signalements' },
     'reports_overview_desc': { arabic: 'توزيع البلاغات التي تم حلها والتي قيد الانتظار.', english: 'Distribution of solved and pending reports.', french: 'Distribution des signalements résolus et en attente.' },
     'time_range': { arabic: 'النطاق الزمني', english: 'Time Range', french: 'Période' },
     'last_3_months': { arabic: 'آخر 3 أشهر', english: 'Last 3 Months', french: '3 derniers mois' },
