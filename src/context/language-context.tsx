@@ -199,25 +199,21 @@ const translations: Record<string, Record<Language, string>> = {
     'city_performance_rating': { arabic: 'تقييم أداء المدينة', english: 'City Performance Rating', french: 'Évaluation de la performance de la ville' },
     'city_performance_rating_desc': { arabic: 'يعكس هذا التقييم فعالية الجهات المسؤولة في حل البلاغات.', english: 'This rating reflects the effectiveness of authorities in resolving reports.', french: 'Cette note reflète l\'efficacité des autorités à résoudre les signalements.' },
     'based_on_solved_reports': { arabic: 'بناءً على حل {0} من أصل {1} بلاغ (بنسبة {2}%)', english: 'Based on {0} of {1} reports resolved ({2}%)', french: 'Basé sur {0} signalements résolus sur {1} ({2}%)' },
+    'quality_of_life_rating': { arabic: 'تقييم جودة الحياة', english: 'Quality of Life Rating', french: 'Évaluation de la qualité de vie' },
+    'quality_of_life_rating_desc': { arabic: 'يعكس هذا التقييم رضا المواطنين عن جودة الحياة في مدينتهم.', english: 'This rating reflects citizen satisfaction with the quality of life in their city.', french: 'Cette note reflète la satisfaction des citoyens quant à la qualité de vie dans leur ville.' },
+    'based_on_citizen_reviews': { arabic: 'بناءً على تقييمات سكان المدينة', english: 'Based on the ratings of the city\'s residents', french: 'Basé sur les évaluations des résidents de la ville' },
 
 
-    // Right Sidebar
-    'advertisement': { arabic: 'إعلان', english: 'Advertisement', french: 'Publicité' },
-    'trends_for_you': { arabic: 'أهم المواضيع في مدينتك', english: 'Trends for you', french: 'Tendances pour vous' },
-    'who_to_follow': { arabic: 'مقترحات للمتابعة', english: 'Who to follow', french: 'Qui suivre' },
-    'trending_in_riyadh': { arabic: 'الأكثر تداولاً في الرياض', english: 'Trending in Riyadh', french: 'Tendances à Riyad' },
-    'posts_count': { arabic: '{0} منشور', english: '{0} posts', french: '{0} publications' },
-    'show_more': { arabic: 'عرض المزيد', english: 'Show more', french: 'Voir plus' },
-    'follow': { arabic: 'متابعة', english: 'Follow', french: 'Suivre' },
-    
     // Rankings Page
     'rankings': { arabic: 'التصنيف', english: 'Rankings', french: 'Classements' },
     'rankings_page_desc': { arabic: 'قارن أداء المدن بناءً على المقاييس الرئيسية مثل سرعة الاستجابة وحل البلاغات.', english: 'Compare city performance based on key metrics like response speed and report resolution.', french: 'Comparez les performances des villes en fonction de métriques clés comme la vitesse de réponse et la résolution des rapports.' },
+    'rankings_page_desc_citizen': { arabic: 'الترتيب يعتمد بشكل مباشر على تقييمات المواطنين لجودة الحياة في مدنهم.', english: 'Ranking is based directly on citizens\' quality of life ratings in their cities.', french: 'Le classement est basé directement sur les évaluations de la qualité de vie des citoyens dans leurs villes.' },
     'city_rankings_for_country': { arabic: 'تصنيف المدن في {0}', english: 'City Rankings for {0}', french: 'Classement des villes pour {0}' },
     'table_rank': { arabic: 'الترتيب', english: 'Rank', french: 'Rang' },
     'table_city': { arabic: 'المدينة', english: 'City', french: 'Ville' },
     'table_performance': { arabic: 'مؤشر الأداء', english: 'Performance Score', french: 'Score de Performance' },
     'table_resolution_rate': { arabic: 'معدل الحل (%)', english: 'Resolution Rate (%)', french: 'Taux de Résolution (%)' },
+    'table_citizen_rating': { arabic: 'تقييم المواطنين', english: 'Citizen Rating', french: 'Évaluation des citoyens' },
 
 
     // Auth flow

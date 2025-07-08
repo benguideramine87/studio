@@ -59,4 +59,5 @@ export type CityRanking = {
   totalReports: number;
   solvedReports: number;
   performanceScore: number;
+  citizenRating: number;
 };

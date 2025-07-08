@@ -236,10 +236,10 @@ export const mockSuggestions: User[] = [
 ];
 
 export const mockCityRankings: CityRanking[] = [
-  { rank: 1, city: 'الخبر', population: 600000, totalReports: 120, solvedReports: 115, performanceScore: 95.8 },
-  { rank: 2, city: 'الرياض', population: 7700000, totalReports: 3500, solvedReports: 3200, performanceScore: 91.4 },
-  { rank: 3, city: 'الدمام', population: 1250000, totalReports: 800, solvedReports: 710, performanceScore: 88.8 },
-  { rank: 4, city: 'جدة', population: 4500000, totalReports: 2800, solvedReports: 2300, performanceScore: 82.1 },
-  { rank: 5, city: 'مكة المكرمة', population: 2000000, totalReports: 1500, solvedReports: 1200, performanceScore: 80.0 },
-  { rank: 6, city: 'بريدة', population: 700000, totalReports: 600, solvedReports: 450, performanceScore: 75.0 },
+  { rank: 1, city: 'الخبر', population: 600000, totalReports: 120, solvedReports: 115, performanceScore: 95.8, citizenRating: 4.8 },
+  { rank: 2, city: 'الرياض', population: 7700000, totalReports: 3500, solvedReports: 3200, performanceScore: 91.4, citizenRating: 4.5 },
+  { rank: 3, city: 'الدمام', population: 1250000, totalReports: 800, solvedReports: 710, performanceScore: 88.8, citizenRating: 4.2 },
+  { rank: 4, city: 'جدة', population: 4500000, totalReports: 2800, solvedReports: 2300, performanceScore: 82.1, citizenRating: 3.8 },
+  { rank: 5, city: 'مكة المكرمة', population: 2000000, totalReports: 1500, solvedReports: 1200, performanceScore: 80.0, citizenRating: 3.5 },
+  { rank: 6, city: 'بريدة', population: 700000, totalReports: 600, solvedReports: 450, performanceScore: 75.0, citizenRating: 4.1 },
 ];

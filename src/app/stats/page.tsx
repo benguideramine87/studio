@@ -6,7 +6,7 @@ import AppShell from "@/components/app-shell";
 import { Card, CardContent, CardHeader, CardTitle, CardDescription } from "@/components/ui/card";
 import { useLanguage } from "@/context/language-context";
 import { TrendingUp, Search } from "lucide-react";
-import { mockPosts } from "@/lib/mock-data";
+import { mockPosts, mockCityRankings } from "@/lib/mock-data";
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/components/ui/table";
 import type { Post } from "@/lib/types";
 import { Pie, PieChart } from "recharts"
@@ -73,14 +73,15 @@ export default function StatsPage() {
     });
   }, [timeRange, selectedCity]);
 
+  const cityData = useMemo(() => {
+    return mockCityRankings.find(c => c.city === selectedCity);
+  }, [selectedCity]);
+
   const totalReports = filteredPosts.filter(p => p.type === 'problem').length;
   const solvedReports = filteredPosts.filter(p => p.type === 'problem' && p.problemStatus === 'solved').length;
   const receivedReports = filteredPosts.filter(p => p.type === 'problem' && p.problemStatus === 'received').length;
   const pendingReports = totalReports - solvedReports - receivedReports;
   const hasData = totalReports > 0;
-
-  const effectivenessScore = hasData ? (solvedReports / totalReports) * 5 : 0;
-  const effectivenessPercentage = hasData ? (solvedReports / totalReports) * 100 : 0;
 
   const chartData = [
     { name: t('pending_reports'), value: pendingReports, fill: "var(--color-pending)" },
@@ -155,7 +156,7 @@ export default function StatsPage() {
                 </CardHeader>
             </Card>
 
-            {!hasData ? (
+            {!(cityData || hasData) ? (
                  <Card>
                     <CardContent className="py-16 text-center text-muted-foreground">
                         <p>{t('no_stats_for_city', selectedCity)}</p>
@@ -163,105 +164,111 @@ export default function StatsPage() {
                 </Card>
             ) : (
                 <>
-                    <Card>
-                        <CardHeader>
-                            <CardTitle>{t('city_performance_rating')}</CardTitle>
-                            <CardDescription>{t('city_performance_rating_desc')}</CardDescription>
-                        </CardHeader>
-                        <CardContent className="flex flex-col items-center gap-2 pt-2">
-                            <StarRating rating={effectivenessScore} />
-                            <p className="text-3xl font-bold">{effectivenessScore.toFixed(1)} / 5</p>
-                            <p className="text-sm text-muted-foreground">
-                                {t('based_on_solved_reports', solvedReports, totalReports, effectivenessPercentage.toFixed(0))}
-                            </p>
-                        </CardContent>
-                    </Card>
+                    {cityData && (
+                        <Card>
+                            <CardHeader>
+                                <CardTitle>{t('quality_of_life_rating')}</CardTitle>
+                                <CardDescription>{t('quality_of_life_rating_desc')}</CardDescription>
+                            </CardHeader>
+                            <CardContent className="flex flex-col items-center gap-2 pt-2">
+                                <StarRating rating={cityData.citizenRating} />
+                                <p className="text-3xl font-bold">{cityData.citizenRating.toFixed(1)} / 5</p>
+                                <p className="text-sm text-muted-foreground">
+                                    {t('based_on_citizen_reviews')}
+                                </p>
+                            </CardContent>
+                        </Card>
+                    )}
 
-                    <Card>
-                        <CardHeader>
-                            <CardTitle>{t('reports_overview')}</CardTitle>
-                            <CardDescription>{t('reports_overview_desc')}</CardDescription>
-                        </CardHeader>
-                        <CardContent className="flex flex-col items-center justify-center gap-x-8 gap-y-4 p-6 sm:flex-row">
-                            <ChartContainer
-                                config={chartConfig}
-                                className="mx-auto aspect-square h-[200px] flex-shrink-0"
-                            >
-                                <PieChart>
-                                    <ChartTooltip
-                                        cursor={false}
-                                        content={<ChartTooltipContent hideLabel />}
-                                    />
-                                    <Pie
-                                        data={chartData}
-                                        dataKey="value"
-                                        nameKey="name"
-                                        outerRadius={100}
-                                        innerRadius={0}
-                                        strokeWidth={2}
-                                    />
-                                </PieChart>
-                            </ChartContainer>
-                            <div className="flex w-full max-w-xs flex-col gap-4 text-base">
-                                <div className="flex items-center justify-between font-bold">
-                                    <span>{t('total_reports')}</span>
-                                    <span>{totalReports}</span>
-                                </div>
-                                <div className="flex items-center justify-between text-muted-foreground">
-                                    <div className="flex items-center gap-2">
-                                        <div className="h-3 w-3 rounded-full bg-muted-foreground"></div>
-                                        <span>{t('pending_reports')}</span>
+                    {hasData && (
+                        <>
+                            <Card>
+                                <CardHeader>
+                                    <CardTitle>{t('reports_overview')}</CardTitle>
+                                    <CardDescription>{t('reports_overview_desc')}</CardDescription>
+                                </CardHeader>
+                                <CardContent className="flex flex-col items-center justify-center gap-x-8 gap-y-4 p-6 sm:flex-row">
+                                    <ChartContainer
+                                        config={chartConfig}
+                                        className="mx-auto aspect-square h-[200px] flex-shrink-0"
+                                    >
+                                        <PieChart>
+                                            <ChartTooltip
+                                                cursor={false}
+                                                content={<ChartTooltipContent hideLabel />}
+                                            />
+                                            <Pie
+                                                data={chartData}
+                                                dataKey="value"
+                                                nameKey="name"
+                                                outerRadius={100}
+                                                innerRadius={0}
+                                                strokeWidth={2}
+                                            />
+                                        </PieChart>
+                                    </ChartContainer>
+                                    <div className="flex w-full max-w-xs flex-col gap-4 text-base">
+                                        <div className="flex items-center justify-between font-bold">
+                                            <span>{t('total_reports')}</span>
+                                            <span>{totalReports}</span>
+                                        </div>
+                                        <div className="flex items-center justify-between text-muted-foreground">
+                                            <div className="flex items-center gap-2">
+                                                <div className="h-3 w-3 rounded-full bg-muted-foreground"></div>
+                                                <span>{t('pending_reports')}</span>
+                                            </div>
+                                            <span className="font-semibold text-foreground">{pendingReports}</span>
+                                        </div>
+                                        <div className="flex items-center justify-between text-muted-foreground">
+                                            <div className="flex items-center gap-2">
+                                                <div className="h-3 w-3 rounded-full bg-[hsl(var(--chart-3))]"></div>
+                                                <span>{t('received_reports')}</span>
+                                            </div>
+                                            <span className="font-semibold text-foreground">{receivedReports}</span>
+                                        </div>
+                                        <div className="flex items-center justify-between text-muted-foreground">
+                                            <div className="flex items-center gap-2">
+                                                <div className="h-3 w-3 rounded-full bg-[hsl(var(--chart-2))]"></div>
+                                                <span>{t('solved_reports')}</span>
+                                            </div>
+                                            <span className="font-semibold text-foreground">{solvedReports}</span>
+                                        </div>
                                     </div>
-                                    <span className="font-semibold text-foreground">{pendingReports}</span>
-                                </div>
-                                <div className="flex items-center justify-between text-muted-foreground">
-                                    <div className="flex items-center gap-2">
-                                        <div className="h-3 w-3 rounded-full bg-[hsl(var(--chart-3))]"></div>
-                                        <span>{t('received_reports')}</span>
-                                    </div>
-                                    <span className="font-semibold text-foreground">{receivedReports}</span>
-                                </div>
-                                 <div className="flex items-center justify-between text-muted-foreground">
-                                    <div className="flex items-center gap-2">
-                                        <div className="h-3 w-3 rounded-full bg-[hsl(var(--chart-2))]"></div>
-                                        <span>{t('solved_reports')}</span>
-                                    </div>
-                                    <span className="font-semibold text-foreground">{solvedReports}</span>
-                                </div>
-                            </div>
-                        </CardContent>
-                    </Card>
+                                </CardContent>
+                            </Card>
 
-                    <Card>
-                        <CardHeader>
-                            <CardTitle>{t('problems_by_type')}</CardTitle>
-                            <CardDescription>{t('problems_by_type_desc', selectedCity)}</CardDescription>
-                        </CardHeader>
-                        <CardContent className="pt-2">
-                            <Table>
-                                <TableHeader>
-                                    <TableRow>
-                                        <TableHead>{t('table_type')}</TableHead>
-                                        <TableHead className="text-center">{t('table_total')}</TableHead>
-                                        <TableHead className="text-center">{t('table_pending')}</TableHead>
-                                        <TableHead className="text-center">{t('table_received')}</TableHead>
-                                        <TableHead className="text-center">{t('table_solved')}</TableHead>
-                                    </TableRow>
-                                </TableHeader>
-                                <TableBody>
-                                    {problemTypeStats.map((item) => (
-                                        <TableRow key={item.type}>
-                                            <TableCell className="font-medium">{t(item.type)}</TableCell>
-                                            <TableCell className="text-center font-semibold">{item.total}</TableCell>
-                                            <TableCell className="text-center font-semibold text-gray-500">{item.pending}</TableCell>
-                                            <TableCell className="text-center font-semibold text-orange-500">{item.received}</TableCell>
-                                            <TableCell className="text-center font-semibold text-green-600">{item.solved}</TableCell>
-                                        </TableRow>
-                                    ))}
-                                </TableBody>
-                            </Table>
-                        </CardContent>
-                    </Card>
+                            <Card>
+                                <CardHeader>
+                                    <CardTitle>{t('problems_by_type')}</CardTitle>
+                                    <CardDescription>{t('problems_by_type_desc', selectedCity)}</CardDescription>
+                                </CardHeader>
+                                <CardContent className="pt-2">
+                                    <Table>
+                                        <TableHeader>
+                                            <TableRow>
+                                                <TableHead>{t('table_type')}</TableHead>
+                                                <TableHead className="text-center">{t('table_total')}</TableHead>
+                                                <TableHead className="text-center">{t('table_pending')}</TableHead>
+                                                <TableHead className="text-center">{t('table_received')}</TableHead>
+                                                <TableHead className="text-center">{t('table_solved')}</TableHead>
+                                            </TableRow>
+                                        </TableHeader>
+                                        <TableBody>
+                                            {problemTypeStats.map((item) => (
+                                                <TableRow key={item.type}>
+                                                    <TableCell className="font-medium">{t(item.type)}</TableCell>
+                                                    <TableCell className="text-center font-semibold">{item.total}</TableCell>
+                                                    <TableCell className="text-center font-semibold text-gray-500">{item.pending}</TableCell>
+                                                    <TableCell className="text-center font-semibold text-orange-500">{item.received}</TableCell>
+                                                    <TableCell className="text-center font-semibold text-green-600">{item.solved}</TableCell>
+                                                </TableRow>
+                                            ))}
+                                        </TableBody>
+                                    </Table>
+                                </CardContent>
+                            </Card>
+                        </>
+                    )}
                 </>
             )}
         </div>

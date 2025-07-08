@@ -10,8 +10,7 @@ import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@
 import { useAuth } from "@/context/auth-context";
 import { countries } from "@/lib/countries";
 import { mockCityRankings } from "@/lib/mock-data";
-import { Progress } from "@/components/ui/progress";
-import { cn } from "@/lib/utils";
+import StarRating from "@/components/star-rating";
 
 export default function RankingsPage() {
   const { t } = useLanguage();
@@ -20,17 +19,11 @@ export default function RankingsPage() {
   
   const countryName = countries.find(c => c.value === selectedCountry)?.labelKey || '';
   
-  const getBarColor = (rank: number) => {
-    if (rank === 1) return "bg-green-500";
-    if (rank === 2) return "bg-green-400";
-    if (rank === 3) return "bg-yellow-400";
-    if (rank <= 5) return "bg-orange-400";
-    return "bg-red-500";
-  };
-
   const rankings = useMemo(() => {
     // In a real app, this would be filtered by selectedCountry
-    return mockCityRankings.sort((a, b) => a.rank - b.rank);
+    return mockCityRankings
+      .sort((a, b) => b.citizenRating - a.citizenRating)
+      .map((city, index) => ({ ...city, rank: index + 1 }));
   }, [selectedCountry]);
 
   return (
@@ -45,7 +38,7 @@ export default function RankingsPage() {
                                 <Trophy />
                                 {t('city_rankings_for_country', t(countryName))}
                             </CardTitle>
-                             <CardDescription>{t('rankings_page_desc')}</CardDescription>
+                             <CardDescription>{t('rankings_page_desc_citizen')}</CardDescription>
                         </div>
                         <div className="flex w-full flex-col items-stretch gap-2 sm:w-auto sm:min-w-[220px]">
                            <Select value={selectedCountry} onValueChange={setSelectedCountry}>
@@ -65,26 +58,19 @@ export default function RankingsPage() {
                             <TableRow>
                                 <TableHead className="w-[50px] text-center">#</TableHead>
                                 <TableHead>{t('table_city')}</TableHead>
-                                <TableHead className="w-[200px] hidden sm:table-cell">{t('table_performance')}</TableHead>
-                                <TableHead className="text-center w-[120px]">{t('table_resolution_rate')}</TableHead>
+                                <TableHead className="text-center">{t('table_citizen_rating')}</TableHead>
                             </TableRow>
                         </TableHeader>
                         <TableBody>
-                            {rankings.map((item) => {
-                                const reportsPerCapita = ((item.totalReports / item.population) * 100000).toFixed(1);
-                                return (
+                            {rankings.map((item) => (
                                 <TableRow key={item.city}>
                                     <TableCell className="text-center font-bold text-lg">{item.rank}</TableCell>
                                     <TableCell className="font-medium">{item.city}</TableCell>
-                                    <TableCell className="hidden sm:table-cell">
-                                      <div className="flex items-center gap-2">
-                                        <Progress value={item.performanceScore} indicatorClassName={getBarColor(item.rank)} className="h-2" />
-                                        <span className="text-xs font-semibold text-muted-foreground">{item.performanceScore.toFixed(1)}%</span>
-                                      </div>
+                                    <TableCell className="flex justify-center">
+                                      <StarRating rating={item.citizenRating} />
                                     </TableCell>
-                                    <TableCell className="text-center font-semibold">{item.performanceScore.toFixed(1)}%</TableCell>
                                 </TableRow>
-                            )})}
+                            ))}
                         </TableBody>
                     </Table>
                 </CardContent>
