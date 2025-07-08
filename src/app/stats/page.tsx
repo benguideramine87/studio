@@ -259,16 +259,18 @@ export default function StatsPage() {
                                     <CardDescription>{t('number_of_reports_desc', selectedCity)}</CardDescription>
                                 </CardHeader>
                                 <CardContent>
-                                    <ChartContainer config={barChartConfig} className="h-[250px] w-full">
-                                        <BarChart accessibilityLayer data={barChartData} margin={{ top: 20, right: 20, left: -10, bottom: 5 }}>
+                                    <ChartContainer config={barChartConfig} className="h-[350px] w-full">
+                                        <BarChart accessibilityLayer data={barChartData} margin={{ top: 20, right: 20, left: -10, bottom: 60 }}>
                                             <CartesianGrid vertical={false} />
                                             <XAxis
                                                 dataKey="type"
                                                 tickLine={false}
-                                                tickMargin={10}
                                                 axisLine={false}
                                                 stroke="hsl(var(--muted-foreground))"
-                                                tickFormatter={(value) => value.slice(0, 10)}
+                                                interval={0}
+                                                angle={-45}
+                                                textAnchor="end"
+                                                tick={{ fontSize: 12 }}
                                             />
                                             <YAxis stroke="hsl(var(--muted-foreground))" />
                                             <ChartTooltip
