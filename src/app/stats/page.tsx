@@ -9,7 +9,7 @@ import { TrendingUp, Search, Trophy } from "lucide-react";
 import { mockPosts, mockCityRankings } from "@/lib/mock-data";
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/components/ui/table";
 import type { Post } from "@/lib/types";
-import { Pie, PieChart } from "recharts"
+import { Bar, BarChart, CartesianGrid, Pie, PieChart, XAxis, YAxis } from "recharts"
 import {
   ChartContainer,
   ChartTooltip,
@@ -25,7 +25,7 @@ import { Button } from "@/components/ui/button";
 import StarRating from "@/components/star-rating";
 import { Sheet, SheetContent, SheetDescription, SheetHeader, SheetTitle, SheetTrigger } from "@/components/ui/sheet";
 
-const chartConfig = {
+const pieChartConfig = {
     solved: {
       label: "Solved",
       color: "hsl(var(--chart-2))", // Green
@@ -38,6 +38,13 @@ const chartConfig = {
       label: "Pending",
       color: "hsl(var(--muted-foreground))", // Gray
     },
+} satisfies ChartConfig
+
+const barChartConfig = {
+  total: {
+    label: "Total",
+    color: "hsl(var(--chart-1))",
+  },
 } satisfies ChartConfig
 
 export default function StatsPage() {
@@ -90,26 +97,37 @@ export default function StatsPage() {
   const pendingReports = totalReports - solvedReports - receivedReports;
   const hasData = totalReports > 0;
 
-  const chartData = [
+  const pieChartData = [
     { name: t('pending_reports'), value: pendingReports, fill: "var(--color-pending)" },
     { name: t('received_reports'), value: receivedReports, fill: "var(--color-received)" },
     { name: t('solved_reports'), value: solvedReports, fill: "var(--color-solved)" },
   ];
 
-  // Translate chart config labels
-  chartConfig.solved.label = t('solved_reports');
-  chartConfig.received.label = t('received_reports');
-  chartConfig.pending.label = t('pending_reports');
+  // Translate pie chart config labels
+  pieChartConfig.solved.label = t('solved_reports');
+  pieChartConfig.received.label = t('received_reports');
+  pieChartConfig.pending.label = t('pending_reports');
 
   const problemTypes: Exclude<Post['problemType'], undefined>[] = ['infrastructure', 'health', 'transportation', 'administrative', 'other'];
 
-  const problemTypeStats = problemTypes.map(type => {
-      const total = filteredPosts.filter(p => p.problemType === type).length;
-      const solved = filteredPosts.filter(p => p.problemType === type && p.problemStatus === 'solved').length;
-      const received = filteredPosts.filter(p => p.problemType === type && p.problemStatus === 'received').length;
-      const pending = total - solved - received;
-      return { type, total, solved, received, pending };
-  });
+  const problemTypeStats = useMemo(() => {
+    return problemTypes.map(type => {
+        const total = filteredPosts.filter(p => p.problemType === type).length;
+        const solved = filteredPosts.filter(p => p.problemType === type && p.problemStatus === 'solved').length;
+        const received = filteredPosts.filter(p => p.problemType === type && p.problemStatus === 'received').length;
+        const pending = total - solved - received;
+        return { type, total, solved, received, pending };
+    });
+  }, [filteredPosts]);
+
+  const barChartData = useMemo(() => {
+    return problemTypeStats.map(item => ({
+      type: t(item.type),
+      total: item.total,
+    }));
+  }, [problemTypeStats, t]);
+
+  barChartConfig.total.label = t('table_total');
 
   return (
     <AppShell>
@@ -234,12 +252,40 @@ export default function StatsPage() {
                         <>
                             <Card>
                                 <CardHeader>
+                                    <CardTitle>{t('number_of_reports')}</CardTitle>
+                                    <CardDescription>{t('number_of_reports_desc', selectedCity)}</CardDescription>
+                                </CardHeader>
+                                <CardContent>
+                                    <ChartContainer config={barChartConfig} className="h-[250px] w-full">
+                                        <BarChart accessibilityLayer data={barChartData} margin={{ top: 20, right: 20, left: -10, bottom: 5 }}>
+                                            <CartesianGrid vertical={false} />
+                                            <XAxis
+                                                dataKey="type"
+                                                tickLine={false}
+                                                tickMargin={10}
+                                                axisLine={false}
+                                                stroke="hsl(var(--muted-foreground))"
+                                                tickFormatter={(value) => value.slice(0, 10)}
+                                            />
+                                            <YAxis stroke="hsl(var(--muted-foreground))" />
+                                            <ChartTooltip
+                                                cursor={false}
+                                                content={<ChartTooltipContent indicator="dot" />}
+                                            />
+                                            <Bar dataKey="total" fill="var(--color-total)" radius={4} />
+                                        </BarChart>
+                                    </ChartContainer>
+                                </CardContent>
+                            </Card>
+
+                            <Card>
+                                <CardHeader>
                                     <CardTitle>{t('reports_overview')}</CardTitle>
                                     <CardDescription>{t('reports_overview_desc')}</CardDescription>
                                 </CardHeader>
                                 <CardContent className="flex flex-col items-center justify-center gap-x-8 gap-y-4 p-6 sm:flex-row">
                                     <ChartContainer
-                                        config={chartConfig}
+                                        config={pieChartConfig}
                                         className="mx-auto aspect-square h-[200px] flex-shrink-0"
                                     >
                                         <PieChart>
@@ -248,7 +294,7 @@ export default function StatsPage() {
                                                 content={<ChartTooltipContent hideLabel />}
                                             />
                                             <Pie
-                                                data={chartData}
+                                                data={pieChartData}
                                                 dataKey="value"
                                                 nameKey="name"
                                                 outerRadius={100}
