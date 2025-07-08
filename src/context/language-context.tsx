@@ -112,6 +112,7 @@ const translations: Record<string, Record<Language, string>> = {
     'choose_problem_type': { arabic: 'اختر نوع البلاغ', english: 'Choose report type', french: 'Choisissez le type de signalement' },
     'infrastructure': { arabic: 'بنية تحتية', english: 'Infrastructure', french: 'Infrastructure' },
     'health': { arabic: 'خدمات صحية', english: 'Health Services', french: 'Services de Santé' },
+    'transportation': { arabic: 'خدمات النقل', english: 'Transportation Services', french: 'Services de Transport' },
     'administrative': { arabic: 'خدمات إدارية', english: 'Administrative Services', french: 'Services Administratifs' },
     'other': { arabic: 'أخرى', english: 'Other', french: 'Autre' },
     'problem_type_required_err': { arabic: 'نوع البلاغ إجباري.', english: 'Report type is required.', french: 'Le type de signalement est requis.' },

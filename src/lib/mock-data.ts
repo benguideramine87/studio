@@ -222,6 +222,24 @@ export const mockPosts: Post[] = [
     createdAt: subMonths(new Date(), 10), // older
     coordinates: { x: 60, y: 50 },
   },
+  {
+    id: 'post-8',
+    user: mockUsers[0],
+    content: 'تأخر دائم في مواعيد حافلات النقل العام على المسار 5. نحتاج إلى حل لهذه المشكلة التي تؤثر على الكثيرين يوميًا.',
+    type: 'problem',
+    problemType: 'transportation',
+    location: 'الرياض, السعودية',
+    problemStatus: 'pending',
+    stats: {
+      likes: 28,
+      yellowCards: 70,
+      redCards: 1,
+      comments: 15,
+      shares: 9,
+    },
+    createdAt: subDays(new Date(), 5),
+    coordinates: { x: 48, y: 55 },
+  },
 ];
 
 export const mockTrends: Trend[] = [

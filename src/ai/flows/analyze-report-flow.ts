@@ -22,7 +22,7 @@ const AnalyzeReportInputSchema = z.object({
 export type AnalyzeReportInput = z.infer<typeof AnalyzeReportInputSchema>;
 
 const AnalyzeReportOutputSchema = z.object({
-  category: z.enum(['infrastructure', 'health', 'administrative', 'other']).describe("The category of the report."),
+  category: z.enum(['infrastructure', 'health', 'administrative', 'transportation', 'other']).describe("The category of the report."),
   priority: z.enum(['High', 'Medium', 'Low']).describe("The priority level of the report."),
   summary: z.string().describe("A concise summary of the problem and suggested action for officials."),
   suggestedTitle: z.string().describe("A short, descriptive title for the report."),
@@ -46,7 +46,7 @@ Photo: {{media url=photoDataUri}}
 {{/if}}
 
 Based on the text and the optional image, provide the following analysis:
-1.  **category**: Classify the problem into one of these specific categories: 'infrastructure' (e.g., potholes, broken streetlights, water leaks), 'health' (e.g., sanitation issues, hospital complaints), 'administrative' (e.g., delays in official paperwork), or 'other' for anything else.
+1.  **category**: Classify the problem into one of these specific categories: 'infrastructure' (e.g., potholes, broken streetlights, water leaks), 'health' (e.g., sanitation issues, hospital complaints), 'transportation' (e.g., public transport issues, traffic congestion, road safety), 'administrative' (e.g., delays in official paperwork), or 'other' for anything else.
 2.  **priority**: Assess the urgency and impact. Assign a priority level: 'High' (urgent danger, major disruption), 'Medium' (significant issue, needs timely attention), or 'Low' (minor issue, can be scheduled).
 3.  **summary**: Write a brief, professional summary (2-3 sentences) for officials. Clearly state the problem, its location (if mentioned), and the implied impact.
 4.  **suggestedTitle**: Create a short, clear title for the report, like "Pothole on King Fahd Road" or "Waste Accumulation in Al-Yasmin Park".

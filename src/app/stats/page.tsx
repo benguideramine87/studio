@@ -101,7 +101,7 @@ export default function StatsPage() {
   chartConfig.received.label = t('received_reports');
   chartConfig.pending.label = t('pending_reports');
 
-  const problemTypes: Exclude<Post['problemType'], undefined>[] = ['infrastructure', 'health', 'administrative', 'other'];
+  const problemTypes: Exclude<Post['problemType'], undefined>[] = ['infrastructure', 'health', 'transportation', 'administrative', 'other'];
 
   const problemTypeStats = problemTypes.map(type => {
       const total = filteredPosts.filter(p => p.problemType === type).length;

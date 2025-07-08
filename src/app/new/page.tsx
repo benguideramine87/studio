@@ -253,6 +253,7 @@ export default function NewPostPage() {
                           <SelectContent>
                             <SelectItem value="infrastructure">{t('infrastructure')}</SelectItem>
                             <SelectItem value="health">{t('health')}</SelectItem>
+                            <SelectItem value="transportation">{t('transportation')}</SelectItem>
                             <SelectItem value="administrative">{t('administrative')}</SelectItem>
                             <SelectItem value="other">{t('other')}</SelectItem>
                           </SelectContent>
