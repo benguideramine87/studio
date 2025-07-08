@@ -206,7 +206,7 @@ const translations: Record<string, Record<Language, string>> = {
     'based_on_citizen_reviews': { arabic: 'بناءً على تقييمات سكان المدينة', english: 'Based on the ratings of the city\'s residents', french: 'Basé sur les évaluations des résidents de la ville' },
 
 
-    // Rankings Page
+    // Rankings Page (now integrated into stats)
     'rankings': { arabic: 'التصنيف', english: 'Rankings', french: 'Classements' },
     'rankings_page_desc': { arabic: 'قارن أداء المدن بناءً على المقاييس الرئيسية مثل سرعة الاستجابة وحل البلاغات.', english: 'Compare city performance based on key metrics like response speed and report resolution.', french: 'Comparez les performances des villes en fonction de métriques clés comme la vitesse de réponse et la résolution des rapports.' },
     'rankings_page_desc_citizen': { arabic: 'الترتيب يعتمد بشكل مباشر على تقييمات المواطنين لجودة الحياة في مدنهم.', english: 'Ranking is based directly on citizens\' quality of life ratings in their cities.', french: 'Le classement est basé directement sur les évaluations de la qualité de vie des citoyens dans leurs villes.' },
@@ -216,6 +216,9 @@ const translations: Record<string, Record<Language, string>> = {
     'table_performance': { arabic: 'مؤشر الأداء', english: 'Performance Score', french: 'Score de Performance' },
     'table_resolution_rate': { arabic: 'معدل الحل (%)', english: 'Resolution Rate (%)', french: 'Taux de Résolution (%)' },
     'table_citizen_rating': { arabic: 'تقييم المواطنين', english: 'Citizen Rating', french: 'Évaluation des citoyens' },
+    'view_full_rankings': { arabic: 'عرض التصنيف الكامل', english: 'View Full Rankings', french: 'Voir le classement complet' },
+    'city_rankings_title': { arabic: 'تصنيف جودة الحياة بالمدن', english: 'City Quality of Life Rankings', french: 'Classement de la qualité de vie des villes' },
+    'rank_prefix': { arabic: 'المرتبة', english: 'Rank', french: 'Rang' },
 
 
     // Auth flow

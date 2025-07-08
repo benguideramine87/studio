@@ -3,9 +3,9 @@
 
 import { useMemo, useState } from "react";
 import AppShell from "@/components/app-shell";
-import { Card, CardContent, CardHeader, CardTitle, CardDescription } from "@/components/ui/card";
+import { Card, CardContent, CardHeader, CardTitle, CardDescription, CardFooter } from "@/components/ui/card";
 import { useLanguage } from "@/context/language-context";
-import { TrendingUp, Search } from "lucide-react";
+import { TrendingUp, Search, Trophy } from "lucide-react";
 import { mockPosts, mockCityRankings } from "@/lib/mock-data";
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/components/ui/table";
 import type { Post } from "@/lib/types";
@@ -23,6 +23,7 @@ import { useAuth } from "@/context/auth-context";
 import { countries } from "@/lib/countries";
 import { Button } from "@/components/ui/button";
 import StarRating from "@/components/star-rating";
+import { Sheet, SheetContent, SheetDescription, SheetHeader, SheetTitle, SheetTrigger } from "@/components/ui/sheet";
 
 const chartConfig = {
     solved: {
@@ -73,9 +74,15 @@ export default function StatsPage() {
     });
   }, [timeRange, selectedCity]);
 
+  const rankings = useMemo(() => {
+    return mockCityRankings
+      .sort((a, b) => b.citizenRating - a.citizenRating)
+      .map((city, index) => ({ ...city, rank: index + 1 }));
+  }, []);
+
   const cityData = useMemo(() => {
-    return mockCityRankings.find(c => c.city === selectedCity);
-  }, [selectedCity]);
+    return rankings.find(c => c.city === selectedCity);
+  }, [selectedCity, rankings]);
 
   const totalReports = filteredPosts.filter(p => p.type === 'problem').length;
   const solvedReports = filteredPosts.filter(p => p.type === 'problem' && p.problemStatus === 'solved').length;
@@ -172,11 +179,54 @@ export default function StatsPage() {
                             </CardHeader>
                             <CardContent className="flex flex-col items-center gap-2 pt-2">
                                 <StarRating rating={cityData.citizenRating} />
-                                <p className="text-3xl font-bold">{cityData.citizenRating.toFixed(1)} / 5</p>
+                                <div className="flex items-baseline gap-4">
+                                    <p className="text-3xl font-bold">{cityData.citizenRating.toFixed(1)} / 5</p>
+                                    <p className="text-lg font-bold text-muted-foreground">{t('rank_prefix')} #{cityData.rank}</p>
+                                </div>
                                 <p className="text-sm text-muted-foreground">
                                     {t('based_on_citizen_reviews')}
                                 </p>
                             </CardContent>
+                             <CardFooter className="justify-center">
+                                <Sheet>
+                                    <SheetTrigger asChild>
+                                        <Button variant="link">{t('view_full_rankings')}</Button>
+                                    </SheetTrigger>
+                                    <SheetContent side="bottom">
+                                        <SheetHeader className="text-left">
+                                            <SheetTitle className="flex items-center gap-2">
+                                                <Trophy />
+                                                {t('city_rankings_title')}
+                                            </SheetTitle>
+                                            <SheetDescription>
+                                                {t('rankings_page_desc_citizen')}
+                                            </SheetDescription>
+                                        </SheetHeader>
+                                        <div className="py-4">
+                                            <Table>
+                                                <TableHeader>
+                                                    <TableRow>
+                                                        <TableHead className="w-[50px] text-center">#</TableHead>
+                                                        <TableHead>{t('table_city')}</TableHead>
+                                                        <TableHead className="text-center">{t('table_citizen_rating')}</TableHead>
+                                                    </TableRow>
+                                                </TableHeader>
+                                                <TableBody>
+                                                    {rankings.map((item) => (
+                                                        <TableRow key={item.city}>
+                                                            <TableCell className="text-center font-bold text-lg">{item.rank}</TableCell>
+                                                            <TableCell className="font-medium">{item.city}</TableCell>
+                                                            <TableCell className="flex justify-center">
+                                                            <StarRating rating={item.citizenRating} />
+                                                            </TableCell>
+                                                        </TableRow>
+                                                    ))}
+                                                </TableBody>
+                                            </Table>
+                                        </div>
+                                    </SheetContent>
+                                </Sheet>
+                            </CardFooter>
                         </Card>
                     )}
 
