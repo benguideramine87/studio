@@ -15,6 +15,7 @@ export type User = {
   education?: string;
   rating?: number;
   reviewCount?: number;
+  cityRating?: number;
 };
 
 export type Post = {

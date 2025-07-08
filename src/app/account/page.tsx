@@ -1,7 +1,7 @@
 
 "use client";
 
-import { useState } from 'react';
+import { useState, useEffect } from 'react';
 import Image from "next/image";
 import { CheckCircle, Edit, MapPin, Calendar, Gem } from "lucide-react";
 import AppShell from "@/components/app-shell";
@@ -20,6 +20,16 @@ export default function AccountPage() {
   const { t } = useLanguage();
   const { user } = useAuth();
   const [userPosts] = useState(user ? mockPosts.filter(p => p.user.id === user.id) : []);
+  // Use local state for the city rating to make it interactive without a full backend.
+  const [cityRating, setCityRating] = useState(user?.cityRating || 3.5);
+
+  useEffect(() => {
+    // Sync state if user object changes (e.g. on re-login)
+    if (user?.cityRating) {
+        setCityRating(user.cityRating);
+    }
+  }, [user?.cityRating]);
+
 
   if (!user) {
     return (
@@ -87,6 +97,21 @@ export default function AccountPage() {
             <p><span className="font-bold text-foreground">88</span> <span className="text-muted-foreground">{t('following')}</span></p>
           </div>
           
+          <Card className="mt-6">
+            <CardHeader>
+                <CardTitle>{t('your_city_rating_title', user.city || '')}</CardTitle>
+                <CardDescription>{t('your_city_rating_desc')}</CardDescription>
+            </CardHeader>
+            <CardContent>
+                <StarRating 
+                    rating={cityRating}
+                    onRatingChange={setCityRating}
+                    size="lg"
+                    className="justify-center sm:justify-start"
+                />
+            </CardContent>
+          </Card>
+
           {!user.isPremium && (
             <Card className="mt-6 bg-accent/30 border-accent">
                 <CardHeader>

@@ -16,6 +16,7 @@ export const mockUser: User = {
   education: 'جامعة الملك سعود',
   rating: 4.5,
   reviewCount: 120,
+  cityRating: 3.5,
 };
 
 export const mockUsers: User[] = [
