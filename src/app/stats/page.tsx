@@ -9,7 +9,7 @@ import { TrendingUp, Search, Trophy } from "lucide-react";
 import { mockPosts, mockCityRankings } from "@/lib/mock-data";
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/components/ui/table";
 import type { Post } from "@/lib/types";
-import { Bar, BarChart, CartesianGrid, Pie, PieChart, XAxis, YAxis } from "recharts"
+import { Bar, BarChart, CartesianGrid, LabelList, Pie, PieChart, XAxis, YAxis } from "recharts"
 import {
   ChartContainer,
   ChartTooltip,
@@ -118,14 +118,14 @@ export default function StatsPage() {
         const pending = total - solved - received;
         return { type, total, solved, received, pending };
     });
-  }, [filteredPosts, problemTypes]);
+  }, [filteredPosts]);
 
   const barChartData = useMemo(() => {
     return problemTypes.map(type => ({
       type: t(type),
       total: filteredPosts.filter(p => p.problemType === type).length,
     }));
-  }, [filteredPosts, t, problemTypes]);
+  }, [filteredPosts, t]);
 
   barChartConfig.total.label = t('table_total');
 
@@ -260,7 +260,7 @@ export default function StatsPage() {
                                 </CardHeader>
                                 <CardContent>
                                     <ChartContainer config={barChartConfig} className="h-[350px] w-full">
-                                        <BarChart accessibilityLayer data={barChartData} margin={{ top: 20, right: 20, left: -10, bottom: 60 }}>
+                                        <BarChart accessibilityLayer data={barChartData} margin={{ top: 30, right: 20, left: -10, bottom: 60 }}>
                                             <CartesianGrid vertical={false} />
                                             <XAxis
                                                 dataKey="type"
@@ -277,7 +277,9 @@ export default function StatsPage() {
                                                 cursor={false}
                                                 content={<ChartTooltipContent indicator="dot" />}
                                             />
-                                            <Bar dataKey="total" fill="var(--color-total)" radius={4} />
+                                            <Bar dataKey="total" fill="var(--color-total)" radius={4}>
+                                              <LabelList dataKey="total" position="top" offset={4} className="fill-foreground" fontSize={12} />
+                                            </Bar>
                                         </BarChart>
                                     </ChartContainer>
                                 </CardContent>
@@ -377,3 +379,5 @@ export default function StatsPage() {
     </AppShell>
   );
 }
+
+    
