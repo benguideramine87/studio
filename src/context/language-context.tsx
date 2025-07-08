@@ -205,7 +205,7 @@ const translations: Record<string, Record<Language, string>> = {
     'quality_of_life_rating': { arabic: 'تقييم جودة الحياة', english: 'Quality of Life Rating', french: 'Évaluation de la qualité de vie' },
     'quality_of_life_rating_desc': { arabic: 'يعكس هذا التقييم رضا المواطنين عن جودة الحياة في مدينتهم.', english: 'This rating reflects citizen satisfaction with the quality of life in their city.', french: 'Cette note reflète la satisfaction des citoyens quant à la qualité de vie dans leur ville.' },
     'based_on_citizen_reviews': { arabic: 'بناءً على تقييمات سكان المدينة', english: 'Based on the ratings of the city\'s residents', french: 'Basé sur les évaluations des résidents de la ville' },
-    'number_of_reports': { arabic: 'البلاغات حسب النوع', english: 'Reports by Type', french: 'Signalements par type' },
+    'number_of_reports': { arabic: 'إجمالي عدد البلاغات', english: 'Total Reports', french: 'Total des Signalements' },
     'number_of_reports_desc': { arabic: 'توزيع إجمالي عدد البلاغات حسب النوع في مدينة {0}.', english: 'Total distribution of reports by type in {0}.', french: 'Distribution totale des signalements par type à {0}.' },
 
 

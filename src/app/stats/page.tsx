@@ -252,7 +252,10 @@ export default function StatsPage() {
                         <>
                             <Card>
                                 <CardHeader>
-                                    <CardTitle>{t('number_of_reports')}</CardTitle>
+                                    <CardTitle className="flex items-baseline justify-between gap-2">
+                                        <span>{t('number_of_reports')}</span>
+                                        <span className="text-2xl font-bold">{totalReports}</span>
+                                    </CardTitle>
                                     <CardDescription>{t('number_of_reports_desc', selectedCity)}</CardDescription>
                                 </CardHeader>
                                 <CardContent>
