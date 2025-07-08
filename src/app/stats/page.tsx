@@ -117,15 +117,15 @@ export default function StatsPage() {
         const received = filteredPosts.filter(p => p.problemType === type && p.problemStatus === 'received').length;
         const pending = total - solved - received;
         return { type, total, solved, received, pending };
-    });
+    }).filter(item => item.total > 0); // Ensure all types are included
   }, [filteredPosts]);
 
   const barChartData = useMemo(() => {
-    return problemTypeStats.map(item => ({
-      type: t(item.type),
-      total: item.total,
+    return problemTypes.map(type => ({
+      type: t(type),
+      total: filteredPosts.filter(p => p.problemType === type).length,
     }));
-  }, [problemTypeStats, t]);
+  }, [filteredPosts, t, problemTypes]);
 
   barChartConfig.total.label = t('table_total');
 
@@ -347,21 +347,21 @@ export default function StatsPage() {
                                     <Table>
                                         <TableHeader>
                                             <TableRow>
-                                                <TableHead>{t('table_type')}</TableHead>
-                                                <TableHead className="text-center">{t('table_total')}</TableHead>
-                                                <TableHead className="text-center">{t('table_pending')}</TableHead>
-                                                <TableHead className="text-center">{t('table_received')}</TableHead>
-                                                <TableHead className="text-center">{t('table_solved')}</TableHead>
+                                                <TableHead className="px-2">{t('table_type')}</TableHead>
+                                                <TableHead className="text-center px-2">{t('table_total')}</TableHead>
+                                                <TableHead className="text-center px-2">{t('table_pending')}</TableHead>
+                                                <TableHead className="text-center px-2">{t('table_received')}</TableHead>
+                                                <TableHead className="text-center px-2">{t('table_solved')}</TableHead>
                                             </TableRow>
                                         </TableHeader>
                                         <TableBody>
                                             {problemTypeStats.map((item) => (
                                                 <TableRow key={item.type}>
-                                                    <TableCell className="font-medium">{t(item.type)}</TableCell>
-                                                    <TableCell className="text-center font-semibold">{item.total}</TableCell>
-                                                    <TableCell className="text-center font-semibold text-gray-500">{item.pending}</TableCell>
-                                                    <TableCell className="text-center font-semibold text-orange-500">{item.received}</TableCell>
-                                                    <TableCell className="text-center font-semibold text-green-600">{item.solved}</TableCell>
+                                                    <TableCell className="p-2 font-medium">{t(item.type)}</TableCell>
+                                                    <TableCell className="p-2 text-center font-semibold">{item.total}</TableCell>
+                                                    <TableCell className="p-2 text-center font-semibold text-gray-500">{item.pending}</TableCell>
+                                                    <TableCell className="p-2 text-center font-semibold text-orange-500">{item.received}</TableCell>
+                                                    <TableCell className="p-2 text-center font-semibold text-green-600">{item.solved}</TableCell>
                                                 </TableRow>
                                             ))}
                                         </TableBody>
