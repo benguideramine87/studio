@@ -26,7 +26,7 @@ export default function HomePage() {
   const { user: currentUser } = useAuth();
   const [allPosts] = useState<Post[]>(mockPosts);
   const [cityPosts] = useState<Post[]>(mockPosts.filter(p => p.location?.includes('الرياض')));
-  const [activeTab, setActiveTab] = useState("all");
+  const [activeTab, setActiveTab] = useState("my-city");
 
   const [isNavbarVisible, setIsNavbarVisible] = useState(true);
   const lastScrollY = useRef(0);
@@ -84,12 +84,12 @@ export default function HomePage() {
     const isLeftSwipe = xDistance > minSwipeDistance;
     const isRightSwipe = xDistance < -minSwipeDistance;
 
-    if (activeTab === 'all' && isLeftSwipe) {
-      setActiveTab('my-city');
+    if (activeTab === 'my-city' && isLeftSwipe) {
+      setActiveTab('all');
     }
 
-    if (activeTab === 'my-city' && isRightSwipe) {
-      setActiveTab('all');
+    if (activeTab === 'all' && isRightSwipe) {
+      setActiveTab('my-city');
     }
     
     touchStartX.current = 0;
@@ -111,8 +111,8 @@ export default function HomePage() {
               "sticky z-[9] grid w-full grid-cols-2 rounded-none border-b bg-card/80 backdrop-blur-sm transition-all duration-300 ease-in-out lg:top-0",
               isNavbarVisible ? "top-14" : "-top-10"
             )}>
-            <TabsTrigger value="all" className={activeTabTriggerStyle}>{t('all')}</TabsTrigger>
             <TabsTrigger value="my-city" className={activeTabTriggerStyle}>{t('my_city')}</TabsTrigger>
+            <TabsTrigger value="all" className={activeTabTriggerStyle}>{t('all')}</TabsTrigger>
           </TabsList>
           <TabsContent value="all">
             <PostFeed posts={allPosts} currentUser={currentUser} />
