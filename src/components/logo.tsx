@@ -6,31 +6,21 @@ import { cn } from "@/lib/utils";
 export function Logo({ className, ...props }: React.SVGProps<SVGSVGElement>) {
   return (
     <svg
-      viewBox="0 0 150 110"
+      viewBox="0 0 150 40"
       xmlns="http://www.w3.org/2000/svg"
       className={cn("text-black dark:text-white", className)}
       {...props}
     >
-        <text
-            x="0"
-            y="28"
-            fontFamily="Impact, Haettenschweiler, 'Arial Narrow Bold', sans-serif"
-            fontSize="28"
-            fontWeight="bold"
-            fill="currentColor"
-        >
-            MY
-        </text>
-        <text
-            x="0"
-            y="105"
-            fontFamily="Impact, Haettenschweiler, 'Arial Narrow Bold', sans-serif"
-            fontSize="72"
-            fontWeight="bold"
-            fill="currentColor"
-        >
-            CITY
-        </text>
+      <text
+        x="0"
+        y="32"
+        fontFamily="Impact, Haettenschweiler, 'Arial Narrow Bold', sans-serif"
+        fontSize="32"
+        fontWeight="bold"
+        fill="currentColor"
+      >
+        MY CITY
+      </text>
     </svg>
   );
 }
