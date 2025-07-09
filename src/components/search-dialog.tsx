@@ -1,3 +1,4 @@
+
 "use client"
 
 import * as React from "react"
@@ -84,10 +85,11 @@ export default function SearchDialog({ children, open, onOpenChange }: SearchDia
                       <SelectValue placeholder={t('time_range')} />
                   </SelectTrigger>
                   <SelectContent>
-                      <SelectItem value="3">{t('last_3_months')}</SelectItem>
-                      <SelectItem value="6">{t('last_6_months')}</SelectItem>
-                      <SelectItem value="9">{t('last_9_months')}</SelectItem>
-                      <SelectItem value="12">{t('last_year')}</SelectItem>
+                      <SelectItem value="day">{t('last_24_hours')}</SelectItem>
+                      <SelectItem value="week">{t('last_week')}</SelectItem>
+                      <SelectItem value="month">{t('last_month')}</SelectItem>
+                      <SelectItem value="3months">{t('last_3_months')}</SelectItem>
+                      <SelectItem value="all">{t('all_time')}</SelectItem>
                   </SelectContent>
               </Select>
             </div>

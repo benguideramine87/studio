@@ -14,7 +14,7 @@ import { Avatar, AvatarImage, AvatarFallback } from "@/components/ui/avatar";
 import { useAuth } from "@/context/auth-context";
 import { Input } from "@/components/ui/input";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
-import { subMonths } from "date-fns";
+import { subDays, subMonths } from "date-fns";
 
 
 function getPinColor(post: Post): string {
@@ -79,8 +79,26 @@ export default function MapPage() {
 
     const posts = useMemo(() => {
         const now = new Date();
-        const monthsToSubtract = parseInt(timeRange, 10);
-        const cutoffDate = timeRange === "all" || isNaN(monthsToSubtract) ? null : subMonths(now, monthsToSubtract);
+        let cutoffDate: Date | null = null;
+
+        switch(timeRange) {
+            case 'day':
+                cutoffDate = subDays(now, 1);
+                break;
+            case 'week':
+                cutoffDate = subDays(now, 7);
+                break;
+            case 'month':
+                cutoffDate = subMonths(now, 1);
+                break;
+            case '3months':
+                cutoffDate = subMonths(now, 3);
+                break;
+            case 'all':
+            default:
+                cutoffDate = null;
+                break;
+        }
 
         return mockPosts.filter(p => {
             const cityMatch = p.coordinates && p.location?.includes(selectedCity);
@@ -128,10 +146,11 @@ export default function MapPage() {
                                 <SelectValue placeholder={t('time_range')} />
                             </SelectTrigger>
                             <SelectContent>
+                                <SelectItem value="day">{t('last_24_hours')}</SelectItem>
+                                <SelectItem value="week">{t('last_week')}</SelectItem>
+                                <SelectItem value="month">{t('last_month')}</SelectItem>
+                                <SelectItem value="3months">{t('last_3_months')}</SelectItem>
                                 <SelectItem value="all">{t('all_time')}</SelectItem>
-                                <SelectItem value="3">{t('last_3_months')}</SelectItem>
-                                <SelectItem value="6">{t('last_6_months')}</SelectItem>
-                                <SelectItem value="12">{t('last_year')}</SelectItem>
                             </SelectContent>
                         </Select>
                     </div>

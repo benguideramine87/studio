@@ -16,7 +16,7 @@ import {
   ChartTooltipContent,
   type ChartConfig,
 } from "@/components/ui/chart"
-import { subMonths } from "date-fns";
+import { subDays, subMonths } from "date-fns";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import { Input } from "@/components/ui/input";
 import { useAuth } from "@/context/auth-context";
@@ -50,7 +50,7 @@ const barChartConfig = {
 export default function StatsPage() {
   const { t } = useLanguage();
   const { user } = useAuth();
-  const [timeRange, setTimeRange] = useState("12"); // Default to last 12 months
+  const [timeRange, setTimeRange] = useState("all");
   const [selectedCountry, setSelectedCountry] = useState<string | undefined>(user ? "SA" : undefined);
   const [citySearch, setCitySearch] = useState("");
   const [selectedCity, setSelectedCity] = useState(user?.city || "الرياض");
@@ -64,8 +64,26 @@ export default function StatsPage() {
   
   const filteredPosts = useMemo(() => {
     const now = new Date();
-    const monthsToSubtract = parseInt(timeRange, 10);
-    const cutoffDate = isNaN(monthsToSubtract) ? null : subMonths(now, monthsToSubtract);
+    let cutoffDate: Date | null = null;
+
+    switch(timeRange) {
+        case 'day':
+            cutoffDate = subDays(now, 1);
+            break;
+        case 'week':
+            cutoffDate = subDays(now, 7);
+            break;
+        case 'month':
+            cutoffDate = subMonths(now, 1);
+            break;
+        case '3months':
+            cutoffDate = subMonths(now, 3);
+            break;
+        case 'all':
+        default:
+            cutoffDate = null;
+            break;
+    }
     
     return mockPosts.filter(post => {
       const cityMatch = post.location?.includes(selectedCity);
@@ -170,10 +188,11 @@ export default function StatsPage() {
                                     <SelectValue placeholder={t('time_range')} />
                                 </SelectTrigger>
                                 <SelectContent>
-                                    <SelectItem value="3">{t('last_3_months')}</SelectItem>
-                                    <SelectItem value="6">{t('last_6_months')}</SelectItem>
-                                    <SelectItem value="9">{t('last_9_months')}</SelectItem>
-                                    <SelectItem value="12">{t('last_year')}</SelectItem>
+                                    <SelectItem value="day">{t('last_24_hours')}</SelectItem>
+                                    <SelectItem value="week">{t('last_week')}</SelectItem>
+                                    <SelectItem value="month">{t('last_month')}</SelectItem>
+                                    <SelectItem value="3months">{t('last_3_months')}</SelectItem>
+                                    <SelectItem value="all">{t('all_time')}</SelectItem>
                                 </SelectContent>
                             </Select>
                         </div>
