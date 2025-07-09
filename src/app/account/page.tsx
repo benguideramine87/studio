@@ -3,7 +3,7 @@
 
 import { useState, useEffect } from 'react';
 import Image from "next/image";
-import { CheckCircle, Edit, MapPin, Calendar, Gem } from "lucide-react";
+import { CheckCircle, Edit, MapPin, Calendar, Gem, Building2 } from "lucide-react";
 import AppShell from "@/components/app-shell";
 import { Button } from "@/components/ui/button";
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
@@ -15,21 +15,12 @@ import { useLanguage } from '@/context/language-context';
 import { useAuth } from '@/context/auth-context';
 import LoginPrompt from '@/components/login-prompt';
 import StarRating from '@/components/star-rating';
+import { Badge } from '@/components/ui/badge';
 
 export default function AccountPage() {
   const { t } = useLanguage();
   const { user } = useAuth();
   const [userPosts] = useState(user ? mockPosts.filter(p => p.user.id === user.id) : []);
-  // Use local state for the city rating to make it interactive without a full backend.
-  const [cityRating, setCityRating] = useState(user?.cityRating || 3.5);
-
-  useEffect(() => {
-    // Sync state if user object changes (e.g. on re-login)
-    if (user?.cityRating) {
-        setCityRating(user.cityRating);
-    }
-  }, [user?.cityRating]);
-
 
   if (!user) {
     return (
@@ -85,7 +76,7 @@ export default function AccountPage() {
           <div className="mt-4 flex flex-wrap gap-x-4 gap-y-2 text-muted-foreground">
             <div className="flex items-center gap-1">
               <MapPin className="h-4 w-4" />
-              <span>{t('location_riyadh')}</span>
+              <span>{user.country || t('location_riyadh')}</span>
             </div>
             <div className="flex items-center gap-1">
               <Calendar className="h-4 w-4" />
@@ -99,16 +90,25 @@ export default function AccountPage() {
           
           <Card className="mt-6">
             <CardHeader>
-                <CardTitle>{t('your_city_rating_title', user.city || '')}</CardTitle>
-                <CardDescription>{t('your_city_rating_desc')}</CardDescription>
+                <CardTitle className='flex items-center justify-between'>
+                  <div className='flex items-center gap-2'>
+                    <Building2 className='h-6 w-6'/>
+                    {t('my_cities')}
+                  </div>
+                  <Button variant="secondary" size="sm">{t('manage_cities')}</Button>
+                </CardTitle>
+                <CardDescription>{t('my_cities_desc')}</CardDescription>
             </CardHeader>
             <CardContent>
-                <StarRating 
-                    rating={cityRating}
-                    onRatingChange={setCityRating}
-                    size="lg"
-                    className="justify-center sm:justify-start"
-                />
+                <div className='flex flex-wrap gap-2'>
+                  {user.cities && user.cities.length > 0 ? (
+                    user.cities.map(city => (
+                      <Badge key={city} variant="outline" className='text-base'>{city}</Badge>
+                    ))
+                  ) : (
+                    <p className='text-sm text-muted-foreground'>{t('no_cities_followed')}</p>
+                  )}
+                </div>
             </CardContent>
           </Card>
 

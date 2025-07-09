@@ -58,6 +58,10 @@ const translations: Record<string, Record<Language, string>> = {
     'rating_from_reviews': { arabic: '{0} من {1} تقييم', english: '{0} from {1} reviews', french: '{0} sur {1} avis' },
     'your_city_rating_title': { arabic: 'تقييمك لمدينة {0}', english: 'Your Rating for {0}', french: 'Votre évaluation pour {0}' },
     'your_city_rating_desc': { arabic: 'يساهم تقييمك في التصنيف العام للمدينة.', english: 'Your rating contributes to the city\'s overall ranking.', french: 'Votre évaluation contribue au classement général de la ville.' },
+    'my_cities': { arabic: 'مدني', english: 'My Cities', french: 'Mes Villes' },
+    'my_cities_desc': { arabic: 'إدارة قائمة المدن التي تهتم بها.', english: 'Manage the list of cities you are interested in.', french: 'Gérez la liste des villes qui vous intéressent.' },
+    'manage_cities': { arabic: 'إدارة', english: 'Manage', french: 'Gérer' },
+    'no_cities_followed': { arabic: 'أنت لا تتابع أي مدينة حالياً.', english: 'You are not currently following any cities.', french: 'Vous ne suivez actuellement aucune ville.' },
 
     // Auth Page
     'login': { arabic: 'تسجيل الدخول', english: 'Login', french: 'Connexion' },
@@ -195,7 +199,7 @@ const translations: Record<string, Record<Language, string>> = {
     'table_solved': { arabic: 'تم حلها', english: 'Solved', french: 'Résolus' },
     'table_pending': { arabic: 'قيد الانتظार', english: 'Pending', french: 'En attente' },
     'reports_overview': { arabic: 'نظرة عامة عن حالة البلاغات', english: 'Overview of report statuses', french: 'Aperçu de l\'état des signalements' },
-    'reports_overview_desc': { arabic: 'توزيع البلاغات التي تم حلها والتي قيد الانتظار.', english: 'Distribution of solved and pending reports.', french: 'Distribution des signalements résolus et en attente.' },
+    'reports_overview_desc': { arabic: 'توزيع البلاغات التي تم حلها والتي قيد الانتظar.', english: 'Distribution of solved and pending reports.', french: 'Distribution des signalements résolus et en attente.' },
     'time_range': { arabic: 'النطاق الزمني', english: 'Time Range', french: 'Période' },
     'last_24_hours': { arabic: 'آخر 24 ساعة', english: 'Last 24 Hours', french: 'Dernières 24h' },
     'last_week': { arabic: 'آخر أسبوع', english: 'Last Week', french: 'Dernière semaine' },

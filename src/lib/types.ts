@@ -10,6 +10,7 @@ export type User = {
   isAdmin?: boolean;
   birthDate?: Date;
   country?: string;
+  cities?: string[]; // Changed from city: string
   governorate?: string;
   delegation?: string;
   sector?: string;
@@ -17,7 +18,7 @@ export type User = {
   education?: string;
   rating?: number;
   reviewCount?: number;
-  cityRating?: number;
+  cityRating?: number; // This might be deprecated or re-thought
 };
 
 export type Post = {

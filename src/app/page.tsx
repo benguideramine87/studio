@@ -1,7 +1,7 @@
 
 "use client";
 
-import { useState, useRef, useEffect } from "react";
+import { useState, useRef, useEffect, useMemo } from "react";
 import AppShell from "@/components/app-shell";
 import PostCard from "@/components/post-card";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
@@ -25,7 +25,16 @@ export default function HomePage() {
   const { t } = useLanguage();
   const { user: currentUser } = useAuth();
   const [allPosts] = useState<Post[]>(mockPosts);
-  const [cityPosts] = useState<Post[]>(mockPosts.filter(p => p.location?.includes('الرياض')));
+  
+  const cityPosts = useMemo(() => {
+    if (!currentUser?.cities || currentUser.cities.length === 0) {
+      return [];
+    }
+    return mockPosts.filter(p => 
+      currentUser.cities?.some(city => p.location?.includes(city))
+    );
+  }, [currentUser?.cities]);
+
   const [activeTab, setActiveTab] = useState("my-city");
 
   const [isNavbarVisible, setIsNavbarVisible] = useState(true);
@@ -114,11 +123,11 @@ export default function HomePage() {
             <TabsTrigger value="my-city" className={activeTabTriggerStyle}>{t('my_city')}</TabsTrigger>
             <TabsTrigger value="all" className={activeTabTriggerStyle}>{t('all')}</TabsTrigger>
           </TabsList>
-          <TabsContent value="all">
-            <PostFeed posts={allPosts} currentUser={currentUser} />
-          </TabsContent>
           <TabsContent value="my-city">
             <PostFeed posts={cityPosts} currentUser={currentUser} />
+          </TabsContent>
+          <TabsContent value="all">
+            <PostFeed posts={allPosts} currentUser={currentUser} />
           </TabsContent>
         </Tabs>
       </main>
