@@ -136,6 +136,13 @@ const translations: Record<string, Record<Language, string>> = {
     'post_published': { arabic: 'تم نشر المنشور بنجاح!', english: 'Post published successfully!', french: 'Publication réussie !' },
     'post_failed_title': { arabic: 'فشل نشر المنشور', english: 'Failed to publish post', french: 'Échec de la publication' },
     'post_failed_desc': { arabic: 'حدث خطأ أثناء تحليل أو نشر البلاغ. يرجى المحاولة مرة أخرى.', english: 'An error occurred while analyzing or posting. Please try again.', french: 'Une erreur est survenue lors de l\'analyse ou de la publication. Veuillez réessayer.' },
+    'use_my_location': { arabic: 'استخدام موقعي الحالي', english: 'Use my current location', french: 'Utiliser ma position actuelle' },
+    'coordinates_lat_lon': { arabic: 'الإحداثيات: {0} عرض, {1} طول', english: 'Coords: {0} lat, {1} lon', french: 'Coords : {0} lat, {1} lon' },
+    'gps_not_supported': { arabic: 'متصفحك لا يدعم خدمة تحديد المواقع.', english: 'Your browser does not support Geolocation.', french: 'Votre navigateur ne prend pas en charge la géolocalisation.' },
+    'gps_error_title': { arabic: 'خطأ في تحديد الموقع', english: 'Location Error', french: 'Erreur de localisation' },
+    'gps_error_default': { arabic: 'لم نتمكن من تحديد موقعك الحالي.', english: 'Could not determine your current location.', french: 'Impossible de déterminer votre position actuelle.' },
+    'gps_permission_denied': { arabic: 'لقد رفضت الإذن بالوصول إلى موقعك. يرجى تمكينه من إعدادات المتصفح.', english: 'You denied permission to access your location. Please enable it in browser settings.', french: 'Vous avez refusé l\'autorisation d\'accéder à votre position. Veuillez l\'activer dans les paramètres du navigateur.' },
+    'gps_success': { arabic: 'تم تحديد الموقع بنجاح!', english: 'Location fetched successfully!', french: 'Position récupérée avec succès !' },
 
     // Notifications Page
     'no_new_notifications': { arabic: 'لا توجد إشعارات جديدة.', english: 'No new notifications.', french: 'Aucune nouvelle notification.' },
@@ -312,3 +319,5 @@ export const useLanguage = () => {
   }
   return context;
 };
+
+    

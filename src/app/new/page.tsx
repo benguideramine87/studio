@@ -24,6 +24,12 @@ import { useToast } from "@/hooks/use-toast";
 import { analyzeReport } from "@/ai/flows/analyze-report-flow";
 import type { AnalyzeReportOutput } from "@/ai/flows/analyze-report-flow";
 import { tunisiaDivisions } from "@/lib/tunisia-divisions";
+import { Tooltip, TooltipContent, TooltipProvider, TooltipTrigger } from "@/components/ui/tooltip";
+
+type GeolocationCoords = {
+  latitude: number;
+  longitude: number;
+};
 
 export default function NewPostPage() {
   const { t } = useLanguage();
@@ -34,9 +40,9 @@ export default function NewPostPage() {
   const [isLoading, setIsLoading] = useState(false);
   const [imagePreview, setImagePreview] = useState<string | null>(null);
   const fileInputRef = useRef<HTMLInputElement>(null);
-
-  const [selectedGovernorate, setSelectedGovernorate] = useState<string | undefined>();
-  const [selectedDelegation, setSelectedDelegation] = useState<string | undefined>();
+  
+  const [isFetchingLocation, setIsFetchingLocation] = useState(false);
+  const [coordinates, setCoordinates] = useState<GeolocationCoords | null>(null);
 
   const postSchema = z.object({
     content: z.string().min(10, { message: t('content_min_length', 10)}),
@@ -81,6 +87,46 @@ export default function NewPostPage() {
       reader.readAsDataURL(file);
     }
   };
+  
+  const handleLocationClick = () => {
+    if (!navigator.geolocation) {
+      toast({
+        variant: "destructive",
+        title: t('gps_not_supported'),
+      });
+      return;
+    }
+
+    setIsFetchingLocation(true);
+    navigator.geolocation.getCurrentPosition(
+      (position) => {
+        const { latitude, longitude } = position.coords;
+        setCoordinates({ latitude, longitude });
+        
+        // In a real app, you would use a reverse geocoding service here.
+        // For this prototype, we'll just simulate by pre-filling the form.
+        form.setValue("governorate", "Tunis");
+        form.setValue("delegation", "La Medina");
+        form.setValue("sector", "La Medina");
+
+        toast({ title: t('gps_success') });
+        setIsFetchingLocation(false);
+      },
+      (error) => {
+        let errorMsg = t('gps_error_default');
+        if (error.code === error.PERMISSION_DENIED) {
+          errorMsg = t('gps_permission_denied');
+        }
+        toast({
+          variant: "destructive",
+          title: t('gps_error_title'),
+          description: errorMsg,
+        });
+        setIsFetchingLocation(false);
+      }
+    );
+  };
+
 
   async function onSubmit(values: z.infer<typeof postSchema>) {
     setIsLoading(true);
@@ -108,6 +154,7 @@ export default function NewPostPage() {
       const finalPostData = {
           ...values,
           location: locationString,
+          coordinates,
           analysis: analysisResult,
       };
 
@@ -269,7 +316,27 @@ export default function NewPostPage() {
                   />
                 )}
                 
-                <div className="space-y-4">
+                <div className="space-y-2">
+                    <div className="flex items-center justify-between">
+                         <h3 className="text-lg font-medium">{t('location_field')}</h3>
+                         <TooltipProvider>
+                            <Tooltip>
+                                <TooltipTrigger asChild>
+                                     <Button type="button" variant="ghost" size="icon" onClick={handleLocationClick} disabled={isFetchingLocation}>
+                                        {isFetchingLocation ? <Loader2 className="h-5 w-5 animate-spin" /> : <MapPin className="h-5 w-5 text-primary" />}
+                                    </Button>
+                                </TooltipTrigger>
+                                <TooltipContent>
+                                    <p>{t('use_my_location')}</p>
+                                </TooltipContent>
+                            </Tooltip>
+                        </TooltipProvider>
+                    </div>
+                    {coordinates && (
+                        <p className="text-sm text-muted-foreground">
+                            {t('coordinates_lat_lon', coordinates.latitude.toFixed(4), coordinates.longitude.toFixed(4))}
+                        </p>
+                    )}
                     <FormField
                       control={form.control}
                       name="governorate"
@@ -280,7 +347,7 @@ export default function NewPostPage() {
                               field.onChange(value);
                               form.resetField('delegation');
                               form.resetField('sector');
-                          }} defaultValue={field.value}>
+                          }} value={field.value}>
                             <FormControl>
                               <SelectTrigger>
                                 <SelectValue placeholder={t('select_governorate')} />
@@ -303,7 +370,7 @@ export default function NewPostPage() {
                           <Select onValueChange={(value) => {
                             field.onChange(value);
                             form.resetField('sector');
-                          }} defaultValue={field.value} disabled={!watchedGovernorate}>
+                          }} value={field.value} disabled={!watchedGovernorate}>
                             <FormControl>
                               <SelectTrigger>
                                 <SelectValue placeholder={t('select_delegation')} />
@@ -323,7 +390,7 @@ export default function NewPostPage() {
                       render={({ field }) => (
                         <FormItem>
                           <FormLabel>{t('sector')}</FormLabel>
-                          <Select onValueChange={field.onChange} defaultValue={field.value} disabled={!watchedDelegation}>
+                          <Select onValueChange={field.onChange} value={field.value} disabled={!watchedDelegation}>
                             <FormControl>
                               <SelectTrigger>
                                 <SelectValue placeholder={t('select_sector')} />
@@ -351,3 +418,5 @@ export default function NewPostPage() {
     </AppShell>
   );
 }
+
+    
