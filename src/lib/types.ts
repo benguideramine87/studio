@@ -10,7 +10,9 @@ export type User = {
   isAdmin?: boolean;
   birthDate?: Date;
   country?: string;
-  city?: string;
+  governorate?: string;
+  delegation?: string;
+  sector?: string;
   occupation?: string;
   education?: string;
   rating?: number;
@@ -26,7 +28,10 @@ export type Post = {
   mediaType?: 'image' | 'video';
   type: 'news' | 'problem' | 'notification' | 'ad';
   problemType?: 'infrastructure' | 'health' | 'transportation' | 'administrative' | 'other';
-  location?: string;
+  location?: string; // Will be deprecated but kept for compatibility with old data
+  governorate?: string;
+  delegation?: string;
+  sector?: string;
   problemStatus?: 'pending' | 'received' | 'solved';
   receivedByInfo?: { user: User; at: string };
   solvedByInfo?: { user: User; at:string };

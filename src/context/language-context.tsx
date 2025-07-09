@@ -97,6 +97,16 @@ const translations: Record<string, Record<Language, string>> = {
     'city_required': { arabic: 'المدينة مطلوبة', english: 'City is required', french: 'La ville est requise' },
     'select_date': { arabic: 'اختر تاريخ', english: 'Select a date', french: 'Sélectionnez une date' },
 
+    // Location Hierarchy
+    'governorate': { arabic: 'الولاية', english: 'Governorate', french: 'Gouvernorat' },
+    'delegation': { arabic: 'المعتمدية', english: 'Delegation', french: 'Délégation' },
+    'sector': { arabic: 'العمادة', english: 'Sector', french: 'Imada' },
+    'governorate_required': { arabic: 'الولاية مطلوبة', english: 'Governorate is required', french: 'Le gouvernorat est requis' },
+    'delegation_required': { arabic: 'المعتمدية مطلوبة', english: 'Delegation is required', french: 'La délégation est requise' },
+    'sector_required': { arabic: 'العمادة مطلوبة', english: 'Sector is required', french: 'L\'imada est requise' },
+    'select_governorate': { arabic: 'اختر الولاية', english: 'Select Governorate', french: 'Sélectionner le gouvernorat' },
+    'select_delegation': { arabic: 'اختر المعتمدية', english: 'Select Delegation', french: 'Sélectionner la délégation' },
+    'select_sector': { arabic: 'اختر العمادة', english: 'Select Sector', french: 'Sélectionner l\'imada' },
 
     // New Post Page
     'create_new_post': { arabic: 'إنشاء منشور جديد', english: 'Create New Post', french: 'Créer une nouvelle publication' },
@@ -176,7 +186,7 @@ const translations: Record<string, Record<Language, string>> = {
     'table_total': { arabic: 'الإجمالي', english: 'Total', french: 'Total' },
     'table_received': { arabic: 'تم استلامها', english: 'Received', french: 'Reçus' },
     'table_solved': { arabic: 'تم حلها', english: 'Solved', french: 'Résolus' },
-    'table_pending': { arabic: 'قيد الانتظار', english: 'Pending', french: 'En attente' },
+    'table_pending': { arabic: 'قيد الانتظार', english: 'Pending', french: 'En attente' },
     'reports_overview': { arabic: 'نظرة عامة عن حالة البلاغات', english: 'Overview of report statuses', french: 'Aperçu de l\'état des signalements' },
     'reports_overview_desc': { arabic: 'توزيع البلاغات التي تم حلها والتي قيد الانتظار.', english: 'Distribution of solved and pending reports.', french: 'Distribution des signalements résolus et en attente.' },
     'time_range': { arabic: 'النطاق الزمني', english: 'Time Range', french: 'Période' },

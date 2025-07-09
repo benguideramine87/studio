@@ -15,7 +15,6 @@ import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Form, FormControl, FormField, FormItem, FormLabel, FormMessage } from "@/components/ui/form";
 import { RadioGroup, RadioGroupItem } from "@/components/ui/radio-group";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
-import { Input } from "@/components/ui/input";
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
 import { useLanguage } from "@/context/language-context";
 import { cn } from "@/lib/utils";
@@ -24,6 +23,7 @@ import LoginPrompt from "@/components/login-prompt";
 import { useToast } from "@/hooks/use-toast";
 import { analyzeReport } from "@/ai/flows/analyze-report-flow";
 import type { AnalyzeReportOutput } from "@/ai/flows/analyze-report-flow";
+import { tunisiaDivisions } from "@/lib/tunisia-divisions";
 
 export default function NewPostPage() {
   const { t } = useLanguage();
@@ -35,11 +35,16 @@ export default function NewPostPage() {
   const [imagePreview, setImagePreview] = useState<string | null>(null);
   const fileInputRef = useRef<HTMLInputElement>(null);
 
+  const [selectedGovernorate, setSelectedGovernorate] = useState<string | undefined>();
+  const [selectedDelegation, setSelectedDelegation] = useState<string | undefined>();
+
   const postSchema = z.object({
     content: z.string().min(10, { message: t('content_min_length', 10)}),
     postType: z.enum(["news", "problem", "notification"], { required_error: t('post_type_required') }),
     problemType: z.string().optional(),
-    location: z.string().optional(),
+    governorate: z.string({ required_error: t('governorate_required') }),
+    delegation: z.string({ required_error: t('delegation_required') }),
+    sector: z.string({ required_error: t('sector_required') }),
   }).refine(data => {
       if (data.postType === "problem") {
         return !!data.problemType;
@@ -48,15 +53,6 @@ export default function NewPostPage() {
     }, {
       message: t('problem_type_required_err'),
       path: ["problemType"],
-    })
-    .refine(data => {
-      if (data.postType === "problem") {
-        return !!data.location && data.location.trim().length > 0;
-      }
-      return true;
-    }, {
-      message: t('location_required_err'),
-      path: ["location"],
     });
 
   const form = useForm<z.infer<typeof postSchema>>({
@@ -68,6 +64,12 @@ export default function NewPostPage() {
   });
   
   const watchedPostType = form.watch("postType");
+  const watchedGovernorate = form.watch("governorate");
+  const watchedDelegation = form.watch("delegation");
+
+  const delegations = watchedGovernorate ? tunisiaDivisions.find(g => g.name === watchedGovernorate)?.delegations : [];
+  const sectors = (watchedGovernorate && watchedDelegation && delegations) ? delegations.find(d => d.name === watchedDelegation)?.sectors : [];
+
 
   const handleFileChange = (event: React.ChangeEvent<HTMLInputElement>) => {
     const file = event.target.files?.[0];
@@ -100,9 +102,12 @@ export default function NewPostPage() {
             await form.trigger("problemType");
         }
       }
+      
+      const locationString = `${values.sector}, ${values.delegation}, ${values.governorate}`;
 
       const finalPostData = {
           ...values,
+          location: locationString,
           analysis: analysisResult,
       };
 
@@ -263,28 +268,76 @@ export default function NewPostPage() {
                     )}
                   />
                 )}
-
-                <FormField
-                  control={form.control}
-                  name="location"
-                  render={({ field }) => (
-                    <FormItem>
-                      <FormLabel>
-                        {t('location_field')}
-                        {watchedPostType === 'problem' && (
-                          <span className="text-xs text-muted-foreground mx-1">({t('required')})</span>
-                        )}
-                      </FormLabel>
-                      <FormControl>
-                        <div className="relative">
-                            <MapPin className="absolute right-3 top-1/2 -translate-y-1/2 h-4 w-4 text-muted-foreground" />
-                            <Input placeholder={t('location_example')} className="pr-10" {...field} />
-                        </div>
-                      </FormControl>
-                      <FormMessage />
-                    </FormItem>
-                  )}
-                />
+                
+                <div className="space-y-4">
+                    <FormField
+                      control={form.control}
+                      name="governorate"
+                      render={({ field }) => (
+                        <FormItem>
+                          <FormLabel>{t('governorate')}</FormLabel>
+                          <Select onValueChange={(value) => {
+                              field.onChange(value);
+                              form.resetField('delegation');
+                              form.resetField('sector');
+                          }} defaultValue={field.value}>
+                            <FormControl>
+                              <SelectTrigger>
+                                <SelectValue placeholder={t('select_governorate')} />
+                              </SelectTrigger>
+                            </FormControl>
+                            <SelectContent>
+                              {tunisiaDivisions.map(g => <SelectItem key={g.name} value={g.name}>{g.name}</SelectItem>)}
+                            </SelectContent>
+                          </Select>
+                          <FormMessage />
+                        </FormItem>
+                      )}
+                    />
+                    <FormField
+                      control={form.control}
+                      name="delegation"
+                      render={({ field }) => (
+                        <FormItem>
+                          <FormLabel>{t('delegation')}</FormLabel>
+                          <Select onValueChange={(value) => {
+                            field.onChange(value);
+                            form.resetField('sector');
+                          }} defaultValue={field.value} disabled={!watchedGovernorate}>
+                            <FormControl>
+                              <SelectTrigger>
+                                <SelectValue placeholder={t('select_delegation')} />
+                              </SelectTrigger>
+                            </FormControl>
+                            <SelectContent>
+                              {delegations?.map(d => <SelectItem key={d.name} value={d.name}>{d.name}</SelectItem>)}
+                            </SelectContent>
+                          </Select>
+                          <FormMessage />
+                        </FormItem>
+                      )}
+                    />
+                    <FormField
+                      control={form.control}
+                      name="sector"
+                      render={({ field }) => (
+                        <FormItem>
+                          <FormLabel>{t('sector')}</FormLabel>
+                          <Select onValueChange={field.onChange} defaultValue={field.value} disabled={!watchedDelegation}>
+                            <FormControl>
+                              <SelectTrigger>
+                                <SelectValue placeholder={t('select_sector')} />
+                              </SelectTrigger>
+                            </FormControl>
+                            <SelectContent>
+                              {sectors?.map(s => <SelectItem key={s} value={s}>{s}</SelectItem>)}
+                            </SelectContent>
+                          </Select>
+                          <FormMessage />
+                        </FormItem>
+                      )}
+                    />
+                </div>
 
                 <Button type="submit" className="w-full" disabled={isLoading}>
                     {isLoading && <Loader2 className="mr-2 h-4 w-4 animate-spin" />}

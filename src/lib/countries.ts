@@ -1,5 +1,6 @@
 
 export const countries = [
+  { value: 'TN', labelKey: 'tunisia' },
   { value: 'SA', labelKey: 'saudi_arabia' },
   { value: 'EG', labelKey: 'egypt' },
   { value: 'AE', labelKey: 'uae' },
@@ -11,5 +12,4 @@ export const countries = [
   { value: 'LB', labelKey: 'lebanon' },
   { value: 'MA', labelKey: 'morocco' },
   { value: 'DZ', labelKey: 'algeria' },
-  { value: 'TN', labelKey: 'tunisia' },
 ];

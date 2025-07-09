@@ -21,6 +21,8 @@ import { format, subYears } from "date-fns";
 import { countries } from "@/lib/countries";
 import { cn } from "@/lib/utils";
 import { Logo } from "@/components/logo";
+import { tunisiaDivisions } from "@/lib/tunisia-divisions";
+import { useState } from "react";
 
 function SocialButtons() {
     const { t } = useLanguage();
@@ -117,7 +119,10 @@ function RegisterForm() {
     handle: z.string().min(3, { message: t('handle_min_length', 3) }).regex(/^@?([a-zA-Z0-9_])+$/, { message: t('handle_invalid') }),
     birthDate: z.date({ required_error: t('birthDate_required') }),
     country: z.string({ required_error: t('country_required') }),
-    city: z.string().min(1, { message: t('city_required') }),
+    governorate: z.string().optional(),
+    delegation: z.string().optional(),
+    sector: z.string().optional(),
+    city: z.string().optional(),
     email: z.string().email({ message: t('invalid_email') }),
     password: z.string().min(8, { message: t('password_min_length', 8) }),
     confirmPassword: z.string(),
@@ -130,7 +135,24 @@ function RegisterForm() {
   }, {
     message: t('age_restriction_error'),
     path: ["birthDate"],
+  }).refine(data => {
+      if(data.country === 'TN') {
+        return !!data.governorate && !!data.delegation && !!data.sector;
+      }
+      return true;
+  }, {
+      message: t('location_required_err'),
+      path: ["sector"],
+  }).refine(data => {
+      if(data.country !== 'TN') {
+        return !!data.city && data.city.trim().length > 0;
+      }
+      return true;
+  }, {
+      message: t('city_required'),
+      path: ["city"],
   });
+
 
   const form = useForm<z.infer<typeof registerSchema>>({
     resolver: zodResolver(registerSchema),
@@ -145,6 +167,12 @@ function RegisterForm() {
       confirmPassword: "",
     },
   });
+
+  const watchedCountry = form.watch("country");
+  const watchedGovernorate = form.watch("governorate");
+  const delegations = watchedGovernorate ? tunisiaDivisions.find(g => g.name === watchedGovernorate)?.delegations : [];
+  const watchedDelegation = form.watch("delegation");
+  const sectors = (watchedGovernorate && watchedDelegation && delegations) ? delegations.find(d => d.name === watchedDelegation)?.sectors : [];
 
    function onSubmit(values: z.infer<typeof registerSchema>) {
     console.log(values);
@@ -239,21 +267,54 @@ function RegisterForm() {
             </FormItem>
           )}
         />
-        <div className="grid grid-cols-2 gap-4">
+        
+        <FormField
+          control={form.control}
+          name="country"
+          render={({ field }) => (
+            <FormItem>
+              <FormLabel>{t('country')}</FormLabel>
+              <Select onValueChange={(value) => {
+                field.onChange(value);
+                form.resetField('governorate');
+                form.resetField('delegation');
+                form.resetField('sector');
+                form.resetField('city');
+              }} defaultValue={field.value}>
+                <FormControl>
+                  <SelectTrigger>
+                    <SelectValue placeholder={t('country_placeholder')} />
+                  </SelectTrigger>
+                </FormControl>
+                <SelectContent>
+                    {countries.map(c => <SelectItem key={c.value} value={c.value}>{t(c.labelKey)}</SelectItem>)}
+                </SelectContent>
+              </Select>
+              <FormMessage />
+            </FormItem>
+          )}
+        />
+
+        {watchedCountry === 'TN' ? (
+          <>
             <FormField
               control={form.control}
-              name="country"
+              name="governorate"
               render={({ field }) => (
                 <FormItem>
-                  <FormLabel>{t('country')}</FormLabel>
-                  <Select onValueChange={field.onChange} defaultValue={field.value}>
+                  <FormLabel>{t('governorate')}</FormLabel>
+                  <Select onValueChange={(value) => {
+                      field.onChange(value);
+                      form.resetField('delegation');
+                      form.resetField('sector');
+                  }} defaultValue={field.value}>
                     <FormControl>
                       <SelectTrigger>
-                        <SelectValue placeholder={t('country_placeholder')} />
+                        <SelectValue placeholder={t('select_governorate')} />
                       </SelectTrigger>
                     </FormControl>
                     <SelectContent>
-                        {countries.map(c => <SelectItem key={c.value} value={c.value}>{t(c.labelKey)}</SelectItem>)}
+                      {tunisiaDivisions.map(g => <SelectItem key={g.name} value={g.name}>{g.name}</SelectItem>)}
                     </SelectContent>
                   </Select>
                   <FormMessage />
@@ -262,18 +323,64 @@ function RegisterForm() {
             />
             <FormField
               control={form.control}
-              name="city"
+              name="delegation"
               render={({ field }) => (
                 <FormItem>
-                  <FormLabel>{t('city')}</FormLabel>
-                  <FormControl>
-                    <Input {...field} />
-                  </FormControl>
+                  <FormLabel>{t('delegation')}</FormLabel>
+                  <Select onValueChange={(value) => {
+                    field.onChange(value);
+                    form.resetField('sector');
+                  }} defaultValue={field.value} disabled={!watchedGovernorate}>
+                    <FormControl>
+                      <SelectTrigger>
+                        <SelectValue placeholder={t('select_delegation')} />
+                      </SelectTrigger>
+                    </FormControl>
+                    <SelectContent>
+                      {delegations?.map(d => <SelectItem key={d.name} value={d.name}>{d.name}</SelectItem>)}
+                    </SelectContent>
+                  </Select>
                   <FormMessage />
                 </FormItem>
               )}
             />
-        </div>
+            <FormField
+              control={form.control}
+              name="sector"
+              render={({ field }) => (
+                <FormItem>
+                  <FormLabel>{t('sector')}</FormLabel>
+                  <Select onValueChange={field.onChange} defaultValue={field.value} disabled={!watchedDelegation}>
+                    <FormControl>
+                      <SelectTrigger>
+                        <SelectValue placeholder={t('select_sector')} />
+                      </SelectTrigger>
+                    </FormControl>
+                    <SelectContent>
+                      {sectors?.map(s => <SelectItem key={s} value={s}>{s}</SelectItem>)}
+                    </SelectContent>
+                  </Select>
+                  <FormMessage />
+                </FormItem>
+              )}
+            />
+          </>
+        ) : (
+          <FormField
+            control={form.control}
+            name="city"
+            render={({ field }) => (
+              <FormItem>
+                <FormLabel>{t('city')}</FormLabel>
+                <FormControl>
+                  <Input {...field} disabled={!watchedCountry}/>
+                </FormControl>
+                <FormMessage />
+              </FormItem>
+            )}
+          />
+        )}
+        
         <FormField
           control={form.control}
           name="email"
