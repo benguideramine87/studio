@@ -35,7 +35,7 @@ export default function HomePage() {
     );
   }, [currentUser?.cities]);
 
-  const [activeTab, setActiveTab] = useState("my-city");
+  const [activeTab, setActiveTab] = useState("all");
 
   const [isNavbarVisible, setIsNavbarVisible] = useState(true);
   const lastScrollY = useRef(0);
