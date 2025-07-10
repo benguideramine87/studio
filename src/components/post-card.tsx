@@ -53,6 +53,8 @@ export default function PostCard({ post, currentUser }: PostCardProps) {
   const [solvedBy, setSolvedBy] = useState(post.solvedByInfo);
   const [likes, setLikes] = useState(post.stats.likes);
   const [isLiked, setIsLiked] = useState(false);
+  const [dislikes, setDislikes] = useState(post.stats.redCards);
+  const [isDisliked, setIsDisliked] = useState(false);
   
   const [timeAgo, setTimeAgo] = useState("");
   const [fullDate, setFullDate] = useState("");
@@ -113,11 +115,30 @@ export default function PostCard({ post, currentUser }: PostCardProps) {
 
   const handleLikeClick = () => {
     if (navigator.vibrate) {
-        navigator.vibrate(100);
+        navigator.vibrate(50);
     }
     const newLikedState = !isLiked;
     setIsLiked(newLikedState);
     setLikes(newLikedState ? likes + 1 : likes - 1);
+
+    if (newLikedState && isDisliked) {
+      setIsDisliked(false);
+      setDislikes(dislikes - 1);
+    }
+  };
+
+  const handleDislikeClick = () => {
+    if (navigator.vibrate) {
+        navigator.vibrate(50);
+    }
+    const newDislikedState = !isDisliked;
+    setIsDisliked(newDislikedState);
+    setDislikes(newDislikedState ? dislikes + 1 : dislikes - 1);
+
+    if (newDislikedState && isLiked) {
+      setIsLiked(false);
+      setLikes(likes - 1);
+    }
   };
   
   const handleAuthAction = (action: () => void) => {
@@ -292,9 +313,9 @@ export default function PostCard({ post, currentUser }: PostCardProps) {
                       <ThumbsUp className={cn("h-5 w-5", isLiked ? "text-primary fill-primary" : "")} />
                       <span className="text-muted-foreground">{likes}</span>
                   </Button>
-                  <Button variant="ghost" size="sm" className="gap-1 px-2">
-                      <ThumbsDown className="h-5 w-5" />
-                      <span className="text-muted-foreground">{post.stats.redCards}</span>
+                  <Button variant="ghost" size="sm" className="gap-1 px-2" onClick={handleDislikeClick}>
+                      <ThumbsDown className={cn("h-5 w-5", isDisliked ? "text-destructive fill-destructive" : "")} />
+                      <span className="text-muted-foreground">{dislikes}</span>
                   </Button>
               </div>
             
