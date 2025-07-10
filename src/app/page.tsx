@@ -93,12 +93,12 @@ export default function HomePage() {
     const isLeftSwipe = xDistance > minSwipeDistance;
     const isRightSwipe = xDistance < -minSwipeDistance;
 
-    if (activeTab === 'my-city' && isLeftSwipe) {
-      setActiveTab('all');
+    if (activeTab === 'all' && isLeftSwipe) {
+      setActiveTab('my-city');
     }
 
-    if (activeTab === 'all' && isRightSwipe) {
-      setActiveTab('my-city');
+    if (activeTab === 'my-city' && isRightSwipe) {
+      setActiveTab('all');
     }
     
     touchStartX.current = 0;
@@ -120,8 +120,8 @@ export default function HomePage() {
               "sticky z-[9] grid w-full grid-cols-2 rounded-none border-b bg-card/80 backdrop-blur-sm transition-all duration-300 ease-in-out lg:top-0",
               isNavbarVisible ? "top-14" : "-top-10"
             )}>
-            <TabsTrigger value="my-city" className={activeTabTriggerStyle}>{t('my_city')}</TabsTrigger>
             <TabsTrigger value="all" className={activeTabTriggerStyle}>{t('all')}</TabsTrigger>
+            <TabsTrigger value="my-city" className={activeTabTriggerStyle}>{t('my_city')}</TabsTrigger>
           </TabsList>
           <TabsContent value="my-city">
             <PostFeed posts={cityPosts} currentUser={currentUser} />
