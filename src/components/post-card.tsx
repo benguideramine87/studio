@@ -1,8 +1,9 @@
+
 "use client";
 
 import Image from "next/image";
 import { useState, useRef, useEffect } from "react";
-import { MessageCircle, MoreVertical, CheckCircle2, ThumbsUp, Share2, Flag, UserMinus, UserPlus, MapPin, Bookmark } from "lucide-react";
+import { MessageCircle, MoreVertical, CheckCircle2, ThumbsUp, Share2, Flag, UserMinus, UserPlus, MapPin, Bookmark, ThumbsDown } from "lucide-react";
 import type { Post, User } from "@/lib/types";
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
 import { Button } from "@/components/ui/button";
@@ -26,18 +27,6 @@ interface PostCardProps {
   currentUser: User | null;
 }
 
-const YellowCardIcon = ({ className }: { className?: string }) => (
-    <svg aria-hidden="true" width="14" height="20" viewBox="0 0 14 20" className={cn("h-5 w-auto rotate-[12deg]", className)} xmlns="http://www.w3.org/2000/svg">
-        <path d="M2 0 C 0.895431 0 0 0.895431 0 2 V 18 C 0 19.1046 0.895431 20 2 20 H 12 C 13.1046 20 14 19.1046 14 18 V 2 C 14 0.895431 13.1046 0 12 0 H 2 Z" fill="currentColor"/>
-    </svg>
-);
-
-const RedCardIcon = ({ className }: { className?: string }) => (
-    <svg aria-hidden="true" width="14" height="20" viewBox="0 0 14 20" className={cn("h-5 w-auto rotate-[12deg]", className)} xmlns="http://www.w3.org/2000/svg">
-         <path d="M2 0 C 0.895431 0 0 0.895431 0 2 V 18 C 0 19.1046 0.895431 20 2 20 H 12 C 13.1046 20 14 19.1046 14 18 V 2 C 14 0.895431 13.1046 0 12 0 H 2 Z" fill="currentColor"/>
-    </svg>
-);
-
 function StatusUpdate({ user, timestamp, label }: { user: User; timestamp: string; label: string }) {
   const fullName = `${user.firstName} ${user.lastName}`;
   return (
@@ -58,7 +47,6 @@ function StatusUpdate({ user, timestamp, label }: { user: User; timestamp: strin
 export default function PostCard({ post, currentUser }: PostCardProps) {
   const { t, language } = useLanguage();
   const { toast } = useToast();
-  const [animatingIcon, setAnimatingIcon] = useState<'yellow' | 'red' | null>(null);
   
   const [problemStatus, setProblemStatus] = useState(post.problemStatus);
   const [receivedBy, setReceivedBy] = useState(post.receivedByInfo);
@@ -122,22 +110,6 @@ export default function PostCard({ post, currentUser }: PostCardProps) {
   }, [post.createdAt, language, t]);
 
   const postUserFullName = `${post.user.firstName} ${post.user.lastName}`;
-
-
-  const handleCardAnimation = (iconType: 'yellow' | 'red') => {
-    if (animatingIcon) return;
-
-    if (navigator.vibrate) {
-      navigator.vibrate(100);
-    }
-
-    setAnimatingIcon(iconType);
-
-    const animationDuration = 800;
-    setTimeout(() => {
-      setAnimatingIcon(null);
-    }, animationDuration);
-  };
 
   const handleLikeClick = () => {
     if (navigator.vibrate) {
@@ -317,15 +289,11 @@ export default function PostCard({ post, currentUser }: PostCardProps) {
           <div className="flex flex-nowrap items-center justify-between text-muted-foreground">
               <div className="flex items-center">
                   <Button variant="ghost" size="sm" className="gap-1 px-2" onClick={handleLikeClick}>
-                      <ThumbsUp className={cn("h-5 w-5", isLiked ? "text-primary fill-primary" : "text-primary")} />
+                      <ThumbsUp className={cn("h-5 w-5", isLiked ? "text-primary fill-primary" : "")} />
                       <span className="text-muted-foreground">{likes}</span>
                   </Button>
-                  <Button variant="ghost" size="sm" className="gap-1 px-2 text-yellow-400 hover:text-yellow-500" onClick={() => handleCardAnimation('yellow')}>
-                      <YellowCardIcon />
-                      <span className="text-muted-foreground">{post.stats.yellowCards}</span>
-                  </Button>
-                  <Button variant="ghost" size="sm" className="gap-1 px-2 text-red-500 hover:text-red-600" onClick={() => handleCardAnimation('red')}>
-                      <RedCardIcon />
+                  <Button variant="ghost" size="sm" className="gap-1 px-2">
+                      <ThumbsDown className="h-5 w-5" />
                       <span className="text-muted-foreground">{post.stats.redCards}</span>
                   </Button>
               </div>
@@ -344,14 +312,6 @@ export default function PostCard({ post, currentUser }: PostCardProps) {
         </CardContent>
       )}
 
-      {animatingIcon && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center bg-zinc-300/50">
-          <div className={cn('animate-pop')}>
-            {animatingIcon === 'yellow' && <YellowCardIcon className="!h-64 !w-auto text-yellow-400" />}
-            {animatingIcon === 'red' && <RedCardIcon className="!h-64 !w-auto text-red-500" />}
-          </div>
-        </div>
-      )}
     </Card>
   );
 }
