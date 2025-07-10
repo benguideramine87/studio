@@ -3,7 +3,7 @@
 
 import Image from "next/image";
 import { useState, useRef, useEffect } from "react";
-import { MessageCircle, MoreVertical, CheckCircle2, ThumbsUp, Share2, Flag, UserMinus, UserPlus, MapPin, Bookmark, ThumbsDown } from "lucide-react";
+import { MessageCircle, MoreVertical, CheckCircle2, ThumbsUp, Share2, Flag, UserMinus, UserPlus, MapPin, Bookmark } from "lucide-react";
 import type { Post, User } from "@/lib/types";
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
 import { Button } from "@/components/ui/button";
@@ -53,8 +53,6 @@ export default function PostCard({ post, currentUser }: PostCardProps) {
   const [solvedBy, setSolvedBy] = useState(post.solvedByInfo);
   const [likes, setLikes] = useState(post.stats.likes);
   const [isLiked, setIsLiked] = useState(false);
-  const [dislikes, setDislikes] = useState(post.stats.redCards);
-  const [isDisliked, setIsDisliked] = useState(false);
   
   const [timeAgo, setTimeAgo] = useState("");
   const [fullDate, setFullDate] = useState("");
@@ -120,27 +118,8 @@ export default function PostCard({ post, currentUser }: PostCardProps) {
     const newLikedState = !isLiked;
     setIsLiked(newLikedState);
     setLikes(newLikedState ? likes + 1 : likes - 1);
-
-    if (newLikedState && isDisliked) {
-      setIsDisliked(false);
-      setDislikes(dislikes - 1);
-    }
   };
 
-  const handleDislikeClick = () => {
-    if (navigator.vibrate) {
-        navigator.vibrate(50);
-    }
-    const newDislikedState = !isDisliked;
-    setIsDisliked(newDislikedState);
-    setDislikes(newDislikedState ? dislikes + 1 : dislikes - 1);
-
-    if (newDislikedState && isLiked) {
-      setIsLiked(false);
-      setLikes(likes - 1);
-    }
-  };
-  
   const handleAuthAction = (action: () => void) => {
     if (!currentUser?.isPremium) {
        toast({
@@ -307,28 +286,21 @@ export default function PostCard({ post, currentUser }: PostCardProps) {
 
       {!isAd && (
         <CardContent className="p-4 pt-2">
-          <div className="flex flex-nowrap items-center justify-between text-muted-foreground">
-              <div className="flex items-center">
-                  <Button variant="ghost" size="sm" className="gap-1 px-2" onClick={handleLikeClick}>
-                      <ThumbsUp className={cn("h-5 w-5", isLiked ? "text-primary fill-primary" : "")} />
-                      <span className="text-muted-foreground">{likes}</span>
-                  </Button>
-                  <Button variant="ghost" size="sm" className="gap-1 px-2" onClick={handleDislikeClick}>
-                      <ThumbsDown className={cn("h-5 w-5", isDisliked ? "text-destructive fill-destructive" : "")} />
-                      <span className="text-muted-foreground">{dislikes}</span>
-                  </Button>
-              </div>
+          <div className="flex flex-nowrap items-center justify-start text-muted-foreground gap-8">
+              <Button variant="ghost" size="sm" className="gap-1 px-2" onClick={handleLikeClick}>
+                  <ThumbsUp className={cn("h-5 w-5", isLiked ? "text-primary fill-primary" : "")} />
+                  <span className="text-muted-foreground">{likes}</span>
+              </Button>
             
-              <div className="flex items-center">
-                  <Button variant="ghost" size="sm" className="gap-1 px-2">
-                      <MessageCircle className="h-5 w-5" />
-                      <span className="text-muted-foreground">{post.stats.comments}</span>
-                  </Button>
-                  <Button variant="ghost" size="sm" className="gap-1 px-2">
-                      <Share2 className="h-5 w-5" />
-                      <span className="text-muted-foreground">{post.stats.shares}</span>
-                  </Button>
-              </div>
+              <Button variant="ghost" size="sm" className="gap-1 px-2">
+                  <MessageCircle className="h-5 w-5" />
+                  <span className="text-muted-foreground">{post.stats.comments}</span>
+              </Button>
+
+              <Button variant="ghost" size="sm" className="gap-1 px-2">
+                  <Share2 className="h-5 w-5" />
+                  <span className="text-muted-foreground">{post.stats.shares}</span>
+              </Button>
           </div>
         </CardContent>
       )}
