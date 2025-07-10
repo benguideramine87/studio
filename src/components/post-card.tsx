@@ -3,7 +3,7 @@
 
 import Image from "next/image";
 import { useState, useRef, useEffect } from "react";
-import { MessageCircle, MoreVertical, CheckCircle2, ThumbsUp, Share2, Flag, UserMinus, UserPlus, MapPin, Bookmark, Link as LinkIcon, ExternalLink } from "lucide-react";
+import { MessageCircle, MoreVertical, CheckCircle2, ThumbsUp, Repeat, Upload, Flag, UserMinus, UserPlus, MapPin, Bookmark, Link as LinkIcon } from "lucide-react";
 import type { Post, User } from "@/lib/types";
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
 import { Button } from "@/components/ui/button";
@@ -69,8 +69,11 @@ export default function PostCard({ post, currentUser }: PostCardProps) {
   const [problemStatus, setProblemStatus] = useState(post.problemStatus);
   const [receivedBy, setReceivedBy] = useState(post.receivedByInfo);
   const [solvedBy, setSolvedBy] = useState(post.solvedByInfo);
+  
   const [likes, setLikes] = useState(post.stats.likes);
   const [isLiked, setIsLiked] = useState(false);
+  const [reposts, setReposts] = useState(post.stats.shares);
+  const [isReposted, setIsReposted] = useState(false);
   
   const [timeAgo, setTimeAgo] = useState("");
   const [fullDate, setFullDate] = useState("");
@@ -136,6 +139,15 @@ export default function PostCard({ post, currentUser }: PostCardProps) {
     const newLikedState = !isLiked;
     setIsLiked(newLikedState);
     setLikes(newLikedState ? likes + 1 : likes - 1);
+  };
+  
+  const handleRepostClick = () => {
+    if (navigator.vibrate) {
+        navigator.vibrate(50);
+    }
+    const newRepostedState = !isReposted;
+    setIsReposted(newRepostedState);
+    setReposts(newRepostedState ? reposts + 1 : reposts - 1);
   };
   
   const handleCopyLink = () => {
@@ -321,22 +333,26 @@ export default function PostCard({ post, currentUser }: PostCardProps) {
 
       {!isAd && (
         <CardContent className="p-4 pt-2">
-          <div className="flex flex-nowrap items-center justify-start text-muted-foreground gap-8">
-              <Button variant="ghost" size="sm" className="gap-1 px-2" onClick={handleLikeClick}>
-                  <ThumbsUp className={cn("h-5 w-5", isLiked ? "text-primary fill-primary" : "")} />
-                  <span className="text-muted-foreground">{likes}</span>
+          <div className="flex items-center justify-around text-muted-foreground">
+              <Button variant="ghost" size="sm" className="gap-1 px-2 group" onClick={handleLikeClick}>
+                  <ThumbsUp className={cn("h-5 w-5 transition-colors group-hover:text-primary", isLiked ? "text-primary fill-primary" : "")} />
+                  <span className="transition-colors group-hover:text-primary">{likes}</span>
               </Button>
             
-              <Button variant="ghost" size="sm" className="gap-1 px-2">
-                  <MessageCircle className="h-5 w-5" />
-                  <span className="text-muted-foreground">{post.stats.comments}</span>
+              <Button variant="ghost" size="sm" className="gap-1 px-2 group">
+                  <MessageCircle className="h-5 w-5 transition-colors group-hover:text-primary" />
+                  <span className="transition-colors group-hover:text-primary">{post.stats.comments}</span>
+              </Button>
+
+              <Button variant="ghost" size="sm" className="gap-1 px-2 group" onClick={handleRepostClick}>
+                  <Repeat className={cn("h-5 w-5 transition-colors group-hover:text-green-500", isReposted ? "text-green-500" : "")} />
+                  <span className={cn("transition-colors group-hover:text-green-500", isReposted ? "text-green-500" : "")}>{reposts}</span>
               </Button>
 
             <DropdownMenu>
               <DropdownMenuTrigger asChild>
-                <Button variant="ghost" size="sm" className="gap-1 px-2">
-                    <Share2 className="h-5 w-5" />
-                    <span className="text-muted-foreground">{post.stats.shares}</span>
+                <Button variant="ghost" size="icon" className="h-8 w-8 group">
+                    <Upload className="h-5 w-5 transition-colors group-hover:text-primary" />
                 </Button>
               </DropdownMenuTrigger>
               <DropdownMenuContent align="end">

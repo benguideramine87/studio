@@ -163,6 +163,7 @@ const translations: Record<string, Record<Language, string>> = {
 
 
     // Post Card
+    'advertisement': { arabic: 'إعلان ممول', english: 'Sponsored Ad', french: 'Publicité sponsorisée' },
     'save_post': { arabic: 'حفظ المنشور', english: 'Save Post', french: 'Sauvegarder la publication' },
     'problem_solved': { arabic: 'تم حل البلاغ', english: 'Report Resolved', french: 'Signalement Résolu' },
     'officials_only_toast': { arabic: 'خاص بالحسابات المميزة', english: 'For premium accounts only', french: 'Pour les comptes premium uniquement' },
@@ -184,6 +185,8 @@ const translations: Record<string, Record<Language, string>> = {
     'copy_link': { arabic: 'نسخ الرابط', english: 'Copy Link', french: 'Copier le lien' },
     'link_copied': { arabic: 'تم نسخ الرابط!', english: 'Link copied!', french: 'Lien copié !' },
     'copy_failed': { arabic: 'فشل نسخ الرابط', english: 'Failed to copy link', french: 'Échec de la copie du lien' },
+    'repost': { arabic: 'إعادة نشر', english: 'Repost', french: 'Republier' },
+    'share': { arabic: 'مشاركة', english: 'Share', french: 'Partager' },
 
 
     // Stats Page
