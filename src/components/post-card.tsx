@@ -3,7 +3,7 @@
 
 import Image from "next/image";
 import { useState, useRef, useEffect } from "react";
-import { MessageCircle, MoreVertical, CheckCircle2, ThumbsUp, Share2, Flag, UserMinus, UserPlus, MapPin, Bookmark } from "lucide-react";
+import { MessageCircle, MoreVertical, CheckCircle2, ThumbsUp, Share2, Flag, UserMinus, UserPlus, MapPin, Bookmark, Link as LinkIcon, ExternalLink } from "lucide-react";
 import type { Post, User } from "@/lib/types";
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
 import { Button } from "@/components/ui/button";
@@ -26,6 +26,24 @@ interface PostCardProps {
   post: Post;
   currentUser: User | null;
 }
+
+const WhatsAppIcon = () => (
+  <svg
+    xmlns="http://www.w3.org/2000/svg"
+    width="24"
+    height="24"
+    viewBox="0 0 24 24"
+    fill="none"
+    stroke="currentColor"
+    strokeWidth="2"
+    strokeLinecap="round"
+    strokeLinejoin="round"
+    className="h-4 w-4"
+  >
+    <path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"></path>
+  </svg>
+);
+
 
 function StatusUpdate({ user, timestamp, label }: { user: User; timestamp: string; label: string }) {
   const fullName = `${user.firstName} ${user.lastName}`;
@@ -118,6 +136,23 @@ export default function PostCard({ post, currentUser }: PostCardProps) {
     const newLikedState = !isLiked;
     setIsLiked(newLikedState);
     setLikes(newLikedState ? likes + 1 : likes - 1);
+  };
+  
+  const handleCopyLink = () => {
+    const postUrl = `${window.location.origin}/post/${post.id}`;
+    navigator.clipboard.writeText(postUrl).then(() => {
+        toast({ title: t('link_copied') });
+    }).catch(err => {
+        console.error('Failed to copy link: ', err);
+        toast({ title: t('copy_failed'), variant: 'destructive' });
+    });
+  };
+
+  const handleShareWhatsApp = () => {
+    const postUrl = `${window.location.origin}/post/${post.id}`;
+    const message = encodeURIComponent(`${post.content}\n\n${postUrl}`);
+    const whatsappUrl = `https://api.whatsapp.com/send?text=${message}`;
+    window.open(whatsappUrl, '_blank');
   };
 
   const handleAuthAction = (action: () => void) => {
@@ -297,10 +332,25 @@ export default function PostCard({ post, currentUser }: PostCardProps) {
                   <span className="text-muted-foreground">{post.stats.comments}</span>
               </Button>
 
-              <Button variant="ghost" size="sm" className="gap-1 px-2">
-                  <Share2 className="h-5 w-5" />
-                  <span className="text-muted-foreground">{post.stats.shares}</span>
-              </Button>
+            <DropdownMenu>
+              <DropdownMenuTrigger asChild>
+                <Button variant="ghost" size="sm" className="gap-1 px-2">
+                    <Share2 className="h-5 w-5" />
+                    <span className="text-muted-foreground">{post.stats.shares}</span>
+                </Button>
+              </DropdownMenuTrigger>
+              <DropdownMenuContent align="end">
+                  <DropdownMenuItem onClick={handleShareWhatsApp}>
+                      <WhatsAppIcon />
+                      <span>{t('share_whatsapp')}</span>
+                  </DropdownMenuItem>
+                  <DropdownMenuItem onClick={handleCopyLink}>
+                      <LinkIcon className="mr-2 h-4 w-4" />
+                      <span>{t('copy_link')}</span>
+                  </DropdownMenuItem>
+              </DropdownMenuContent>
+            </DropdownMenu>
+
           </div>
         </CardContent>
       )}

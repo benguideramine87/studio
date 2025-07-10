@@ -180,6 +180,11 @@ const translations: Record<string, Record<Language, string>> = {
     'minutes_short': { arabic: '{0}د', english: '{0}m', french: '{0}m' },
     'hours_short': { arabic: '{0}س', english: '{0}h', french: '{0}h' },
     'days_short': { arabic: '{0}ي', english: '{0}d', french: '{0}j' },
+    'share_whatsapp': { arabic: 'مشاركة عبر واتساب', english: 'Share on WhatsApp', french: 'Partager sur WhatsApp' },
+    'copy_link': { arabic: 'نسخ الرابط', english: 'Copy Link', french: 'Copier le lien' },
+    'link_copied': { arabic: 'تم نسخ الرابط!', english: 'Link copied!', french: 'Lien copié !' },
+    'copy_failed': { arabic: 'فشل نسخ الرابط', english: 'Failed to copy link', french: 'Échec de la copie du lien' },
+
 
     // Stats Page
     'statistics': { arabic: 'الإحصائيات', english: 'Statistics', french: 'Statistiques' },
@@ -197,9 +202,9 @@ const translations: Record<string, Record<Language, string>> = {
     'table_total': { arabic: 'الإجمالي', english: 'Total', french: 'Total' },
     'table_received': { arabic: 'تم استلامها', english: 'Received', french: 'Reçus' },
     'table_solved': { arabic: 'تم حلها', english: 'Solved', french: 'Résolus' },
-    'table_pending': { arabic: 'قيد الانتظार', english: 'Pending', french: 'En attente' },
+    'table_pending': { arabic: 'قيد الانتظار', english: 'Pending', french: 'En attente' },
     'reports_overview': { arabic: 'نظرة عامة عن حالة البلاغات', english: 'Overview of report statuses', french: 'Aperçu de l\'état des signalements' },
-    'reports_overview_desc': { arabic: 'توزيع البلاغات التي تم حلها والتي قيد الانتظar.', english: 'Distribution of solved and pending reports.', french: 'Distribution des signalements résolus et en attente.' },
+    'reports_overview_desc': { arabic: 'توزيع البلاغات التي تم حلها والتي قيد الانتظار.', english: 'Distribution of solved and pending reports.', french: 'Distribution des signalements résolus et en attente.' },
     'time_range': { arabic: 'النطاق الزمني', english: 'Time Range', french: 'Période' },
     'last_24_hours': { arabic: 'آخر 24 ساعة', english: 'Last 24 Hours', french: 'Dernières 24h' },
     'last_week': { arabic: 'آخر أسبوع', english: 'Last Week', french: 'Dernière semaine' },
