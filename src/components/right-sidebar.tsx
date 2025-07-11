@@ -53,7 +53,15 @@ export default function RightSidebar() {
 
   return (
     <>
-      <div className="flex items-center justify-end gap-2 mb-4">
+      <div className="flex w-full items-center gap-2">
+        <div className="relative w-full">
+            <Search className="absolute rtl:right-4 ltr:left-4 top-1/2 -translate-y-1/2 h-5 w-5 text-muted-foreground" />
+            <Input 
+                placeholder={t('search') + '...'}
+                className="rounded-full rtl:pr-12 ltr:pl-12"
+            />
+        </div>
+        <div className="flex items-center gap-1">
           <DropdownMenu>
             <DropdownMenuTrigger asChild>
                 <Button variant="ghost" size="icon" aria-label={t('choose_language')}>
@@ -84,14 +92,7 @@ export default function RightSidebar() {
                 <LogOut className="h-5 w-5" />
             </Button>
           )}
-      </div>
-        
-      <div className="relative w-full">
-          <Search className="absolute rtl:right-4 ltr:left-4 top-1/2 -translate-y-1/2 h-5 w-5 text-muted-foreground" />
-          <Input 
-              placeholder={t('search') + '...'}
-              className="rounded-full rtl:pr-12 ltr:pl-12"
-          />
+        </div>
       </div>
 
       <Card>
