@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
-import { Home, BarChart3, Bell, User, Settings, LogOut, PenSquare, Map, Shield, MessageSquare } from "lucide-react";
+import { Home, BarChart3, Bell, User, Settings, LogOut, PenSquare, Map, Shield } from "lucide-react";
 import { useLanguage } from "@/context/language-context";
 import { useAuth } from "@/context/auth-context";
 import { Button } from "./ui/button";
@@ -27,7 +27,6 @@ export default function LeftSidebar() {
     { href: "/map", label: t("map"), icon: Map },
     { href: "/stats", label: t("statistics"), icon: BarChart3 },
     { href: "/notifications", label: t("notifications"), icon: Bell },
-    { href: "/messages", label: t("messages"), icon: MessageSquare },
     { href: "/account", label: t("my_account"), icon: User },
     ...(user?.isAdmin ? [{ href: "/admin", label: t("admin_panel"), icon: Shield }] : []),
     { href: "/settings", label: t("settings"), icon: Settings },
