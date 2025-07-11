@@ -284,9 +284,9 @@ export default function PostCard({ post, currentUser }: PostCardProps) {
                         {t('problem')} {t(post.problemType as any)}
                     </p>
                 )}
-                <p className="whitespace-pre-wrap text-foreground">
+                <div className="whitespace-pre-wrap text-foreground line-clamp-3">
                     {post.content}
-                </p>
+                </div>
             </div>
             
             {post.type === 'problem' && (
