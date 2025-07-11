@@ -1,3 +1,4 @@
+
 "use client";
 
 import Image from "next/image";
@@ -5,26 +6,23 @@ import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { useLanguage } from "@/context/language-context";
 import { mockSuggestions } from "@/lib/mock-data";
-import { Search, MoreHorizontal, Languages, Sun, Moon } from "lucide-react";
+import { Search, Languages, Sun, Moon, User } from "lucide-react";
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
 import { Input } from "./ui/input";
 import {
   DropdownMenu,
   DropdownMenuContent,
-  DropdownMenuItem,
-  DropdownMenuPortal,
   DropdownMenuRadioGroup,
   DropdownMenuRadioItem,
-  DropdownMenuSub,
-  DropdownMenuSubContent,
-  DropdownMenuSubTrigger,
   DropdownMenuTrigger,
 } from "@/components/ui/dropdown-menu";
-import { Switch } from "./ui/switch";
 import { useState, useEffect } from "react";
+import { useAuth } from "@/context/auth-context";
+import Link from 'next/link';
 
 export default function RightSidebar() {
   const { t, language, setLanguage } = useLanguage();
+  const { user } = useAuth();
   const [isDarkMode, setIsDarkMode] = useState(false);
 
   useEffect(() => {
@@ -35,56 +33,54 @@ export default function RightSidebar() {
     document.documentElement.classList.toggle("dark", isDark);
   }, []);
 
-  const handleThemeChange = (isDark: boolean) => {
-    setIsDarkMode(isDark);
-    localStorage.setItem("theme", isDark ? "dark" : "light");
-    document.documentElement.classList.toggle("dark", isDark);
+  const handleThemeChange = () => {
+    const newIsDark = !isDarkMode;
+    setIsDarkMode(newIsDark);
+    localStorage.setItem("theme", newIsDark ? "dark" : "light");
+    document.documentElement.classList.toggle("dark", newIsDark);
   };
+  
+  const handleLanguageChange = (lang: string) => {
+    setLanguage(lang as 'arabic' | 'english' | 'french');
+  }
 
   return (
     <>
-      <div className="flex items-center gap-2">
-        <div className="relative w-full">
-            <Search className="absolute rtl:right-4 ltr:left-4 top-1/2 -translate-y-1/2 h-5 w-5 text-muted-foreground" />
-            <Input 
-                placeholder={t('search') + '...'}
-                className="rounded-full rtl:pr-12 ltr:pl-12"
-            />
-        </div>
-        <DropdownMenu>
+      <div className="flex items-center justify-end gap-2 mb-4">
+          <DropdownMenu>
             <DropdownMenuTrigger asChild>
-                <Button variant="ghost" size="icon" className="flex-shrink-0">
-                    <MoreHorizontal />
+                <Button variant="ghost" size="icon" aria-label={t('choose_language')}>
+                    <Languages className="h-5 w-5" />
                 </Button>
             </DropdownMenuTrigger>
-            <DropdownMenuContent align="end" className="w-60">
-                <DropdownMenuSub>
-                    <DropdownMenuSubTrigger>
-                    <Languages className="mr-2 h-4 w-4" />
-                    <span>{t('choose_language')}</span>
-                    </DropdownMenuSubTrigger>
-                    <DropdownMenuPortal>
-                    <DropdownMenuSubContent>
-                        <DropdownMenuRadioGroup value={language} onValueChange={(value) => setLanguage(value as any)}>
-                        <DropdownMenuRadioItem value="arabic">{t('arabic')}</DropdownMenuRadioItem>
-                        <DropdownMenuRadioItem value="english">{t('english')}</DropdownMenuRadioItem>
-                        <DropdownMenuRadioItem value="french">{t('french')}</DropdownMenuRadioItem>
-                        </DropdownMenuRadioGroup>
-                    </DropdownMenuSubContent>
-                    </DropdownMenuPortal>
-                </DropdownMenuSub>
-                <DropdownMenuItem onSelect={(e) => e.preventDefault()}>
-                    {isDarkMode ? <Sun className="mr-2 h-4 w-4" /> : <Moon className="mr-2 h-4 w-4" />}
-                    <span>{isDarkMode ? t('day_mode') : t('night_mode')}</span>
-                    <Switch
-                    className="ml-auto"
-                    checked={isDarkMode}
-                    onCheckedChange={handleThemeChange}
-                    aria-label="Toggle theme"
-                    />
-                </DropdownMenuItem>
+            <DropdownMenuContent align="end">
+                <DropdownMenuRadioGroup value={language} onValueChange={handleLanguageChange}>
+                  <DropdownMenuRadioItem value="arabic">{t('arabic')}</DropdownMenuRadioItem>
+                  <DropdownMenuRadioItem value="english">{t('english')}</DropdownMenuRadioItem>
+                  <DropdownMenuRadioItem value="french">{t('french')}</DropdownMenuRadioItem>
+                </DropdownMenuRadioGroup>
             </DropdownMenuContent>
-        </DropdownMenu>
+          </DropdownMenu>
+
+          <Button variant="ghost" size="icon" onClick={handleThemeChange} aria-label={t(isDarkMode ? 'day_mode' : 'night_mode')}>
+             {isDarkMode ? <Sun className="h-5 w-5" /> : <Moon className="h-5 w-5" />}
+          </Button>
+
+          {!user && (
+            <Button variant="ghost" size="icon" asChild aria-label={t('login')}>
+                <Link href="/auth">
+                    <User className="h-5 w-5" />
+                </Link>
+            </Button>
+          )}
+      </div>
+        
+      <div className="relative w-full">
+          <Search className="absolute rtl:right-4 ltr:left-4 top-1/2 -translate-y-1/2 h-5 w-5 text-muted-foreground" />
+          <Input 
+              placeholder={t('search') + '...'}
+              className="rounded-full rtl:pr-12 ltr:pl-12"
+          />
       </div>
 
       <Card>
