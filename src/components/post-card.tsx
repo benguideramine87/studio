@@ -21,10 +21,12 @@ import {
 import { useToast } from "@/hooks/use-toast";
 import { Tooltip, TooltipContent, TooltipProvider, TooltipTrigger } from "@/components/ui/tooltip";
 import { Skeleton } from "./ui/skeleton";
+import Link from "next/link";
 
 interface PostCardProps {
   post: Post;
   currentUser: User | null;
+  isDetailView?: boolean;
 }
 
 const WhatsAppIcon = () => (
@@ -62,7 +64,7 @@ function StatusUpdate({ user, timestamp, label }: { user: User; timestamp: strin
 }
 
 
-export default function PostCard({ post, currentUser }: PostCardProps) {
+export default function PostCard({ post, currentUser, isDetailView = false }: PostCardProps) {
   const { t, language } = useLanguage();
   const { toast } = useToast();
   
@@ -132,7 +134,9 @@ export default function PostCard({ post, currentUser }: PostCardProps) {
 
   const postUserFullName = `${post.user.firstName} ${post.user.lastName}`;
 
-  const handleLikeClick = () => {
+  const handleLikeClick = (e: React.MouseEvent) => {
+    e.stopPropagation();
+    e.preventDefault();
     if (navigator.vibrate) {
         navigator.vibrate(50);
     }
@@ -141,7 +145,9 @@ export default function PostCard({ post, currentUser }: PostCardProps) {
     setLikes(newLikedState ? likes + 1 : likes - 1);
   };
   
-  const handleRepostClick = () => {
+  const handleRepostClick = (e: React.MouseEvent) => {
+    e.stopPropagation();
+    e.preventDefault();
     if (navigator.vibrate) {
         navigator.vibrate(50);
     }
@@ -150,7 +156,9 @@ export default function PostCard({ post, currentUser }: PostCardProps) {
     setReposts(newRepostedState ? reposts + 1 : reposts - 1);
   };
   
-  const handleCopyLink = () => {
+  const handleCopyLink = (e: React.MouseEvent) => {
+    e.stopPropagation();
+    e.preventDefault();
     const postUrl = `${window.location.origin}/post/${post.id}`;
     navigator.clipboard.writeText(postUrl).then(() => {
         toast({ title: t('link_copied') });
@@ -160,14 +168,18 @@ export default function PostCard({ post, currentUser }: PostCardProps) {
     });
   };
 
-  const handleShareWhatsApp = () => {
+  const handleShareWhatsApp = (e: React.MouseEvent) => {
+    e.stopPropagation();
+    e.preventDefault();
     const postUrl = `${window.location.origin}/post/${post.id}`;
     const message = encodeURIComponent(`${post.content}\n\n${postUrl}`);
     const whatsappUrl = `https://api.whatsapp.com/send?text=${message}`;
     window.open(whatsappUrl, '_blank');
   };
 
-  const handleAuthAction = (action: () => void) => {
+  const handleAuthAction = (e: React.MouseEvent, action: () => void) => {
+    e.stopPropagation();
+    e.preventDefault();
     if (!currentUser?.isPremium) {
        toast({
         title: t('officials_only_toast'),
@@ -178,8 +190,8 @@ export default function PostCard({ post, currentUser }: PostCardProps) {
     action();
   };
   
-  const handleReceiveClick = () => {
-    handleAuthAction(() => {
+  const handleReceiveClick = (e: React.MouseEvent) => {
+    handleAuthAction(e, () => {
       if (problemStatus === 'pending') {
         setProblemStatus('received');
         setReceivedBy({ user: currentUser!, at: t('now') || 'الآن' });
@@ -187,18 +199,35 @@ export default function PostCard({ post, currentUser }: PostCardProps) {
     });
   };
   
-  const handleSolveClick = () => {
-     handleAuthAction(() => {
+  const handleSolveClick = (e: React.MouseEvent) => {
+     handleAuthAction(e, () => {
         if (problemStatus === 'received') {
             setProblemStatus('solved');
             setSolvedBy({ user: currentUser!, at: t('now') || 'الآن' });
         }
     });
   };
+  
+  const CardWrapper = ({ children }: { children: React.ReactNode }) => {
+    if (isDetailView || isAd) {
+      return (
+        <Card className="rounded-none border-x-0 border-t-0 border-b transition-colors">
+            {children}
+        </Card>
+      );
+    }
+    return (
+        <Link href={`/post/${post.id}`} className="block hover:bg-muted/50 transition-colors">
+            <Card className="rounded-none border-x-0 border-t-0 border-b cursor-pointer">
+                {children}
+            </Card>
+        </Link>
+    );
+  }
 
 
   return (
-    <Card className="rounded-none border-x-0 border-t-0 border-b transition-colors">
+    <CardWrapper>
       <CardContent className="p-4 pb-4">
         <div className="flex items-start gap-3">
           <Avatar className="h-12 w-12">
@@ -217,11 +246,11 @@ export default function PostCard({ post, currentUser }: PostCardProps) {
                         <Badge variant="outline" className="whitespace-nowrap text-primary border-primary">{t(post.type)}</Badge>
                         <DropdownMenu>
                             <DropdownMenuTrigger asChild>
-                            <Button variant="ghost" size="icon" className="h-8 w-8 flex-shrink-0">
+                            <Button variant="ghost" size="icon" className="h-8 w-8 flex-shrink-0" onClick={(e) => { e.stopPropagation(); e.preventDefault(); }}>
                                 <MoreVertical className="h-4 w-4" />
                             </Button>
                             </DropdownMenuTrigger>
-                            <DropdownMenuContent align="end">
+                            <DropdownMenuContent align="end" onClick={(e) => { e.stopPropagation(); e.preventDefault(); }}>
                             <DropdownMenuItem>
                                 <Bookmark className="mr-2 h-4 w-4" />
                                 <span>{t('save_post')}</span>
@@ -284,7 +313,10 @@ export default function PostCard({ post, currentUser }: PostCardProps) {
                         {t('problem')} {t(post.problemType as any)}
                     </p>
                 )}
-                <div className="whitespace-pre-wrap text-foreground line-clamp-3">
+                <div className={cn(
+                    "whitespace-pre-wrap text-foreground",
+                    !isDetailView && "line-clamp-3"
+                )}>
                     {post.content}
                 </div>
             </div>
@@ -339,7 +371,7 @@ export default function PostCard({ post, currentUser }: PostCardProps) {
                   <span className="transition-colors group-hover:text-primary">{likes}</span>
               </Button>
             
-              <Button variant="ghost" size="sm" className="gap-1 px-2 group">
+              <Button variant="ghost" size="sm" className="gap-1 px-2 group" onClick={(e) => { e.stopPropagation(); e.preventDefault(); router.push(`/post/${post.id}`) }}>
                   <MessageCircle className="h-5 w-5 transition-colors group-hover:text-primary" />
                   <span className="transition-colors group-hover:text-primary">{post.stats.comments}</span>
               </Button>
@@ -351,11 +383,11 @@ export default function PostCard({ post, currentUser }: PostCardProps) {
 
             <DropdownMenu>
               <DropdownMenuTrigger asChild>
-                <Button variant="ghost" size="icon" className="h-8 w-8 group">
+                <Button variant="ghost" size="icon" className="h-8 w-8 group" onClick={(e) => { e.stopPropagation(); e.preventDefault(); }}>
                     <Upload className="h-5 w-5 transition-colors group-hover:text-primary" />
                 </Button>
               </DropdownMenuTrigger>
-              <DropdownMenuContent align="end">
+              <DropdownMenuContent align="end" onClick={(e) => { e.stopPropagation(); e.preventDefault(); }}>
                   <DropdownMenuItem onClick={handleShareWhatsApp}>
                       <WhatsAppIcon />
                       <span>{t('share_whatsapp')}</span>
@@ -371,6 +403,6 @@ export default function PostCard({ post, currentUser }: PostCardProps) {
         </CardContent>
       )}
 
-    </Card>
+    </CardWrapper>
   );
 }

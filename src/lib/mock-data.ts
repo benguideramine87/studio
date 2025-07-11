@@ -1,5 +1,6 @@
-import type { User, Post, Trend, CityRanking } from './types';
-import { subMonths, subHours, subDays } from 'date-fns';
+
+import type { User, Post, Trend, CityRanking, Comment } from './types';
+import { subMonths, subHours, subDays, subMinutes } from 'date-fns';
 
 export const mockUser: User = {
   id: 'user-1',
@@ -72,6 +73,22 @@ export const mockUsers: User[] = [
   }
 ];
 
+const mockComments: Comment[] = [
+    {
+        id: 'comment-1',
+        user: mockUsers[0],
+        content: 'فعلاً مشكلة خطيرة، أتمنى يتم حلها بسرعة.',
+        createdAt: subMinutes(new Date(), 90),
+    },
+    {
+        id: 'comment-2',
+        user: mockUsers[3],
+        content: 'شكراً على البلاغ، تم استلامه وجاري العمل على الإصلاح.',
+        createdAt: subMinutes(new Date(), 65),
+    }
+]
+
+
 export const mockPosts: Post[] = [
   {
     id: 'post-1',
@@ -87,11 +104,10 @@ export const mockPosts: Post[] = [
     solvedByInfo: { user: mockUsers[3], at: 'منذ 30 دقيقة' },
     stats: {
       likes: 25,
-      yellowCards: 115,
-      redCards: 5,
-      comments: 34,
+      comments: 2,
       shares: 12,
     },
+    comments: mockComments,
     createdAt: subHours(new Date(), 2),
     coordinates: { x: 55, y: 45 },
   },
@@ -105,8 +121,6 @@ export const mockPosts: Post[] = [
     location: 'الرياض, السعودية',
     stats: {
       likes: 0,
-      yellowCards: 0,
-      redCards: 0,
       comments: 0,
       shares: 0,
     },
@@ -121,8 +135,6 @@ export const mockPosts: Post[] = [
     location: 'الرياض, السعودية',
     stats: {
       likes: 150,
-      yellowCards: 240,
-      redCards: 10,
       comments: 50,
       shares: 25,
     },
@@ -137,8 +149,6 @@ export const mockPosts: Post[] = [
     location: 'الرياض, السعودية',
     stats: {
       likes: 200,
-      yellowCards: 10,
-      redCards: 0,
       comments: 30,
       shares: 80,
     },
@@ -157,8 +167,6 @@ export const mockPosts: Post[] = [
     problemStatus: 'pending',
     stats: {
       likes: 12,
-      yellowCards: 80,
-      redCards: 8,
       comments: 19,
       shares: 5,
     },
@@ -176,8 +184,6 @@ export const mockPosts: Post[] = [
     receivedByInfo: { user: mockUsers[3], at: 'منذ ساعتين' },
     stats: {
       likes: 45,
-      yellowCards: 180,
-      redCards: 30,
       comments: 78,
       shares: 30,
     },
@@ -194,8 +200,6 @@ export const mockPosts: Post[] = [
     problemStatus: 'pending',
     stats: {
       likes: 33,
-      yellowCards: 95,
-      redCards: 3,
       comments: 22,
       shares: 8,
     },
@@ -213,8 +217,6 @@ export const mockPosts: Post[] = [
     receivedByInfo: { user: mockUsers[3], at: 'منذ 3 أيام' },
     stats: {
       likes: 50,
-      yellowCards: 110,
-      redCards: 2,
       comments: 40,
       shares: 15,
     },
@@ -231,8 +233,6 @@ export const mockPosts: Post[] = [
     problemStatus: 'pending',
     stats: {
       likes: 28,
-      yellowCards: 70,
-      redCards: 1,
       comments: 15,
       shares: 9,
     },

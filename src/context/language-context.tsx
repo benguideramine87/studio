@@ -33,6 +33,7 @@ const translations: Record<string, Record<Language, string>> = {
     'notifications': { arabic: 'الإشعارات', english: 'Notifications', french: 'Notifications' },
     'app_name': { arabic: 'مدينتي', english: 'MY CITY', french: 'MA VILLE' },
     'keywords_placeholder': { arabic: 'ابحث عن أي شيء...', english: 'Search for anything...', french: 'Rechercher quelque chose...' },
+    'add_reply_placeholder': { arabic: 'أضف رداً...', english: 'Add a reply...', french: 'Ajouter une réponse...' },
     
     // Bottom Nav
     'home': { arabic: 'الرئيسية', english: 'Home', french: 'Accueil' },
@@ -333,3 +334,4 @@ export const useLanguage = () => {
 };
 
     
+

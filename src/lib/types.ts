@@ -1,3 +1,4 @@
+
 import type { LucideIcon } from "lucide-react";
 
 export type User = {
@@ -21,6 +22,13 @@ export type User = {
   cityRating?: number; // This might be deprecated or re-thought
 };
 
+export type Comment = {
+  id: string;
+  user: User;
+  content: string;
+  createdAt: Date;
+};
+
 export type Post = {
   id: string;
   user: User;
@@ -38,11 +46,10 @@ export type Post = {
   solvedByInfo?: { user: User; at:string };
   stats: {
     likes: number;
-    yellowCards: number;
-    redCards: number;
     comments: number;
     shares: number;
   };
+  comments?: Comment[];
   createdAt: Date;
   coordinates?: { x: number; y: number };
 };
