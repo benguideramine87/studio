@@ -241,7 +241,7 @@ export default function PostCard({ post, currentUser, isDetailView = false }: Po
                 <div className="flex items-center gap-2 min-w-0">
                     <span className="font-bold text-base truncate">{postUserFullName}</span>
                     {post.user.isPremium && <CheckCircle2 className="h-4 w-4 text-primary flex-shrink-0" />}
-                    <span className="text-muted-foreground text-sm truncate">{post.user.handle}</span>
+                    <span className="text-muted-foreground text-sm truncate hidden sm:inline">{post.user.handle}</span>
                 </div>
                 {!isAd && (
                     <div className="flex items-center gap-2 flex-shrink-0">
