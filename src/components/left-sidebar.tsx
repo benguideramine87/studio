@@ -2,49 +2,20 @@
 
 import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
-import { Home, BarChart3, Bell, User, Settings, MoreHorizontal, Sun, Moon, Languages, LogOut, PenSquare, Map, Shield } from "lucide-react";
+import { Home, BarChart3, Bell, User, Settings, LogOut, PenSquare, Map, Shield, MessageSquare } from "lucide-react";
 import { useLanguage } from "@/context/language-context";
 import { useAuth } from "@/context/auth-context";
 import { Button } from "./ui/button";
 import { Avatar, AvatarFallback, AvatarImage } from "./ui/avatar";
-import {
-  DropdownMenu,
-  DropdownMenuContent,
-  DropdownMenuItem,
-  DropdownMenuTrigger,
-  DropdownMenuSub,
-  DropdownMenuSubContent,
-  DropdownMenuSubTrigger,
-  DropdownMenuPortal,
-  DropdownMenuRadioGroup,
-  DropdownMenuRadioItem,
-} from "@/components/ui/dropdown-menu";
-import { Switch } from "./ui/switch";
-import { useState, useEffect } from "react";
 import { Logo, LogoIcon } from "./logo";
 import { Card, CardContent, CardHeader, CardTitle } from "./ui/card";
 import { mockTrends } from "@/lib/mock-data";
 
 export default function LeftSidebar() {
   const pathname = usePathname();
-  const { t, language, setLanguage } = useLanguage();
+  const { t } = useLanguage();
   const { user, logout } = useAuth();
   const router = useRouter();
-  const [isDarkMode, setIsDarkMode] = useState(false);
-
-  useEffect(() => {
-    const savedTheme = localStorage.getItem("theme");
-    const prefersDark = window.matchMedia("(prefers-color-scheme: dark)").matches;
-    const isDark = savedTheme === "dark" || (!savedTheme && prefersDark);
-    setIsDarkMode(isDark);
-    document.documentElement.classList.toggle("dark", isDark);
-  }, []);
-
-  const handleThemeChange = (isDark: boolean) => {
-    setIsDarkMode(isDark);
-    localStorage.setItem("theme", isDark ? "dark" : "light");
-    document.documentElement.classList.toggle("dark", isDark);
-  };
 
   const handleLogout = () => {
     logout();
@@ -56,6 +27,7 @@ export default function LeftSidebar() {
     { href: "/map", label: t("map"), icon: Map },
     { href: "/stats", label: t("statistics"), icon: BarChart3 },
     { href: "/notifications", label: t("notifications"), icon: Bell },
+    { href: "/messages", label: t("messages"), icon: MessageSquare },
     { href: "/account", label: t("my_account"), icon: User },
     ...(user?.isAdmin ? [{ href: "/admin", label: t("admin_panel"), icon: Shield }] : []),
     { href: "/settings", label: t("settings"), icon: Settings },
@@ -133,50 +105,20 @@ export default function LeftSidebar() {
 
       {user && (
         <div className="p-2">
-          <DropdownMenu>
-            <DropdownMenuTrigger asChild>
-              <Button variant="ghost" className="h-auto w-full justify-center rounded-full p-2 hover:bg-accent xl:justify-between">
-                <div className="flex flex-shrink items-center gap-3 overflow-hidden text-start">
-                  <Avatar className="h-10 w-10">
-                    <AvatarImage src={user.avatarUrl} alt={`${user.firstName} ${user.lastName}`} />
-                    <AvatarFallback>{user.firstName?.charAt(0)}{user.lastName?.charAt(0)}</AvatarFallback>
-                  </Avatar>
-                  <div className="hidden flex-col xl:flex">
-                    <span className="truncate font-bold">{user.firstName} {user.lastName}</span>
-                    <span className="truncate text-sm text-muted-foreground">{user.handle}</span>
-                  </div>
-                </div>
-                <MoreHorizontal className="hidden h-5 w-5 xl:block" />
-              </Button>
-            </DropdownMenuTrigger>
-            <DropdownMenuContent align="end" side="top" className="w-64 mb-2">
-              <DropdownMenuSub>
-                <DropdownMenuSubTrigger>
-                  <Languages className="mr-2 h-4 w-4" />
-                  <span>{t('choose_language')}</span>
-                </DropdownMenuSubTrigger>
-                <DropdownMenuPortal>
-                  <DropdownMenuSubContent>
-                    <DropdownMenuRadioGroup value={language} onValueChange={(value) => setLanguage(value as any)}>
-                      <DropdownMenuRadioItem value="arabic">{t('arabic')}</DropdownMenuRadioItem>
-                      <DropdownMenuRadioItem value="english">{t('english')}</DropdownMenuRadioItem>
-                      <DropdownMenuRadioItem value="french">{t('french')}</DropdownMenuRadioItem>
-                    </DropdownMenuRadioGroup>
-                  </DropdownMenuSubContent>
-                </DropdownMenuPortal>
-              </DropdownMenuSub>
-              <DropdownMenuItem onSelect={(e) => e.preventDefault()}>
-                {isDarkMode ? <Sun className="mr-2 h-4 w-4" /> : <Moon className="mr-2 h-4 w-4" />}
-                <span>{isDarkMode ? t('day_mode') : t('night_mode')}</span>
-                <Switch
-                  className="mr-auto"
-                  checked={isDarkMode}
-                  onCheckedChange={handleThemeChange}
-                  aria-label="Toggle theme"
-                />
-              </DropdownMenuItem>
-            </DropdownMenuContent>
-          </DropdownMenu>
+            <Button variant="ghost" className="h-auto w-full justify-center rounded-full p-2 hover:bg-accent xl:justify-start" asChild>
+                <Link href="/account">
+                    <div className="flex flex-shrink items-center gap-3 overflow-hidden text-start">
+                    <Avatar className="h-10 w-10">
+                        <AvatarImage src={user.avatarUrl} alt={`${user.firstName} ${user.lastName}`} />
+                        <AvatarFallback>{user.firstName?.charAt(0)}{user.lastName?.charAt(0)}</AvatarFallback>
+                    </Avatar>
+                    <div className="hidden flex-col xl:flex">
+                        <span className="truncate font-bold">{user.firstName} {user.lastName}</span>
+                        <span className="truncate text-sm text-muted-foreground">{user.handle}</span>
+                    </div>
+                    </div>
+                </Link>
+            </Button>
         </div>
       )}
     </div>
