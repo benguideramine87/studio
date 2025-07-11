@@ -6,7 +6,7 @@ import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { useLanguage } from "@/context/language-context";
 import { mockSuggestions } from "@/lib/mock-data";
-import { Search, Languages, Sun, Moon, User } from "lucide-react";
+import { Search, Languages, Sun, Moon, User, LogOut } from "lucide-react";
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
 import { Input } from "./ui/input";
 import {
@@ -19,10 +19,12 @@ import {
 import { useState, useEffect } from "react";
 import { useAuth } from "@/context/auth-context";
 import Link from 'next/link';
+import { useRouter } from "next/navigation";
 
 export default function RightSidebar() {
   const { t, language, setLanguage } = useLanguage();
-  const { user } = useAuth();
+  const { user, logout } = useAuth();
+  const router = useRouter();
   const [isDarkMode, setIsDarkMode] = useState(false);
 
   useEffect(() => {
@@ -42,6 +44,11 @@ export default function RightSidebar() {
   
   const handleLanguageChange = (lang: string) => {
     setLanguage(lang as 'arabic' | 'english' | 'french');
+  }
+
+  const handleLogout = () => {
+    logout();
+    router.push('/');
   }
 
   return (
@@ -66,11 +73,15 @@ export default function RightSidebar() {
              {isDarkMode ? <Sun className="h-5 w-5" /> : <Moon className="h-5 w-5" />}
           </Button>
 
-          {!user && (
+          {!user ? (
             <Button variant="ghost" size="icon" asChild aria-label={t('login')}>
                 <Link href="/auth">
                     <User className="h-5 w-5" />
                 </Link>
+            </Button>
+          ) : (
+             <Button variant="ghost" size="icon" onClick={handleLogout} aria-label={t('logout')}>
+                <LogOut className="h-5 w-5" />
             </Button>
           )}
       </div>
