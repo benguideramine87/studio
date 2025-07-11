@@ -1,47 +1,44 @@
+
 "use client";
 
 import AppShell from "@/components/app-shell";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
-import { Settings, Languages, Sun, Moon, User, LogOut, ChevronRight, X, Gem } from "lucide-react";
+import { Settings, User, LogOut, ChevronRight, X, Gem, KeyRound, Bell } from "lucide-react";
 import { useLanguage } from "@/context/language-context";
 import { Switch } from "@/components/ui/switch";
-import { useState, useEffect } from "react";
+import { useState } from "react";
 import { useAuth } from "@/context/auth-context";
 import { useRouter } from "next/navigation";
 import { Button } from "@/components/ui/button";
 import Link from 'next/link';
-import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
+import LoginPrompt from "@/components/login-prompt";
+import { Separator } from "@/components/ui/separator";
 
 export default function SettingsPage() {
-  const { t, language, setLanguage } = useLanguage();
+  const { t } = useLanguage();
   const { user, logout } = useAuth();
   const router = useRouter();
-  const [isDarkMode, setIsDarkMode] = useState(false);
-
-  useEffect(() => {
-    const savedTheme = localStorage.getItem("theme");
-    const prefersDark = window.matchMedia("(prefers-color-scheme: dark)").matches;
-    const isDark = savedTheme === "dark" || (!savedTheme && prefersDark);
-    setIsDarkMode(isDark);
-    document.documentElement.classList.toggle("dark", isDark);
-  }, []);
-
-  const handleThemeChange = (isDark: boolean) => {
-    setIsDarkMode(isDark);
-    localStorage.setItem("theme", isDark ? "dark" : "light");
-    document.documentElement.classList.toggle("dark", isDark);
-    router.back();
-  };
-
-  const handleLanguageChange = (lang: "arabic" | "english" | "french") => {
-    setLanguage(lang);
-    router.back();
-  }
+  
+  // States for notification toggles
+  const [pushNotifications, setPushNotifications] = useState(true);
+  const [emailNotifications, setEmailNotifications] = useState(false);
+  const [inAppNotifications, setInAppNotifications] = useState(true);
 
   const handleLogout = () => {
     logout();
     router.push("/");
   };
+  
+  if (!user) {
+    return (
+        <AppShell>
+            <LoginPrompt
+                title={t('account_access_denied_title')}
+                description={t('settings_page_desc')}
+            />
+        </AppShell>
+    );
+  }
 
   return (
     <AppShell>
@@ -58,81 +55,72 @@ export default function SettingsPage() {
                 </Button>
             </CardTitle>
              <CardDescription>
-                {t('settings_page_desc', 'Manage your account and preferences.')}
+                {t('settings_page_desc')}
             </CardDescription>
           </CardHeader>
-          <CardContent className="space-y-4 pt-2">
-            <div className="flex items-center justify-between rounded-lg border p-4">
-              <div className="flex items-center gap-3">
-                <Languages className="h-5 w-5 text-muted-foreground" />
-                <label htmlFor="language-select" className="font-medium">{t('choose_language')}</label>
-              </div>
-              <Select value={language} onValueChange={(value) => handleLanguageChange(value as any)}>
-                <SelectTrigger id="language-select" className="w-auto sm:w-[180px]">
-                  <SelectValue />
-                </SelectTrigger>
-                <SelectContent>
-                  <SelectItem value="arabic">{t('arabic')}</SelectItem>
-                  <SelectItem value="english">{t('english')}</SelectItem>
-                  <SelectItem value="french">{t('french')}</SelectItem>
-                </SelectContent>
-              </Select>
-            </div>
-
-            <div className="flex items-center justify-between rounded-lg border p-4">
-              <div className="flex items-center gap-3">
-                {isDarkMode ? <Sun className="h-5 w-5 text-muted-foreground" /> : <Moon className="h-5 w-5 text-muted-foreground" />}
-                <label htmlFor="theme-switch" className="font-medium">{isDarkMode ? t('day_mode') : t('night_mode')}</label>
-              </div>
-              <Switch
-                id="theme-switch"
-                checked={isDarkMode}
-                onCheckedChange={handleThemeChange}
-                aria-label="Toggle theme"
-              />
-            </div>
-
-            {/* Guest User View */}
-            {!user && (
-              <Button variant="outline" className="h-auto w-full justify-between p-4 text-base font-medium" asChild>
-                <Link href="/auth">
-                  <div className="flex items-center gap-3">
-                    <User className="h-5 w-5 text-muted-foreground" />
-                    <span>{t('signup')}</span>
-                  </div>
-                  <ChevronRight className="h-5 w-5 text-muted-foreground" />
-                </Link>
-              </Button>
-            )}
-
-            {/* Logged-in User View */}
-            {user && (
-              <div className="space-y-2">
-                  <Button variant="outline" className="h-auto w-full justify-between p-4 text-base font-medium" asChild>
+          <CardContent className="space-y-6 pt-2">
+            
+            {/* Account Settings */}
+            <div className="space-y-4">
+                <h3 className="flex items-center gap-2 text-lg font-semibold"><User className="h-5 w-5" /> {t('account_settings_link')}</h3>
+                <Button variant="outline" className="h-auto w-full justify-between p-4" asChild>
                     <Link href="/account">
-                        <div className="flex items-center gap-3">
-                          <User className="h-5 w-5 text-muted-foreground" />
-                          <span>{t('account_settings_link')}</span>
-                        </div>
+                        <span>{t('edit_profile_link')}</span>
                         <ChevronRight className="h-5 w-5 text-muted-foreground" />
                     </Link>
-                  </Button>
+                </Button>
+                 <Button variant="outline" className="h-auto w-full justify-between p-4">
+                    <span>{t('change_password')}</span>
+                    <KeyRound className="h-5 w-5 text-muted-foreground" />
+                </Button>
+            </div>
 
-                {/* Upgrade Button (for regular users only) */}
+            <Separator />
+            
+            {/* Notification Settings */}
+            <div className="space-y-4">
+                <h3 className="flex items-center gap-2 text-lg font-semibold"><Bell className="h-5 w-5" /> {t('notifications_settings')}</h3>
+                <div className="flex items-center justify-between rounded-lg border p-4">
+                    <label htmlFor="push-notifications" className="font-medium">{t('push_notifications')}</label>
+                    <Switch
+                        id="push-notifications"
+                        checked={pushNotifications}
+                        onCheckedChange={setPushNotifications}
+                    />
+                </div>
+                <div className="flex items-center justify-between rounded-lg border p-4">
+                    <label htmlFor="email-notifications" className="font-medium">{t('email_notifications')}</label>
+                     <Switch
+                        id="email-notifications"
+                        checked={emailNotifications}
+                        onCheckedChange={setEmailNotifications}
+                    />
+                </div>
+                 <div className="flex items-center justify-between rounded-lg border p-4">
+                    <label htmlFor="inapp-notifications" className="font-medium">{t('in_app_notifications')}</label>
+                     <Switch
+                        id="inapp-notifications"
+                        checked={inAppNotifications}
+                        onCheckedChange={setInAppNotifications}
+                    />
+                </div>
+            </div>
+
+            <Separator />
+
+            {/* Premium and Logout */}
+             <div className="space-y-2">
                 {!user.isPremium && (
-                  <Button className="w-full justify-start p-4 text-base">
-                    <Gem className="h-5 w-5" />
+                  <Button className="w-full justify-start p-4 text-base bg-gradient-to-r from-primary to-yellow-400 text-primary-foreground hover:from-primary/90 hover:to-yellow-400/90">
+                    <Gem className="h-5 w-5 mr-2" />
                     <span>{t('upgrade_account')}</span>
                   </Button>
                 )}
-
-                {/* Logout Button (for all logged-in users) */}
                 <Button variant="outline" className="w-full justify-start p-4 text-base" onClick={handleLogout}>
-                  <LogOut className="h-5 w-5 text-muted-foreground" />
+                  <LogOut className="h-5 w-5 mr-2 text-muted-foreground" />
                   <span>{t('logout')}</span>
                 </Button>
               </div>
-            )}
 
           </CardContent>
         </Card>

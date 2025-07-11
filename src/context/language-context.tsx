@@ -159,9 +159,13 @@ const translations: Record<string, Record<Language, string>> = {
     'login_prompt': { arabic: 'سجل الدخول أو أنشئ حسابًا جديدًا لمشاركة التقارير والتفاعل مع مجتمعك.', english: 'Log in or create a new account to share reports and interact with your community.', french: 'Connectez-vous ou créez un nouveau compte pour partager des rapports et interagir avec votre communauté.' },
     
     // Settings Page
-    'settings_page_wip': { arabic: 'صفحة الإعدادات قيد الإنشاء.', english: 'Settings page is under construction.', french: 'La page des paramètres est en construction.' },
     'settings_page_desc': { arabic: 'إدارة حسابك وتفضيلاتك.', english: 'Manage your account and preferences.', french: 'Gérez votre compte et vos préférences.' },
-
+    'edit_profile_link': { arabic: 'تعديل الملف الشخصي', english: 'Edit Profile', french: 'Modifier le profil' },
+    'change_password': { arabic: 'تغيير كلمة المرور', english: 'Change Password', french: 'Changer le mot de passe' },
+    'notifications_settings': { arabic: 'إعدادات الإشعارات', english: 'Notifications Settings', french: 'Paramètres des notifications' },
+    'push_notifications': { arabic: 'إشعارات الدفع', english: 'Push Notifications', french: 'Notifications Push' },
+    'email_notifications': { arabic: 'الإشعارات عبر البريد الإلكتروني', english: 'Email Notifications', french: 'Notifications par e-mail' },
+    'in_app_notifications': { arabic: 'الإشعارات داخل التطبيق', english: 'In-app Notifications', french: 'Notifications in-app' },
 
     // Post Card
     'advertisement': { arabic: 'إعلان ممول', english: 'Sponsored Ad', french: 'Publicité sponsorisée' },
@@ -334,5 +338,6 @@ export const useLanguage = () => {
 };
 
     
+
 
 
