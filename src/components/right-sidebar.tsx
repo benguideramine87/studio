@@ -55,10 +55,10 @@ export default function RightSidebar() {
     <>
       <div className="flex w-full items-center gap-2">
         <div className="relative w-full">
-            <Search className="absolute rtl:right-4 ltr:left-4 top-1/2 -translate-y-1/2 h-5 w-5 text-muted-foreground" />
+            <Search className="absolute left-4 rtl:right-4 rtl:left-auto top-1/2 -translate-y-1/2 h-5 w-5 text-muted-foreground" />
             <Input 
                 placeholder={t('search') + '...'}
-                className="rounded-full rtl:pr-12 ltr:pl-12"
+                className="rounded-full pl-12 rtl:pr-12"
             />
         </div>
         <div className="flex items-center gap-1">

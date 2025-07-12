@@ -133,10 +133,10 @@ export default function MapPage() {
                     </div>
                      <div className="flex flex-col sm:flex-row gap-2 w-full sm:w-auto">
                         <form onSubmit={handleSearch} className="relative w-full sm:w-auto">
-                            <Search className="absolute rtl:right-3 ltr:left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-muted-foreground" />
+                            <Search className="absolute left-3 right-auto rtl:right-3 rtl:left-auto top-1/2 -translate-y-1/2 h-4 w-4 text-muted-foreground" />
                             <Input 
                                 placeholder={t('search_by_city')} 
-                                className="rtl:pr-10 ltr:pl-10 w-full sm:w-[180px]" 
+                                className="pl-10 rtl:pr-10 w-full sm:w-[180px]" 
                                 value={citySearch}
                                 onChange={(e) => setCitySearch(e.target.value)}
                             />

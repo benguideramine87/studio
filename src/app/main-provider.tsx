@@ -10,7 +10,7 @@ function AppInitializer({ children }: { children: ReactNode }) {
 
   useEffect(() => {
     document.documentElement.lang = language;
-    document.documentElement.dir = 'ltr';
+    document.documentElement.dir = language === 'arabic' ? 'rtl' : 'ltr';
   }, [language]);
 
   return <>{children}</>;
