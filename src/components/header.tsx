@@ -2,12 +2,13 @@
 "use client"
 
 import Link from "next/link";
-import { Search, Bell, Settings } from "lucide-react";
+import { Search, Bell } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { cn } from "@/lib/utils";
 import { useLanguage } from "@/context/language-context";
 import SearchPopover from "@/components/search-popover";
 import { Logo } from "./logo";
+import SettingsPopover from "./settings-popover";
 
 export default function Header({ className }: { className?: string }) {
   const { t } = useLanguage();
@@ -31,11 +32,7 @@ export default function Header({ className }: { className?: string }) {
               <Bell className="h-6 w-6" />
           </Link>
         </Button>
-        <Button variant="ghost" size="icon" aria-label={t('settings')} className="text-black dark:text-white" asChild>
-          <Link href="/settings">
-            <Settings className="h-6 w-6" />
-          </Link>
-        </Button>
+        <SettingsPopover />
       </div>
     </header>
   );
