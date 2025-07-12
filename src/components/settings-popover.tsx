@@ -16,7 +16,7 @@ import {
   DropdownMenuTrigger,
 } from "@/components/ui/dropdown-menu";
 import { Button } from "@/components/ui/button";
-import { Languages, LogIn, LogOut, Moon, Settings, Sun, User } from "lucide-react";
+import { Languages, LogIn, LogOut, Moon, Settings, Sun, User, MoreHorizontal } from "lucide-react";
 import { useLanguage } from "@/context/language-context";
 import { useAuth } from "@/context/auth-context";
 import { useEffect, useState } from "react";
@@ -57,7 +57,7 @@ export default function SettingsPopover() {
     <DropdownMenu>
       <DropdownMenuTrigger asChild>
         <Button variant="ghost" size="icon" aria-label={t('settings')} className="text-black dark:text-white">
-          <Settings className="h-6 w-6" />
+          <MoreHorizontal className="h-6 w-6" />
         </Button>
       </DropdownMenuTrigger>
       <DropdownMenuContent align="end">
@@ -95,6 +95,13 @@ export default function SettingsPopover() {
                 <span>{t('my_account')}</span>
               </Link>
             </DropdownMenuItem>
+             <DropdownMenuItem asChild>
+              <Link href="/settings">
+                <Settings className="mr-2 h-4 w-4" />
+                <span>{t('advanced_settings')}</span>
+              </Link>
+            </DropdownMenuItem>
+            <DropdownMenuSeparator />
             <DropdownMenuItem onClick={handleLogout}>
               <LogOut className="mr-2 h-4 w-4" />
               <span>{t('logout')}</span>

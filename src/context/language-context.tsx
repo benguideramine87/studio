@@ -166,6 +166,8 @@ const translations: Record<string, Record<Language, string>> = {
     'push_notifications': { arabic: 'إشعارات الدفع', english: 'Push Notifications', french: 'Notifications Push' },
     'email_notifications': { arabic: 'الإشعارات عبر البريد الإلكتروني', english: 'Email Notifications', french: 'Notifications par e-mail' },
     'in_app_notifications': { arabic: 'الإشعارات داخل التطبيق', english: 'In-app Notifications', french: 'Notifications in-app' },
+    'advanced_settings': { arabic: 'إعدادات متقدمة', english: 'Advanced Settings', french: 'Paramètres avancés' },
+
 
     // Post Card
     'advertisement': { arabic: 'إعلان ممول', english: 'Sponsored Ad', french: 'Publicité sponsorisée' },
@@ -246,7 +248,7 @@ const translations: Record<string, Record<Language, string>> = {
     // Rankings Page (now integrated into stats)
     'rankings': { arabic: 'التصنيف', english: 'Rankings', french: 'Classements' },
     'rankings_page_desc': { arabic: 'قارن أداء المدن بناءً على المقاييس الرئيسية مثل سرعة الاستجابة وحل البلاغات.', english: 'Compare city performance based on key metrics like response speed and report resolution.', french: 'Comparez les performances des villes en fonction de métriques clés comme la vitesse de réponse et la résolution des rapports.' },
-    'rankings_page_desc_citizen': { arabic: 'الترتيب يعتمد بشكل مباشر على تقييمات المواطنين لجودة الحياة في مدنهم.', english: 'Ranking is based directly on citizens\' quality of life ratings in their cities.', french: 'Le classement est basé directement sur les évaluations de la qualité de vie des citoyens dans leurs villes.' },
+    'rankings_page_desc_citizen': { arabic: 'الترتيب يعتمد بشكل مباشر على تقييمات المواطنين لجودة الحياة في مدنهم.', english: 'Ranking is based directly on citizens\' quality of life ratings in their cities.', french: 'Le classement est basé directement sur les évaluations de la qualité de vie des citoyens dans leur villes.' },
     'city_rankings_for_country': { arabic: 'تصنيف المدن في {0}', english: 'City Rankings for {0}', french: 'Classement des villes pour {0}' },
     'table_rank': { arabic: 'الترتيب', english: 'Rank', french: 'Rang' },
     'table_city': { arabic: 'المدينة', english: 'City', french: 'Ville' },
@@ -338,6 +340,7 @@ export const useLanguage = () => {
 };
 
     
+
 
 
 
