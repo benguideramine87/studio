@@ -62,17 +62,6 @@ export default function LeftSidebar() {
               </Button>
             );
           })}
-          {user && (
-            <Button
-              variant="ghost"
-              className="w-auto justify-center rounded-full p-3 text-xl xl:w-full xl:justify-start xl:px-4 xl:py-3"
-              onClick={handleLogout}
-              title={t('logout')}
-            >
-              <LogOut className="h-7 w-7" />
-              <span className="hidden font-bold xl:block">{t('logout')}</span>
-            </Button>
-          )}
         </nav>
         <div className="mt-4 px-2">
             <Button className="w-full rounded-full py-3 text-lg font-bold" asChild>
