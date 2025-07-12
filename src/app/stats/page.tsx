@@ -5,7 +5,7 @@ import { useMemo, useState } from "react";
 import AppShell from "@/components/app-shell";
 import { Card, CardContent, CardHeader, CardTitle, CardDescription, CardFooter } from "@/components/ui/card";
 import { useLanguage } from "@/context/language-context";
-import { TrendingUp, Search, Trophy } from "lucide-react";
+import { TrendingUp, Trophy, Filter } from "lucide-react";
 import { mockPosts, mockCityRankings } from "@/lib/mock-data";
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/components/ui/table";
 import type { Post } from "@/lib/types";
@@ -24,6 +24,7 @@ import { countries } from "@/lib/countries";
 import { Button } from "@/components/ui/button";
 import StarRating from "@/components/star-rating";
 import { Sheet, SheetContent, SheetDescription, SheetHeader, SheetTitle, SheetTrigger } from "@/components/ui/sheet";
+import { Label } from "@/components/ui/label";
 
 const pieChartConfig = {
     solved: {
@@ -50,16 +51,23 @@ const barChartConfig = {
 export default function StatsPage() {
   const { t } = useLanguage();
   const { user } = useAuth();
+
+  const [isFilterSheetOpen, setIsFilterSheetOpen] = useState(false);
+
+  // Filter states
   const [timeRange, setTimeRange] = useState("all");
   const [selectedCountry, setSelectedCountry] = useState<string | undefined>(user ? "SA" : undefined);
   const [citySearch, setCitySearch] = useState("");
-  const [selectedCity, setSelectedCity] = useState(user?.city || "الرياض");
+  
+  // The city that is actively being displayed
+  const [activeCity, setActiveCity] = useState(user?.city || "الرياض");
 
   const handleSearch = (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
     if (citySearch.trim()) {
-      setSelectedCity(citySearch.trim());
+      setActiveCity(citySearch.trim());
     }
+    setIsFilterSheetOpen(false); // Close sheet after search
   };
   
   const filteredPosts = useMemo(() => {
@@ -86,7 +94,7 @@ export default function StatsPage() {
     }
     
     return mockPosts.filter(post => {
-      const cityMatch = post.location?.includes(selectedCity);
+      const cityMatch = post.location?.includes(activeCity);
       if (!cityMatch) {
         return false;
       }
@@ -97,7 +105,7 @@ export default function StatsPage() {
 
       return true;
     });
-  }, [timeRange, selectedCity]);
+  }, [timeRange, activeCity]);
 
   const rankings = useMemo(() => {
     return mockCityRankings
@@ -106,8 +114,8 @@ export default function StatsPage() {
   }, []);
 
   const cityData = useMemo(() => {
-    return rankings.find(c => c.city === selectedCity);
-  }, [selectedCity, rankings]);
+    return rankings.find(c => c.city === activeCity);
+  }, [activeCity, rankings]);
 
   const totalReports = filteredPosts.filter(p => p.type === 'problem').length;
   const solvedReports = filteredPosts.filter(p => p.type === 'problem' && p.problemStatus === 'solved').length;
@@ -153,49 +161,74 @@ export default function StatsPage() {
         <div className="flex flex-col gap-4">
             <Card>
                 <CardHeader>
-                    <div className="flex flex-col sm:flex-row justify-between items-start gap-4">
+                    <div className="flex justify-between items-start gap-4">
                         <div className="flex-1">
                             <CardTitle className="flex items-center gap-2">
                                 <TrendingUp />
-                                {t('statistics_for_city', selectedCity)}
+                                {t('statistics_for_city', activeCity)}
                             </CardTitle>
                              <CardDescription>{t('statistics_page_desc')}</CardDescription>
                         </div>
-                        <div className="flex w-full flex-col items-stretch gap-2 sm:w-auto sm:min-w-[220px]">
-                           <Select value={selectedCountry} onValueChange={setSelectedCountry}>
-                                <SelectTrigger>
-                                    <SelectValue placeholder={t('country_placeholder')} />
-                                </SelectTrigger>
-                                <SelectContent>
-                                    {countries.map(c => <SelectItem key={c.value} value={c.value}>{t(c.labelKey)}</SelectItem>)}
-                                </SelectContent>
-                            </Select>
-                            <form onSubmit={handleSearch} className="flex gap-2">
-                                <div className="relative w-full">
-                                    <Search className="absolute rtl:right-3 ltr:left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-muted-foreground" />
-                                    <Input 
-                                        placeholder={t('search_by_city')} 
-                                        className="rtl:pr-10 ltr:pl-10" 
-                                        disabled={!selectedCountry}
-                                        value={citySearch}
-                                        onChange={(e) => setCitySearch(e.target.value)}
-                                    />
+                        
+                        <Sheet open={isFilterSheetOpen} onOpenChange={setIsFilterSheetOpen}>
+                            <SheetTrigger asChild>
+                                <Button variant="outline" size="icon">
+                                    <Filter className="h-4 w-4" />
+                                </Button>
+                            </SheetTrigger>
+                            <SheetContent>
+                                <SheetHeader>
+                                    <SheetTitle>{t('search_advanced')}</SheetTitle>
+                                    <SheetDescription>{t('statistics_page_desc')}</SheetDescription>
+                                </SheetHeader>
+                                <div className="py-4 space-y-4">
+                                    <div className="space-y-2">
+                                        <Label>{t('country')}</Label>
+                                        <Select value={selectedCountry} onValueChange={setSelectedCountry}>
+                                            <SelectTrigger>
+                                                <SelectValue placeholder={t('country_placeholder')} />
+                                            </SelectTrigger>
+                                            <SelectContent>
+                                                {countries.map(c => <SelectItem key={c.value} value={c.value}>{t(c.labelKey)}</SelectItem>)}
+                                            </SelectContent>
+                                        </Select>
+                                    </div>
+
+                                    <form onSubmit={handleSearch} className="space-y-2">
+                                         <Label htmlFor="city-search-input">{t('city')}</Label>
+                                         <div className="flex gap-2">
+                                            <Input 
+                                                id="city-search-input"
+                                                placeholder={t('search_by_city')} 
+                                                disabled={!selectedCountry}
+                                                value={citySearch}
+                                                onChange={(e) => setCitySearch(e.target.value)}
+                                            />
+                                            <Button type="submit" disabled={!citySearch.trim()}>{t('search')}</Button>
+                                         </div>
+                                    </form>
+
+                                    <div className="space-y-2">
+                                        <Label>{t('time_range')}</Label>
+                                        <Select value={timeRange} onValueChange={(value) => {
+                                            setTimeRange(value);
+                                            setIsFilterSheetOpen(false);
+                                        }}>
+                                            <SelectTrigger>
+                                                <SelectValue placeholder={t('time_range')} />
+                                            </SelectTrigger>
+                                            <SelectContent>
+                                                <SelectItem value="day">{t('last_24_hours')}</SelectItem>
+                                                <SelectItem value="week">{t('last_week')}</SelectItem>
+                                                <SelectItem value="month">{t('last_month')}</SelectItem>
+                                                <SelectItem value="3months">{t('last_3_months')}</SelectItem>
+                                                <SelectItem value="all">{t('all_time')}</SelectItem>
+                                            </SelectContent>
+                                        </Select>
+                                    </div>
                                 </div>
-                                <Button type="submit" variant="outline" disabled={!citySearch.trim()}>{t('search')}</Button>
-                            </form>
-                           <Select value={timeRange} onValueChange={setTimeRange}>
-                                <SelectTrigger>
-                                    <SelectValue placeholder={t('time_range')} />
-                                </SelectTrigger>
-                                <SelectContent>
-                                    <SelectItem value="day">{t('last_24_hours')}</SelectItem>
-                                    <SelectItem value="week">{t('last_week')}</SelectItem>
-                                    <SelectItem value="month">{t('last_month')}</SelectItem>
-                                    <SelectItem value="3months">{t('last_3_months')}</SelectItem>
-                                    <SelectItem value="all">{t('all_time')}</SelectItem>
-                                </SelectContent>
-                            </Select>
-                        </div>
+                            </SheetContent>
+                        </Sheet>
                     </div>
                 </CardHeader>
             </Card>
@@ -203,7 +236,7 @@ export default function StatsPage() {
             {!(cityData || hasData) ? (
                  <Card>
                     <CardContent className="py-16 text-center text-muted-foreground">
-                        <p>{t('no_stats_for_city', selectedCity)}</p>
+                        <p>{t('no_stats_for_city', activeCity)}</p>
                     </CardContent>
                 </Card>
             ) : (
@@ -229,7 +262,7 @@ export default function StatsPage() {
                                     <SheetTrigger asChild>
                                         <Button variant="link">{t('view_full_rankings')}</Button>
                                     </SheetTrigger>
-                                    <SheetContent side="bottom">
+                                    <SheetContent side="bottom" className="h-[80%]">
                                         <SheetHeader className="text-left">
                                             <SheetTitle className="flex items-center gap-2">
                                                 <Trophy />
@@ -239,7 +272,7 @@ export default function StatsPage() {
                                                 {t('rankings_page_desc_citizen')}
                                             </SheetDescription>
                                         </SheetHeader>
-                                        <div className="py-4">
+                                        <div className="py-4 overflow-auto h-[calc(100%-80px)]">
                                             <Table>
                                                 <TableHeader>
                                                     <TableRow>
@@ -275,7 +308,7 @@ export default function StatsPage() {
                                         <span>{t('number_of_reports')}</span>
                                         <span className="text-2xl font-bold">{totalReports}</span>
                                     </CardTitle>
-                                    <CardDescription>{t('number_of_reports_desc', selectedCity)}</CardDescription>
+                                    <CardDescription>{t('number_of_reports_desc', activeCity)}</CardDescription>
                                 </CardHeader>
                                 <CardContent>
                                     <ChartContainer config={barChartConfig} className="h-[350px] w-full">
@@ -362,7 +395,7 @@ export default function StatsPage() {
                             <Card>
                                 <CardHeader>
                                     <CardTitle>{t('problems_by_type')}</CardTitle>
-                                    <CardDescription>{t('problems_by_type_desc', selectedCity)}</CardDescription>
+                                    <CardDescription>{t('problems_by_type_desc', activeCity)}</CardDescription>
                                 </CardHeader>
                                 <CardContent className="pt-2">
                                     <Table>
@@ -398,5 +431,4 @@ export default function StatsPage() {
     </AppShell>
   );
 }
-
     
