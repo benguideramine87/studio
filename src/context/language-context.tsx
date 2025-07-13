@@ -31,7 +31,6 @@ const translations: Record<string, Record<Language, string>> = {
     'keywords': { arabic: 'كلمات مفتاحية', english: 'Keywords', french: 'Mots-clés' },
     'search': { arabic: 'بحث', english: 'Search', french: 'Rechercher' },
     'notifications': { arabic: 'الإشعارات', english: 'Notifications', french: 'Notifications' },
-    'app_name': { arabic: 'مدينتي', english: 'MY CITY', french: 'MA VILLE' },
     'keywords_placeholder': { arabic: 'ابحث عن أي شيء...', english: 'Search for anything...', french: 'Rechercher quelque chose...' },
     'add_reply_placeholder': { arabic: 'أضف رداً...', english: 'Add a reply...', french: 'Ajouter une réponse...' },
     
@@ -56,8 +55,6 @@ const translations: Record<string, Record<Language, string>> = {
     'no_posts_yet': { arabic: 'لا توجد منشورات حتى الآن.', english: 'No posts yet.', french: 'Aucune publication pour le moment.' },
     'no_replies_yet': { arabic: 'لا توجد ردود حتى الآن.', english: 'No replies yet.', french: 'Aucune réponse pour le moment.' },
     'no_likes_yet': { arabic: 'لا توجد إعجابات حتى الآن.', english: 'No likes yet.', french: 'Aucun "J\'aime" pour le moment.' },
-    'your_city_rating_title': { arabic: 'تقييمك لمدينة {0}', english: 'Your Rating for {0}', french: 'Votre évaluation pour {0}' },
-    'your_city_rating_desc': { arabic: 'يساهم تقييمك في التصنيف العام للمدينة.', english: 'Your rating contributes to the city\'s overall ranking.', french: 'Votre évaluation contribue au classement général de la ville.' },
     'my_cities': { arabic: 'مدني', english: 'My Cities', french: 'Mes Villes' },
     'my_cities_desc': { arabic: 'إدارة قائمة المدن التي تهتم بها.', english: 'Manage the list of cities you are interested in.', french: 'Gérez la liste des villes qui vous intéressent.' },
     'manage_cities': { arabic: 'إدارة', english: 'Manage', french: 'Gérer' },
@@ -339,6 +336,7 @@ export const useLanguage = () => {
 };
 
     
+
 
 
 
