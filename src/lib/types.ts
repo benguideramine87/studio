@@ -17,9 +17,6 @@ export type User = {
   sector?: string;
   occupation?: string;
   education?: string;
-  rating?: number;
-  reviewCount?: number;
-  cityRating?: number; // This might be deprecated or re-thought
 };
 
 export type Comment = {

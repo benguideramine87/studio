@@ -56,7 +56,6 @@ const translations: Record<string, Record<Language, string>> = {
     'no_posts_yet': { arabic: 'لا توجد منشورات حتى الآن.', english: 'No posts yet.', french: 'Aucune publication pour le moment.' },
     'no_replies_yet': { arabic: 'لا توجد ردود حتى الآن.', english: 'No replies yet.', french: 'Aucune réponse pour le moment.' },
     'no_likes_yet': { arabic: 'لا توجد إعجابات حتى الآن.', english: 'No likes yet.', french: 'Aucun "J\'aime" pour le moment.' },
-    'rating_from_reviews': { arabic: '{0} من {1} تقييم', english: '{0} from {1} reviews', french: '{0} sur {1} avis' },
     'your_city_rating_title': { arabic: 'تقييمك لمدينة {0}', english: 'Your Rating for {0}', french: 'Votre évaluation pour {0}' },
     'your_city_rating_desc': { arabic: 'يساهم تقييمك في التصنيف العام للمدينة.', english: 'Your rating contributes to the city\'s overall ranking.', french: 'Votre évaluation contribue au classement général de la ville.' },
     'my_cities': { arabic: 'مدني', english: 'My Cities', french: 'Mes Villes' },
@@ -340,6 +339,7 @@ export const useLanguage = () => {
 };
 
     
+
 
 
 

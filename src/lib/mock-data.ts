@@ -15,8 +15,6 @@ export const mockUser: User = {
   birthDate: new Date('1990-05-15'),
   occupation: 'مهندس برمجيات',
   education: 'جامعة الملك سعود',
-  rating: 4.5,
-  reviewCount: 120,
 };
 
 export const mockUsers: User[] = [
@@ -56,8 +54,6 @@ export const mockUsers: User[] = [
     isPremium: true,
     cities: ['الرياض'],
     country: 'المملكة العربية السعودية',
-    rating: 4.2,
-    reviewCount: 530,
   },
   {
     id: 'user-5',
@@ -68,8 +64,6 @@ export const mockUsers: User[] = [
     isPremium: true,
     cities: ['الرياض'],
     country: 'المملكة العربية السعودية',
-    rating: 4.8,
-    reviewCount: 88,
   }
 ];
 
