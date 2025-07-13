@@ -266,11 +266,25 @@ const translations: Record<string, Record<Language, string>> = {
     'posting_access_denied_desc': { arabic: 'يرجى تسجيل الدخول أو إنشاء حساب لتتمكن من نشر البلاغات والأخبار.', english: 'Please log in or create an account to post reports and news.', french: 'Veuillez vous connecter ou créer un compte pour publier des rapports et des actualités.' },
     'notifications_access_denied_title': { arabic: 'الإشعارات خاصة بالأعضاء', english: 'Notifications for Members Only', french: 'Notifications pour les membres seulement' },
     'notifications_access_denied_desc': { arabic: 'يرجى تسجيل الدخول لعرض إشعاراتك.', english: 'Please log in to view your notifications.', french: 'Veuillez vous connecter pour voir vos notifications.' },
+    
+    // Admin Panel
     'admin_panel': { arabic: 'لوحة التحكم', english: 'Admin Panel', french: 'Panneau d\'administration' },
     'admin_access_denied_title': { arabic: 'الوصول مرفوض', english: 'Access Denied', french: 'Accès Refusé' },
     'admin_access_denied_desc': { arabic: 'هذه الصفحة مخصصة للمديرين فقط.', english: 'This page is for administrators only.', french: 'Cette page est réservée aux administrateurs.' },
-    'reports_list': { arabic: 'قائمة البلاغات', english: 'Reports List', french: 'Liste des signalements' },
-    'no_reports_to_review': { arabic: 'لا توجد بلاغات للمراجعة حالياً.', english: 'No reports to review at this time.', french: 'Aucun rapport à examiner pour le moment.' },
+    'admin_panel_desc': { arabic: 'إدارة البلاغات والمستخدمين والمحتوى في التطبيق.', english: 'Manage reports, users, and content in the application.', french: 'Gérez les rapports, les utilisateurs et le contenu dans l\'application.' },
+    'reports_management': { arabic: 'إدارة البلاغات', english: 'Reports Management', french: 'Gestion des signalements' },
+    'users_management': { arabic: 'إدارة المستخدمين', english: 'Users Management', french: 'Gestion des utilisateurs' },
+    'table_report_content': { arabic: 'محتوى البلاغ', english: 'Report Content', french: 'Contenu du signalement' },
+    'table_user': { arabic: 'المستخدم', english: 'User', french: 'Utilisateur' },
+    'table_status': { arabic: 'الحالة', english: 'Status', french: 'Statut' },
+    'table_actions': { arabic: 'الإجراءات', english: 'Actions', french: 'Actions' },
+    'status_updated_success': { arabic: 'تم تحديث الحالة بنجاح', english: 'Status updated successfully', french: 'Statut mis à jour avec succès' },
+    'post_deleted_success': { arabic: 'تم حذف المنشور بنجاح', english: 'Post deleted successfully', french: 'Publication supprimée avec succès' },
+    'user_deleted_success': { arabic: 'تم حذف المستخدم بنجاح', english: 'User deleted successfully', french: 'Utilisateur supprimé avec succès' },
+    'table_account_type': { arabic: 'نوع الحساب', english: 'Account Type', french: 'Type de compte' },
+    'premium_account': { arabic: 'حساب مميز', english: 'Premium Account', french: 'Compte Premium' },
+    'regular_account': { arabic: 'حساب عادي', english: 'Regular Account', french: 'Compte standard' },
+    'cannot_delete_self': { arabic: 'لا يمكنك حذف حساب المدير الخاص بك.', english: 'You cannot delete your own admin account.', french: 'Vous ne pouvez pas supprimer votre propre compte administrateur.' },
 
     // AI Related (Shared)
     'category': { arabic: 'التصنيف', english: 'Category', french: 'Catégorie' },
