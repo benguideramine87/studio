@@ -48,7 +48,7 @@ export default function SettingsPage() {
             <CardTitle className="flex items-center justify-between gap-2">
                 <div className="flex items-center gap-2">
                     <Settings />
-                    {t('settings')}
+                    {t('advanced_settings')}
                 </div>
                 <Button variant="ghost" size="icon" onClick={() => router.back()} aria-label={t('close')}>
                     <X className="h-5 w-5" />
