@@ -15,13 +15,8 @@ import { mockTrends } from "@/lib/mock-data";
 export default function LeftSidebar() {
   const pathname = usePathname();
   const { t } = useLanguage();
-  const { user, logout } = useAuth();
+  const { user } = useAuth();
   const router = useRouter();
-
-  const handleLogout = () => {
-    logout();
-    router.push("/");
-  };
 
   const navItems = [
     { href: "/", label: t("home"), icon: Home },
@@ -39,7 +34,7 @@ export default function LeftSidebar() {
         <div className="flex h-32 items-center px-2 xl:px-4">
           <Link href="/">
             <div className="inline-block">
-                <Logo className="hidden h-12 w-auto xl:block" />
+                <Logo className="hidden h-auto w-auto xl:block" />
             </div>
              <div className="flex justify-center xl:hidden">
                 <LogoIcon className="h-10 w-10" />
