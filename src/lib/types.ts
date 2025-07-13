@@ -32,7 +32,7 @@ export type Post = {
   content: string;
   mediaUrl?: string;
   mediaType?: 'image' | 'video';
-  type: 'news' | 'problem' | 'notification' | 'ad';
+  type: 'post' | 'problem' | 'ad'; // Simplified post types
   problemType?: 'roads' | 'sanitation' | 'public_lighting' | 'green_spaces' | 'other';
   location: string;
   problemStatus?: 'pending' | 'received' | 'solved';

@@ -125,7 +125,7 @@ export const mockPosts: Post[] = [
     id: 'post-2',
     user: mockUsers[3],
     content: 'تم بحمد الله إصلاح الحفرة في شارع الملك فهد. شكراً لجهود بلدية الرياض وتعاون السكان.',
-    type: 'news',
+    type: 'post',
     location: 'الرياض, السعودية',
     stats: {
       likes: 150,
@@ -139,7 +139,7 @@ export const mockPosts: Post[] = [
     id: 'post-5',
     user: mockUsers[3], // بلدية الرياض (premium)
     content: 'إعلام: سيتم قطع المياه عن حي العليا غداً من الساعة 8 صباحاً إلى 2 ظهراً لأعمال الصيانة. نرجو من السكان أخذ احتياطاتهم.',
-    type: 'notification',
+    type: 'post',
     location: 'الرياض, السعودية',
     stats: {
       likes: 200,

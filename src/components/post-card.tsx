@@ -239,6 +239,8 @@ export default function PostCard({ post, currentUser, isDetailView = false }: Po
     );
   }
 
+  const postTypeLabel = post.type === 'problem' ? 'problem' : 'post';
+
 
   return (
     <CardWrapper>
@@ -257,7 +259,7 @@ export default function PostCard({ post, currentUser, isDetailView = false }: Po
                 </div>
                 {!isAd && (
                     <div className="flex items-center gap-2 flex-shrink-0">
-                        <Badge variant="outline" className="whitespace-nowrap text-primary border-primary">{t(post.type)}</Badge>
+                        <Badge variant="outline" className="whitespace-nowrap text-primary border-primary">{t(postTypeLabel)}</Badge>
                         <DropdownMenu>
                             <DropdownMenuTrigger asChild>
                             <Button variant="ghost" size="icon" className="h-8 w-8 flex-shrink-0" onClick={(e) => { e.stopPropagation(); e.preventDefault(); }}>
@@ -420,5 +422,3 @@ export default function PostCard({ post, currentUser, isDetailView = false }: Po
     </CardWrapper>
   );
 }
-
-    
