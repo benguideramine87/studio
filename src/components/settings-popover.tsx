@@ -89,12 +89,6 @@ export default function SettingsPopover() {
 
         {user ? (
           <>
-            <DropdownMenuItem asChild>
-              <Link href="/account">
-                <User className="mr-2 h-4 w-4" />
-                <span>{t('my_account')}</span>
-              </Link>
-            </DropdownMenuItem>
              <DropdownMenuItem asChild>
               <Link href="/settings">
                 <Settings className="mr-2 h-4 w-4" />
