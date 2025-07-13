@@ -434,7 +434,7 @@ export default function AuthPage() {
     <div className="flex min-h-screen items-center justify-center bg-background p-4">
       <div className="w-full max-w-md">
          <div className="text-center mb-6 flex flex-col items-center">
-            <Logo className="h-10 w-auto text-primary" />
+            <Logo />
             <p className="text-muted-foreground mt-2">{t('welcome_message')}</p>
         </div>
         <Tabs defaultValue="login" className="w-full">

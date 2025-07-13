@@ -1,20 +1,24 @@
 
 "use client";
 
-import Image from "next/image";
 import { cn } from "@/lib/utils";
+import { useLanguage } from "@/context/language-context";
 
 export function Logo({ className, ...props }: React.HTMLAttributes<HTMLDivElement>) {
+  const { t } = useLanguage();
 
   return (
     <div className={cn("text-black dark:text-white", className)} {...props}>
-        <Image src="/logo.svg" alt="MY CITY Logo" width={130} height={35} priority />
+        <span className="font-headline font-bold text-3xl tracking-tight">{t('app_name')}</span>
     </div>
   );
 }
 
 export function LogoIcon({ className, ...props }: React.SVGProps<SVGSVGElement>) {
-  return (
-    <Image src="/logo.svg" alt="MY CITY Logo" width={40} height={40} priority className={cn(className)} {...props} />
-  );
+    const { t } = useLanguage();
+    return (
+        <div className={cn("text-black dark:text-white", className)} {...props}>
+            <span className="font-headline font-bold text-2xl tracking-tight">{t('app_name')}</span>
+        </div>
+    );
 }

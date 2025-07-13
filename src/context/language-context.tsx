@@ -13,6 +13,7 @@ interface LanguageContextType {
 
 // Simple dictionary for translations
 const translations: Record<string, Record<Language, string>> = {
+    'app_name': { arabic: 'مدينتي', english: 'MY CITY', french: 'MA VILLE' },
     'close': { arabic: 'إغلاق', english: 'Close', french: 'Fermer' },
     // Header
     'settings': { arabic: 'الإعدادات', english: 'Settings', french: 'Paramètres' },
@@ -334,11 +335,3 @@ export const useLanguage = () => {
   }
   return context;
 };
-
-    
-
-
-
-
-
-

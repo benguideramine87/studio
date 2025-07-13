@@ -19,7 +19,7 @@ export default function Header({ className }: { className?: string }) {
       className
     )}>
       <Link href="/">
-        <Logo className="h-auto w-auto" />
+        <Logo />
       </Link>
       <div className="flex items-center gap-2">
         <SearchPopover>

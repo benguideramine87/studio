@@ -37,7 +37,7 @@ export default function LeftSidebar() {
                 <Logo className="hidden h-auto w-auto xl:block" />
             </div>
              <div className="flex justify-center xl:hidden">
-                <LogoIcon className="h-10 w-10" />
+                <LogoIcon />
             </div>
           </Link>
         </div>
