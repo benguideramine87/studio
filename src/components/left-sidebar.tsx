@@ -3,7 +3,7 @@
 
 import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
-import { Home, BarChart3, Bell, User, Settings, LogOut, PenSquare, Map, Shield } from "lucide-react";
+import { Home, BarChart3, Bell, User, Settings, PenSquare, Map, Shield } from "lucide-react";
 import { useLanguage } from "@/context/language-context";
 import { useAuth } from "@/context/auth-context";
 import { Button } from "./ui/button";
