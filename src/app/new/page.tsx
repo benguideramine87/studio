@@ -240,7 +240,7 @@ export default function NewPostPage() {
                         onChange={handleFileChange}
                     />
                     {imagePreview ? (
-                        <img src={imagePreview} alt="معاينة الصورة" className="max-h-40 mx-auto rounded-md" />
+                        <img src={imagePreview} alt={t('image_preview_alt')} className="max-h-40 mx-auto rounded-md" />
                     ) : (
                         <div className='text-muted-foreground'>
                             <UploadCloud className="mx-auto h-12 w-12" />
@@ -418,5 +418,3 @@ export default function NewPostPage() {
     </AppShell>
   );
 }
-
-    

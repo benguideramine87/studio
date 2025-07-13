@@ -119,7 +119,7 @@ const translations: Record<string, Record<Language, string>> = {
     'create_new_post': { arabic: 'إنشاء منشور جديد', english: 'Create New Post', french: 'Créer une nouvelle publication' },
     'what_happening': { arabic: 'ما الذي يحدث؟', english: 'What\'s happening?', french: 'Qu\'est-ce qui se passe ?' },
     'add_image': { arabic: 'إضافة صورة', english: 'Add Image', french: 'Ajouter une image' },
-    'add_video': { arabic: 'إضافة فيديو', english: 'Add Video', french: 'Ajouter une vidéo' },
+    'image_preview_alt': { arabic: 'معاينة الصورة', english: 'Image preview', french: 'Aperçu de l\'image' },
     'post_type': { arabic: 'نوع المنشور', english: 'Post Type', french: 'Type de publication' },
     'news': { arabic: 'أخبار', english: 'News', french: 'Actualités' },
     'problem': { arabic: 'بلاغ', english: 'Report', french: 'Signalement' },
@@ -134,9 +134,7 @@ const translations: Record<string, Record<Language, string>> = {
     'other': { arabic: 'أخرى', english: 'Other', french: 'Autre' },
     'problem_type_required_err': { arabic: 'نوع البلاغ إجباري.', english: 'Report type is required.', french: 'Le type de signalement est requis.' },
     'location_field': { arabic: 'الموقع', english: 'Location', french: 'Emplacement' },
-    'required': { arabic: 'مطلوب', english: 'Required', french: 'Requis' },
-    'location_example': { arabic: 'مثال: الرياض, حي الملز', english: 'e.g. Riyadh, Al-Malaz District', french: 'Ex : Riyad, Quartier Al-Malaz' },
-    'location_required_err': { arabic: 'تحديد المكان إجباري عند الإبلاغ عن مشكلة.', english: 'Location is required when reporting a problem.', french: 'L\'emplacement est requis lors du signalement d\'un problème.' },
+    'location_required_err': { arabic: 'تحديد المكان إجباري.', english: 'Location is required.', french: 'L\'emplacement est requis.' },
     'publish': { arabic: 'نشر', english: 'Publish', french: 'Publier' },
     'premium_only': { arabic: 'خاص بالحسابات المميزة', english: 'For premium accounts', french: 'Pour les comptes premium' },
     'analyzing_report': { arabic: 'يقوم المحلل الذكي بتحليل بلاغك...', english: 'AI is analyzing your report...', french: 'L\'IA analyse votre rapport...' },
@@ -358,5 +356,3 @@ export const useLanguage = () => {
   }
   return context;
 };
-
-    
