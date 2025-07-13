@@ -91,7 +91,7 @@ export const mockPosts: Post[] = [
     mediaUrl: 'https://placehold.co/600x400.png',
     mediaType: 'image',
     type: 'problem',
-    problemType: 'infrastructure',
+    problemType: 'roads',
     location: 'الرياض, السعودية',
     problemStatus: 'solved',
     receivedByInfo: { user: mockUsers[3], at: 'منذ ساعة' },
@@ -156,7 +156,7 @@ export const mockPosts: Post[] = [
     mediaUrl: 'https://placehold.co/600x400.png',
     mediaType: 'image',
     type: 'problem',
-    problemType: 'other',
+    problemType: 'sanitation',
     location: 'جدة, السعودية',
     problemStatus: 'pending',
     stats: {
@@ -189,7 +189,7 @@ export const mockPosts: Post[] = [
     user: mockUsers[1],
     content: 'شكوى بخصوص إنارة الشوارع المعطلة في حي النرجس. الظلام دامس في الليل مما يشكل خطراً على المارة.',
     type: 'problem',
-    problemType: 'infrastructure',
+    problemType: 'public_lighting',
     location: 'الرياض, السعودية',
     problemStatus: 'pending',
     stats: {
@@ -203,9 +203,9 @@ export const mockPosts: Post[] = [
   {
     id: 'post-7',
     user: mockUsers[2],
-    content: 'مستوصف الحي يفتقر لأطباء متخصصين في الأطفال. نرجو توفير الكوادر الطبية اللازمة.',
+    content: 'حديقة الحي بحاجة إلى صيانة عاجلة، الألعاب مكسورة والأشجار غير مهذبة.',
     type: 'problem',
-    problemType: 'health',
+    problemType: 'green_spaces',
     location: 'الرياض, السعودية',
     problemStatus: 'received',
     receivedByInfo: { user: mockUsers[3], at: 'منذ 3 أيام' },
@@ -222,7 +222,7 @@ export const mockPosts: Post[] = [
     user: mockUsers[0],
     content: 'تأخر دائم في مواعيد حافلات النقل العام على المسار 5. نحتاج إلى حل لهذه المشكلة التي تؤثر على الكثيرين يوميًا.',
     type: 'problem',
-    problemType: 'transportation',
+    problemType: 'other', // This can be 'other' as it's not a direct municipal issue
     location: 'الرياض, السعودية',
     problemStatus: 'pending',
     stats: {
@@ -237,8 +237,8 @@ export const mockPosts: Post[] = [
 
 export const mockTrends: Trend[] = [
   { category: 'trending_in_riyadh', topic: '#قطع_المياه', postsCount: 1250 },
-  { category: 'infrastructure', topic: '#حفر_الشوارع', postsCount: 874 },
-  { category: 'health', topic: '#مستشفى_الملك_فهد', postsCount: 630 },
+  { category: 'roads', topic: '#حفر_الشوارع', postsCount: 874 },
+  { category: 'sanitation', topic: '#نظافة_الأحياء', postsCount: 630 },
   { category: 'other', topic: '#حديقة_الملز', postsCount: 340 },
 ];
 

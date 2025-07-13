@@ -127,11 +127,6 @@ const translations: Record<string, Record<Language, string>> = {
     'post_type_required': { arabic: 'الرجاء اختيار نوع المنشور.', english: 'Please select a post type.', french: 'Veuillez sélectionner un type de publication.' },
     'content_min_length': { arabic: 'الرجاء كتابة وصف لا يقل عن {0} أحرف.', english: 'Please enter a description of at least {0} characters.', french: 'Veuillez saisir une description d\'au moins {0} caractères.' },
     'choose_problem_type': { arabic: 'اختر نوع البلاغ', english: 'Choose report type', french: 'Choisissez le type de signalement' },
-    'infrastructure': { arabic: 'بنية تحتية', english: 'Infrastructure', french: 'Infrastructure' },
-    'health': { arabic: 'خدمات صحية', english: 'Health Services', french: 'Services de Santé' },
-    'transportation': { arabic: 'خدمات النقل', english: 'Transportation Services', french: 'Services de Transport' },
-    'administrative': { arabic: 'خدمات إدارية', english: 'Administrative Services', french: 'Services Administratifs' },
-    'other': { arabic: 'أخرى', english: 'Other', french: 'Autre' },
     'problem_type_required_err': { arabic: 'نوع البلاغ إجباري.', english: 'Report type is required.', french: 'Le type de signalement est requis.' },
     'location_field': { arabic: 'الموقع', english: 'Location', french: 'Emplacement' },
     'location_required_err': { arabic: 'تحديد المكان إجباري.', english: 'Location is required.', french: 'L\'emplacement est requis.' },
@@ -148,6 +143,14 @@ const translations: Record<string, Record<Language, string>> = {
     'gps_error_default': { arabic: 'لم نتمكن من تحديد موقعك الحالي.', english: 'Could not determine your current location.', french: 'Impossible de déterminer votre position actuelle.' },
     'gps_permission_denied': { arabic: 'لقد رفضت الإذن بالوصول إلى موقعك. يرجى تمكينه من إعدادات المتصفح.', english: 'You denied permission to access your location. Please enable it in browser settings.', french: 'Vous avez refusé l\'autorisation d\'accéder à votre position. Veuillez l\'activer dans les paramètres du navigateur.' },
     'gps_success': { arabic: 'تم تحديد الموقع بنجاح!', english: 'Location fetched successfully!', french: 'Position récupérée avec succès !' },
+
+    // Municipal-specific problem types
+    'roads': { arabic: 'الطرقات', english: 'Roads', french: 'Routes' },
+    'sanitation': { arabic: 'النظافة', english: 'Sanitation', french: 'Assainissement' },
+    'public_lighting': { arabic: 'الإنارة العمومية', english: 'Public Lighting', french: 'Éclairage Public' },
+    'green_spaces': { arabic: 'المساحات الخضراء', english: 'Green Spaces', french: 'Espaces Verts' },
+    'other': { arabic: 'أخرى', english: 'Other', french: 'Autre' },
+
 
     // Notifications Page
     'no_new_notifications': { arabic: 'لا توجد إشعارات جديدة.', english: 'No new notifications.', french: 'Aucune nouvelle notification.' },

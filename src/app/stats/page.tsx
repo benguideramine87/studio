@@ -134,7 +134,7 @@ export default function StatsPage() {
   pieChartConfig.received.label = t('received_reports');
   pieChartConfig.pending.label = t('pending_reports');
 
-  const problemTypes: Exclude<Post['problemType'], undefined>[] = ['infrastructure', 'health', 'transportation', 'administrative', 'other'];
+  const problemTypes: Exclude<Post['problemType'], undefined>[] = ['roads', 'sanitation', 'public_lighting', 'green_spaces', 'other'];
 
   const problemTypeStats = useMemo(() => {
     return problemTypes.map(type => {

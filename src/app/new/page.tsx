@@ -303,10 +303,10 @@ export default function NewPostPage() {
                             </SelectTrigger>
                           </FormControl>
                           <SelectContent>
-                            <SelectItem value="infrastructure">{t('infrastructure')}</SelectItem>
-                            <SelectItem value="health">{t('health')}</SelectItem>
-                            <SelectItem value="transportation">{t('transportation')}</SelectItem>
-                            <SelectItem value="administrative">{t('administrative')}</SelectItem>
+                            <SelectItem value="roads">{t('roads')}</SelectItem>
+                            <SelectItem value="sanitation">{t('sanitation')}</SelectItem>
+                            <SelectItem value="public_lighting">{t('public_lighting')}</SelectItem>
+                            <SelectItem value="green_spaces">{t('green_spaces')}</SelectItem>
                             <SelectItem value="other">{t('other')}</SelectItem>
                           </SelectContent>
                         </Select>
