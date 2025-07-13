@@ -6,7 +6,7 @@ import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { useLanguage } from "@/context/language-context";
 import { mockSuggestions } from "@/lib/mock-data";
-import { Search, Languages, Sun, Moon, User, LogOut, Settings } from "lucide-react";
+import { Search, Languages, Sun, Moon, User, LogOut } from "lucide-react";
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
 import { Input } from "./ui/input";
 import {
@@ -20,7 +20,6 @@ import { useState, useEffect } from "react";
 import { useAuth } from "@/context/auth-context";
 import Link from 'next/link';
 import { useRouter } from "next/navigation";
-import { DropdownMenuSeparator } from "./ui/dropdown-menu";
 
 export default function RightSidebar() {
   const { t, language, setLanguage } = useLanguage();
@@ -89,26 +88,9 @@ export default function RightSidebar() {
                 </Link>
             </Button>
           ) : (
-            <DropdownMenu>
-                <DropdownMenuTrigger asChild>
-                    <Button variant="ghost" size="icon">
-                        <User className="h-5 w-5" />
-                    </Button>
-                </DropdownMenuTrigger>
-                <DropdownMenuContent align="end">
-                    <DropdownMenuItem asChild>
-                        <Link href="/settings">
-                            <Settings className="h-4 w-4 mr-2" />
-                            {t('advanced_settings')}
-                        </Link>
-                    </DropdownMenuItem>
-                    <DropdownMenuSeparator />
-                    <DropdownMenuItem onClick={handleLogout}>
-                        <LogOut className="h-4 w-4 mr-2" />
-                        {t('logout')}
-                    </DropdownMenuItem>
-                </DropdownMenuContent>
-            </DropdownMenu>
+             <Button variant="ghost" size="icon" onClick={handleLogout} aria-label={t('logout')}>
+                <LogOut className="h-5 w-5" />
+            </Button>
           )}
         </div>
       </div>
