@@ -3,7 +3,7 @@
 
 import { useState, useEffect } from 'react';
 import Image from "next/image";
-import { CheckCircle, Edit, MapPin, Calendar, Gem, Building2 } from "lucide-react";
+import { CheckCircle, Edit, MapPin, Calendar, Gem, Building2, MoreVertical, UserPlus, UserMinus, ShieldAlert, Flag } from "lucide-react";
 import AppShell from "@/components/app-shell";
 import { Button } from "@/components/ui/button";
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
@@ -15,11 +15,19 @@ import { useLanguage } from '@/context/language-context';
 import { useAuth } from '@/context/auth-context';
 import LoginPrompt from '@/components/login-prompt';
 import { Badge } from '@/components/ui/badge';
+import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuSeparator, DropdownMenuTrigger } from '@/components/ui/dropdown-menu';
+import { useToast } from '@/hooks/use-toast';
 
 export default function AccountPage() {
   const { t } = useLanguage();
   const { user } = useAuth();
+  const { toast } = useToast();
   const [userPosts] = useState(user ? mockPosts.filter(p => p.user.id === user.id) : []);
+
+  const handleReportUser = () => {
+    toast({ title: t('report_user_success') });
+    console.log(`User ${user?.handle} reported!`);
+  }
 
   if (!user) {
     return (
@@ -33,6 +41,7 @@ export default function AccountPage() {
   }
   
   const fullName = `${user.firstName} ${user.lastName}`;
+  const isOwnProfile = true; // In a real app, you'd compare the page user ID with the logged-in user ID
 
   return (
     <AppShell>
@@ -52,7 +61,41 @@ export default function AccountPage() {
               <AvatarImage src={user.avatarUrl} alt={fullName} />
               <AvatarFallback>{user.firstName?.charAt(0)}{user.lastName?.charAt(0)}</AvatarFallback>
             </Avatar>
-            <Button variant="outline" className="mt-24">{t('edit_profile')} <Edit className="mr-2 h-4 w-4" /></Button>
+            <div className='flex items-center gap-2 mt-24'>
+              {isOwnProfile ? (
+                  <Button variant="outline">{t('edit_profile')} <Edit className="mr-2 h-4 w-4" /></Button>
+              ) : (
+                <>
+                  <DropdownMenu>
+                      <DropdownMenuTrigger asChild>
+                          <Button variant="ghost" size="icon">
+                              <MoreVertical />
+                          </Button>
+                      </DropdownMenuTrigger>
+                      <DropdownMenuContent align="end">
+                          <DropdownMenuItem>
+                              <UserPlus className="mr-2 h-4 w-4" />
+                              <span>{t('follow_user')}</span>
+                          </DropdownMenuItem>
+                          <DropdownMenuItem>
+                              <UserMinus className="mr-2 h-4 w-4" />
+                              <span>{t('unfollow_user')}</span>
+                          </DropdownMenuItem>
+                           <DropdownMenuItem>
+                              <ShieldAlert className="mr-2 h-4 w-4" />
+                              <span>{t('block_user')}</span>
+                          </DropdownMenuItem>
+                          <DropdownMenuSeparator />
+                          <DropdownMenuItem onClick={handleReportUser}>
+                              <Flag className="mr-2 h-4 w-4 text-destructive" />
+                              <span className="text-destructive">{t('report_account')}</span>
+                          </DropdownMenuItem>
+                      </DropdownMenuContent>
+                  </DropdownMenu>
+                  <Button>{t('follow')}</Button>
+                </>
+              )}
+            </div>
           </div>
           <div className="mt-4 space-y-1">
             <div className="flex items-center gap-2">
@@ -144,3 +187,5 @@ export default function AccountPage() {
     </AppShell>
   );
 }
+
+    

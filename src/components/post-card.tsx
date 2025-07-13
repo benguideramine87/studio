@@ -179,6 +179,18 @@ export default function PostCard({ post, currentUser, isDetailView = false }: Po
     window.open(whatsappUrl, '_blank');
   };
 
+  const handleReportPost = (e: React.MouseEvent) => {
+    e.stopPropagation();
+    e.preventDefault();
+    // In a real app, this would send a report to the backend.
+    // For now, we'll just show a toast.
+    toast({
+      title: t('report_post_success'),
+      description: t('report_post_success_desc'),
+    });
+    console.log(`Post ${post.id} reported!`);
+  }
+
   const handleAuthAction = (e: React.MouseEvent, action: () => void) => {
     e.stopPropagation();
     e.preventDefault();
@@ -267,9 +279,9 @@ export default function PostCard({ post, currentUser, isDetailView = false }: Po
                                 <span>{t('unfollow_user')}</span>
                             </DropdownMenuItem>
                             <DropdownMenuSeparator />
-                            <DropdownMenuItem>
-                                <Flag className="mr-2 h-4 w-4" />
-                                <span>{t('report_post')}</span>
+                            <DropdownMenuItem onClick={handleReportPost}>
+                                <Flag className="mr-2 h-4 w-4 text-destructive" />
+                                <span className="text-destructive">{t('report_post')}</span>
                             </DropdownMenuItem>
                             </DropdownMenuContent>
                         </DropdownMenu>
@@ -408,3 +420,5 @@ export default function PostCard({ post, currentUser, isDetailView = false }: Po
     </CardWrapper>
   );
 }
+
+    

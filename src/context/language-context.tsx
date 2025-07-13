@@ -60,6 +60,11 @@ const translations: Record<string, Record<Language, string>> = {
     'my_cities_desc': { arabic: 'إدارة قائمة المدن التي تهتم بها.', english: 'Manage the list of cities you are interested in.', french: 'Gérez la liste des villes qui vous intéressent.' },
     'manage_cities': { arabic: 'إدارة', english: 'Manage', french: 'Gérer' },
     'no_cities_followed': { arabic: 'أنت لا تتابع أي مدينة حالياً.', english: 'You are not currently following any cities.', french: 'Vous ne suivez actuellement aucune ville.' },
+    'follow': { arabic: 'متابعة', english: 'Follow', french: 'Suivre' },
+    'report_account': { arabic: 'الإبلاغ عن الحساب', english: 'Report Account', french: 'Signaler le compte' },
+    'block_user': { arabic: 'حظر المستخدم', english: 'Block User', french: 'Bloquer l\'utilisateur' },
+    'report_user_success': { arabic: 'شكراً لك، تم استلام بلاغك وسنقوم بمراجعته.', english: 'Thank you, your report has been received and will be reviewed.', french: 'Merci, votre signalement a été reçu et sera examiné.' },
+
 
     // Auth Page
     'login': { arabic: 'تسجيل الدخول', english: 'Login', french: 'Connexion' },
@@ -172,6 +177,8 @@ const translations: Record<string, Record<Language, string>> = {
     'problem_solved': { arabic: 'تم حل البلاغ', english: 'Report Resolved', french: 'Signalement Résolu' },
     'officials_only_toast': { arabic: 'خاص بالحسابات المميزة', english: 'For premium accounts only', french: 'Pour les comptes premium uniquement' },
     'report_post': { arabic: 'الإبلاغ عن المنشور', english: 'Report Post', french: 'Signaler la publication' },
+    'report_post_success': { arabic: 'شكراً لك على الإبلاغ.', english: 'Thank you for your report.', french: 'Merci pour votre signalement.' },
+    'report_post_success_desc': { arabic: 'سنقوم بمراجعة المنشور واتخاذ الإجراء المناسب.', english: 'We will review the post and take appropriate action.', french: 'Nous examinerons la publication et prendrons les mesures appropriées.' },
     'follow_user': { arabic: 'متابعة المستخدم', english: 'Follow User', french: 'Suivre l\'utilisateur' },
     'unfollow_user': { arabic: 'إلغاء متابعة المستخدم', english: 'Unfollow User', french: 'Ne plus suivre l\'utilisateur' },
     'by': { arabic: 'بواسطة', english: 'by', french: 'par' },
@@ -271,20 +278,22 @@ const translations: Record<string, Record<Language, string>> = {
     'admin_panel': { arabic: 'لوحة التحكم', english: 'Admin Panel', french: 'Panneau d\'administration' },
     'admin_access_denied_title': { arabic: 'الوصول مرفوض', english: 'Access Denied', french: 'Accès Refusé' },
     'admin_access_denied_desc': { arabic: 'هذه الصفحة مخصصة للمديرين فقط.', english: 'This page is for administrators only.', french: 'Cette page est réservée aux administrateurs.' },
-    'admin_panel_desc': { arabic: 'إدارة البلاغات والمستخدمين والمحتوى في التطبيق.', english: 'Manage reports, users, and content in the application.', french: 'Gérez les rapports, les utilisateurs et le contenu dans l\'application.' },
-    'reports_management': { arabic: 'إدارة البلاغات', english: 'Reports Management', french: 'Gestion des signalements' },
-    'users_management': { arabic: 'إدارة المستخدمين', english: 'Users Management', french: 'Gestion des utilisateurs' },
-    'table_report_content': { arabic: 'محتوى البلاغ', english: 'Report Content', french: 'Contenu du signalement' },
+    'admin_panel_desc_reports': { arabic: 'مراجعة ومعالجة البلاغات على المنشورات والحسابات للحفاظ على مجتمع آمن.', english: 'Review and process reports on posts and accounts to maintain a safe community.', french: 'Examinez et traitez les signalements sur les publications et les comptes pour maintenir une communauté sûre.' },
+    'reported_posts': { arabic: 'المنشورات المُبلغ عنها', english: 'Reported Posts', french: 'Publications signalées' },
+    'reported_users': { arabic: 'المستخدمون المُبلغ عنهم', english: 'Reported Users', french: 'Utilisateurs signalés' },
+    'table_report_content': { arabic: 'محتوى المنشور', english: 'Post Content', french: 'Contenu de la publication' },
     'table_user': { arabic: 'المستخدم', english: 'User', french: 'Utilisateur' },
-    'table_status': { arabic: 'الحالة', english: 'Status', french: 'Statut' },
+    'table_report_reason': { arabic: 'سبب البلاغ', english: 'Reason for Report', french: 'Motif du signalement' },
     'table_actions': { arabic: 'الإجراءات', english: 'Actions', french: 'Actions' },
-    'status_updated_success': { arabic: 'تم تحديث الحالة بنجاح', english: 'Status updated successfully', french: 'Statut mis à jour avec succès' },
+    'report_dismissed_success': { arabic: 'تم تجاهل البلاغ بنجاح', english: 'Report dismissed successfully', french: 'Signalement ignoré avec succès' },
     'post_deleted_success': { arabic: 'تم حذف المنشور بنجاح', english: 'Post deleted successfully', french: 'Publication supprimée avec succès' },
     'user_deleted_success': { arabic: 'تم حذف المستخدم بنجاح', english: 'User deleted successfully', french: 'Utilisateur supprimé avec succès' },
     'table_account_type': { arabic: 'نوع الحساب', english: 'Account Type', french: 'Type de compte' },
     'premium_account': { arabic: 'حساب مميز', english: 'Premium Account', french: 'Compte Premium' },
     'regular_account': { arabic: 'حساب عادي', english: 'Regular Account', french: 'Compte standard' },
     'cannot_delete_self': { arabic: 'لا يمكنك حذف حساب المدير الخاص بك.', english: 'You cannot delete your own admin account.', french: 'Vous ne pouvez pas supprimer votre propre compte administrateur.' },
+    'no_reported_posts': { arabic: 'لا توجد منشورات مُبلغ عنها حالياً.', english: 'There are no reported posts currently.', french: 'Il n\'y a aucune publication signalée actuellement.' },
+    'no_reported_users': { arabic: 'لا توجد حسابات مُبلغ عنها حالياً.', english: 'There are no reported accounts currently.', french: 'Il n\'y a aucun compte signalé actuellement.' },
 
     // AI Related (Shared)
     'category': { arabic: 'التصنيف', english: 'Category', french: 'Catégorie' },
@@ -349,3 +358,5 @@ export const useLanguage = () => {
   }
   return context;
 };
+
+    

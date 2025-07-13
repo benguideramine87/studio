@@ -4,33 +4,47 @@
 import { useState } from 'react';
 import AppShell from "@/components/app-shell";
 import { Card, CardContent, CardHeader, CardTitle, CardDescription } from "@/components/ui/card";
-import { Shield, Users, Trash2, Edit } from "lucide-react";
+import { Shield, Users, Trash2, ShieldCheck, UserX } from "lucide-react";
 import { useLanguage } from "@/context/language-context";
 import { useAuth } from "@/context/auth-context";
 import LoginPrompt from "@/components/login-prompt";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/components/ui/table";
 import { mockPosts, mockUsers } from "@/lib/mock-data";
-import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
-import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import type { Post, User } from '@/lib/types';
 import { useToast } from '@/hooks/use-toast';
 
-function ReportsManagement() {
+// Simulating reported data for now
+const reportedPostsData = [
+  { ...mockPosts[0], reportReason: 'Hate speech' },
+  { ...mockPosts[2], reportReason: 'Spam' },
+];
+
+const reportedUsersData = [
+  { ...mockUsers[2], reportReason: 'Impersonation' },
+];
+
+function ReportedPostsManagement() {
   const { t } = useLanguage();
   const { toast } = useToast();
-  const [reports, setReports] = useState<Post[]>(mockPosts.filter(p => p.type === 'problem'));
+  const [reportedPosts, setReportedPosts] = useState(reportedPostsData);
 
-  const handleStatusChange = (postId: string, newStatus: 'pending' | 'received' | 'solved') => {
-    setReports(reports.map(r => r.id === postId ? { ...r, problemStatus: newStatus } : r));
-    toast({ title: t('status_updated_success') });
+  const handleDismissReport = (postId: string) => {
+    setReportedPosts(reportedPosts.filter(r => r.id !== postId));
+    toast({ title: t('report_dismissed_success') });
   };
 
   const handleDeletePost = (postId: string) => {
-    setReports(reports.filter(r => r.id !== postId));
+    setReportedPosts(reportedPosts.filter(r => r.id !== postId));
+    // Also delete from mockPosts for simulation
+    // In a real app, this would be a DB operation
     toast({ title: t('post_deleted_success'), variant: 'destructive' });
   };
+
+  if (reportedPosts.length === 0) {
+    return <p className="text-center text-muted-foreground py-8">{t('no_reported_posts')}</p>;
+  }
 
   return (
     <div className="overflow-x-auto">
@@ -39,28 +53,20 @@ function ReportsManagement() {
           <TableRow>
             <TableHead>{t('table_report_content')}</TableHead>
             <TableHead>{t('table_user')}</TableHead>
-            <TableHead className="text-center">{t('table_status')}</TableHead>
+            <TableHead>{t('table_report_reason')}</TableHead>
             <TableHead className="text-center">{t('table_actions')}</TableHead>
           </TableRow>
         </TableHeader>
         <TableBody>
-          {reports.map((report) => (
+          {reportedPosts.map((report) => (
             <TableRow key={report.id}>
               <TableCell className="max-w-xs truncate">{report.content}</TableCell>
               <TableCell>{report.user.firstName} {report.user.lastName}</TableCell>
-              <TableCell className="text-center">
-                <Select value={report.problemStatus} onValueChange={(value) => handleStatusChange(report.id, value as any)}>
-                  <SelectTrigger className="w-32 mx-auto">
-                    <SelectValue />
-                  </SelectTrigger>
-                  <SelectContent>
-                    <SelectItem value="pending">{t('pending_reports')}</SelectItem>
-                    <SelectItem value="received">{t('received_reports')}</SelectItem>
-                    <SelectItem value="solved">{t('solved_reports')}</SelectItem>
-                  </SelectContent>
-                </Select>
-              </TableCell>
-              <TableCell className="text-center">
+              <TableCell>{report.reportReason}</TableCell>
+              <TableCell className="text-center space-x-2">
+                <Button variant="ghost" size="icon" onClick={() => handleDismissReport(report.id)}>
+                  <ShieldCheck className="h-4 w-4 text-green-600" />
+                </Button>
                 <Button variant="ghost" size="icon" onClick={() => handleDeletePost(report.id)}>
                   <Trash2 className="h-4 w-4 text-destructive" />
                 </Button>
@@ -73,20 +79,28 @@ function ReportsManagement() {
   );
 }
 
-function UsersManagement() {
+function ReportedUsersManagement() {
   const { t } = useLanguage();
   const { toast } = useToast();
-  const [users, setUsers] = useState<User[]>(mockUsers);
+  const [reportedUsers, setReportedUsers] = useState(reportedUsersData);
+
+  const handleDismissReport = (userId: string) => {
+    setReportedUsers(reportedUsers.filter(u => u.id !== userId));
+    toast({ title: t('report_dismissed_success') });
+  };
 
   const handleDeleteUser = (userId: string) => {
-    // Prevent admin from deleting themselves
     if (userId === 'user-1') {
       toast({ title: t('cannot_delete_self'), variant: 'destructive' });
       return;
     }
-    setUsers(users.filter(u => u.id !== userId));
+    setReportedUsers(reportedUsers.filter(u => u.id !== userId));
     toast({ title: t('user_deleted_success'), variant: 'destructive' });
   };
+  
+  if (reportedUsers.length === 0) {
+    return <p className="text-center text-muted-foreground py-8">{t('no_reported_users')}</p>;
+  }
 
   return (
     <div className="overflow-x-auto">
@@ -95,23 +109,22 @@ function UsersManagement() {
           <TableRow>
             <TableHead>{t('table_user')}</TableHead>
             <TableHead>Email</TableHead>
-            <TableHead className="text-center">{t('table_account_type')}</TableHead>
+            <TableHead>{t('table_report_reason')}</TableHead>
             <TableHead className="text-center">{t('table_actions')}</TableHead>
           </TableRow>
         </TableHeader>
         <TableBody>
-          {users.map((user) => (
+          {reportedUsers.map((user) => (
             <TableRow key={user.id}>
               <TableCell>{user.firstName} {user.lastName} ({user.handle})</TableCell>
               <TableCell>{`${user.handle.split('@')[1]}.com`}</TableCell>
-              <TableCell className="text-center">
-                <Badge variant={user.isPremium ? 'default' : 'secondary'}>
-                  {user.isPremium ? t('premium_account') : t('regular_account')}
-                </Badge>
-              </TableCell>
-              <TableCell className="text-center">
+              <TableCell>{user.reportReason}</TableCell>
+              <TableCell className="text-center space-x-2">
+                 <Button variant="ghost" size="icon" onClick={() => handleDismissReport(user.id)}>
+                  <ShieldCheck className="h-4 w-4 text-green-600" />
+                </Button>
                 <Button variant="ghost" size="icon" onClick={() => handleDeleteUser(user.id)}>
-                  <Trash2 className="h-4 w-4 text-destructive" />
+                  <UserX className="h-4 w-4 text-destructive" />
                 </Button>
               </TableCell>
             </TableRow>
@@ -149,26 +162,26 @@ export default function AdminPage() {
               {t('admin_panel')}
             </CardTitle>
             <CardDescription>
-                {t('admin_panel_desc')}
+                {t('admin_panel_desc_reports')}
             </CardDescription>
           </CardHeader>
           <CardContent>
-            <Tabs defaultValue="reports">
+            <Tabs defaultValue="reported-posts">
               <TabsList className="grid w-full grid-cols-2">
-                <TabsTrigger value="reports">
+                <TabsTrigger value="reported-posts">
                   <Shield className="h-4 w-4 mr-2" />
-                  {t('reports_management')}
+                  {t('reported_posts')}
                 </TabsTrigger>
-                <TabsTrigger value="users">
+                <TabsTrigger value="reported-users">
                   <Users className="h-4 w-4 mr-2" />
-                  {t('users_management')}
+                  {t('reported_users')}
                 </TabsTrigger>
               </TabsList>
-              <TabsContent value="reports" className="mt-4">
-                <ReportsManagement />
+              <TabsContent value="reported-posts" className="mt-4">
+                <ReportedPostsManagement />
               </TabsContent>
-              <TabsContent value="users" className="mt-4">
-                <UsersManagement />
+              <TabsContent value="reported-users" className="mt-4">
+                <ReportedUsersManagement />
               </TabsContent>
             </Tabs>
           </CardContent>
@@ -177,3 +190,5 @@ export default function AdminPage() {
     </AppShell>
   );
 }
+
+    
