@@ -121,6 +121,7 @@ const translations: Record<string, Record<Language, string>> = {
     'create_report_desc': { arabic: 'للإبلاغ عن مشاكل بلدية مثل الحفر، النفايات، أو الإنارة.', english: 'To report municipal issues like potholes, waste, or lighting.', french: 'Pour signaler des problèmes municipaux comme les nids-de-poule, les déchets ou l\'éclairage.' },
     'create_post_title': { arabic: 'كتابة منشور', english: 'Write a Post', french: 'Écrire une publication' },
     'create_post_desc': { arabic: 'لمشاركة الأخبار، الأفكار، أو أي موضوع عام مع مجتمعك.', english: 'To share news, ideas, or any general topic with your community.', french: 'Pour partager des nouvelles, des idées ou tout sujet général avec votre communauté.' },
+    'new_post_dialog_desc': { arabic: 'ماذا تريد أن تنشر اليوم؟', english: 'What would you like to post today?', french: 'Que souhaitez-vous publier aujourd\'hui ?' },
     'what_happening': { arabic: 'ما الذي يحدث؟', english: 'What\'s happening?', french: 'Qu\'est-ce qui se passe ?' },
     'add_image': { arabic: 'إضافة صورة', english: 'Add Image', french: 'Ajouter une image' },
     'image_preview_alt': { arabic: 'معاينة الصورة', english: 'Image preview', french: 'Aperçu de l\'image' },
