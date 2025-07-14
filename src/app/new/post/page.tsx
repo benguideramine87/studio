@@ -4,7 +4,7 @@ import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import * as z from "zod";
 import { ArrowLeft, Loader2, MapPin, UploadCloud, Megaphone, Edit } from "lucide-react";
-import { useState, useRef } from "react";
+import { useState, useRef, useEffect } from "react";
 import { useRouter } from "next/navigation";
 
 import AppShell from "@/components/app-shell";
@@ -51,6 +51,10 @@ export default function NewUniversalPostPage() {
     governorate: z.string({ required_error: t('governorate_required') }),
     delegation: z.string({ required_error: t('delegation_required') }),
     sector: z.string({ required_error: t('sector_required') }),
+    coordinates: z.object({
+        latitude: z.number(),
+        longitude: z.number(),
+    }, { required_error: t('location_required_err') })
   }).refine((data) => {
     if (data.postType === 'report') {
       return !!data.problemType;
@@ -69,25 +73,6 @@ export default function NewUniversalPostPage() {
     },
   });
   
-  const watchedGovernorate = form.watch("governorate");
-  const watchedDelegation = form.watch("delegation");
-  const postType = form.watch("postType");
-
-  const delegations = watchedGovernorate ? tunisiaDivisions.find(g => g.name === watchedGovernorate)?.delegations : [];
-  const sectors = (watchedGovernorate && watchedDelegation && delegations) ? delegations.find(d => d.name === watchedDelegation)?.sectors : [];
-
-
-  const handleFileChange = (event: React.ChangeEvent<HTMLInputElement>) => {
-    const file = event.target.files?.[0];
-    if (file) {
-      const reader = new FileReader();
-      reader.onloadend = () => {
-          setImagePreview(reader.result as string);
-      };
-      reader.readAsDataURL(file);
-    }
-  };
-  
   const handleLocationClick = () => {
     if (!navigator.geolocation) {
       toast({
@@ -101,8 +86,11 @@ export default function NewUniversalPostPage() {
     navigator.geolocation.getCurrentPosition(
       (position) => {
         const { latitude, longitude } = position.coords;
-        setCoordinates({ latitude, longitude });
+        const newCoords = { latitude, longitude };
+        setCoordinates(newCoords);
+        form.setValue("coordinates", newCoords);
         
+        // Simulate reverse geocoding
         form.setValue("governorate", "Tunis");
         form.setValue("delegation", "La Medina");
         form.setValue("sector", "La Medina");
@@ -121,8 +109,33 @@ export default function NewUniversalPostPage() {
           description: errorMsg,
         });
         setIsFetchingLocation(false);
-      }
+      },
+      { enableHighAccuracy: true }
     );
+  };
+
+  useEffect(() => {
+    handleLocationClick();
+  }, []); // Trigger on component mount
+
+
+  const watchedGovernorate = form.watch("governorate");
+  const watchedDelegation = form.watch("delegation");
+  const postType = form.watch("postType");
+
+  const delegations = watchedGovernorate ? tunisiaDivisions.find(g => g.name === watchedGovernorate)?.delegations : [];
+  const sectors = (watchedGovernorate && watchedDelegation && delegations) ? delegations.find(d => d.name === watchedDelegation)?.sectors : [];
+
+
+  const handleFileChange = (event: React.ChangeEvent<HTMLInputElement>) => {
+    const file = event.target.files?.[0];
+    if (file) {
+      const reader = new FileReader();
+      reader.onloadend = () => {
+          setImagePreview(reader.result as string);
+      };
+      reader.readAsDataURL(file);
+    }
   };
   
   async function onSubmit(values: z.infer<typeof postSchema>) {
@@ -332,11 +345,20 @@ export default function NewUniversalPostPage() {
                                         </Tooltip>
                                     </TooltipProvider>
                                 </div>
-                                {coordinates && (
-                                    <p className="text-sm text-muted-foreground">
-                                        {t('coordinates_lat_lon', coordinates.latitude.toFixed(4), coordinates.longitude.toFixed(4))}
-                                    </p>
-                                )}
+                                <FormField
+                                  control={form.control}
+                                  name="coordinates"
+                                  render={() => (
+                                    <FormItem>
+                                        {coordinates && (
+                                            <p className="text-sm text-muted-foreground">
+                                                {t('coordinates_lat_lon', coordinates.latitude.toFixed(4), coordinates.longitude.toFixed(4))}
+                                            </p>
+                                        )}
+                                        <FormMessage/>
+                                    </FormItem>
+                                  )}
+                                />
                                 <FormField
                                 control={form.control}
                                 name="governorate"
@@ -419,3 +441,5 @@ export default function NewUniversalPostPage() {
     </AppShell>
   );
 }
+
+    
