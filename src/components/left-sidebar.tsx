@@ -11,7 +11,6 @@ import { Avatar, AvatarFallback, AvatarImage } from "./ui/avatar";
 import { Logo } from "./logo";
 import { Card, CardContent, CardHeader, CardTitle } from "./ui/card";
 import { mockTrends } from "@/lib/mock-data";
-import NewPostDialog from "./new-post-dialog";
 
 export default function LeftSidebar() {
   const pathname = usePathname();
@@ -61,12 +60,12 @@ export default function LeftSidebar() {
           })}
         </nav>
         <div className="mt-4 px-2">
-            <NewPostDialog>
-              <Button className="w-full rounded-full py-3 text-lg font-bold">
-                  <PenSquare className="h-7 w-7 xl:hidden" />
-                  <span className="hidden xl:block">{t('publish')}</span>
-              </Button>
-            </NewPostDialog>
+            <Button className="w-full rounded-full py-3 text-lg font-bold" asChild>
+                <Link href="/new/post">
+                    <PenSquare className="h-7 w-7 xl:hidden" />
+                    <span className="hidden xl:block">{t('publish')}</span>
+                </Link>
+            </Button>
         </div>
         
         <div className="mt-4 hidden px-2 xl:block">
