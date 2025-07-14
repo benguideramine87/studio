@@ -46,83 +46,81 @@ export default function AccountPage() {
   return (
     <AppShell>
       <main className="w-full">
-        <div className="h-48 bg-muted" data-ai-hint="header background">
-          <Image
-            src="https://placehold.co/1500x500.png"
-            alt="Profile banner"
-            width={1500}
-            height={500}
-            className="h-full w-full object-cover"
-          />
+        {/* Official Account Header */}
+        <div className="p-4 border-b">
+            <div className="flex justify-between items-start">
+                <Avatar className="h-24 w-24 md:h-32 md:w-32 border-4 border-background">
+                    <AvatarImage src={user.avatarUrl} alt={fullName} />
+                    <AvatarFallback>{user.firstName?.charAt(0)}{user.lastName?.charAt(0)}</AvatarFallback>
+                </Avatar>
+                <div className='flex items-center gap-2'>
+                  {isOwnProfile ? (
+                      <Button variant="outline">{t('edit_profile')} <Edit className="mr-2 h-4 w-4" /></Button>
+                  ) : (
+                    <>
+                      <DropdownMenu>
+                          <DropdownMenuTrigger asChild>
+                              <Button variant="ghost" size="icon">
+                                  <MoreVertical />
+                              </Button>
+                          </DropdownMenuTrigger>
+                          <DropdownMenuContent align="end">
+                              <DropdownMenuItem>
+                                  <UserPlus className="mr-2 h-4 w-4" />
+                                  <span>{t('follow_user')}</span>
+                              </DropdownMenuItem>
+                              <DropdownMenuItem>
+                                  <UserMinus className="mr-2 h-4 w-4" />
+                                  <span>{t('unfollow_user')}</span>
+                              </DropdownMenuItem>
+                              <DropdownMenuItem>
+                                  <ShieldAlert className="mr-2 h-4 w-4" />
+                                  <span>{t('block_user')}</span>
+                              </DropdownMenuItem>
+                              <DropdownMenuSeparator />
+                              <DropdownMenuItem onClick={handleReportUser}>
+                                  <Flag className="mr-2 h-4 w-4 text-destructive" />
+                                  <span className="text-destructive">{t('report_account')}</span>
+                              </DropdownMenuItem>
+                          </DropdownMenuContent>
+                      </DropdownMenu>
+                      <Button>{t('follow')}</Button>
+                    </>
+                  )}
+                </div>
+            </div>
+
+            <div className="mt-4 space-y-1">
+                <div className="flex items-center gap-2">
+                    <h2 className="text-2xl font-bold">{fullName}</h2>
+                    {user.isPremium && <CheckCircle className="h-5 w-5 text-primary" />}
+                </div>
+                <p className="text-muted-foreground">{user.handle}</p>
+            </div>
+
+            <div className="mt-4 text-foreground">
+                <p>{t('premium_user_bio')}</p>
+            </div>
+
+            <div className="mt-4 flex flex-wrap gap-x-4 gap-y-2 text-muted-foreground">
+                <div className="flex items-center gap-1">
+                <MapPin className="h-4 w-4" />
+                <span>{user.country || t('location_riyadh')}</span>
+                </div>
+                <div className="flex items-center gap-1">
+                <Calendar className="h-4 w-4" />
+                <span>{t('joined_at')} 2023</span>
+                </div>
+            </div>
+
+            <div className="mt-4 flex gap-4">
+                <p><span className="font-bold text-foreground">134</span> <span className="text-muted-foreground">{t('followers')}</span></p>
+                <p><span className="font-bold text-foreground">88</span> <span className="text-muted-foreground">{t('following')}</span></p>
+            </div>
         </div>
+        
         <div className="p-4">
-          <div className="relative -mt-20 flex justify-between">
-            <Avatar className="h-32 w-32 border-4 border-background">
-              <AvatarImage src={user.avatarUrl} alt={fullName} />
-              <AvatarFallback>{user.firstName?.charAt(0)}{user.lastName?.charAt(0)}</AvatarFallback>
-            </Avatar>
-            <div className='flex items-center gap-2 mt-24'>
-              {isOwnProfile ? (
-                  <Button variant="outline">{t('edit_profile')} <Edit className="mr-2 h-4 w-4" /></Button>
-              ) : (
-                <>
-                  <DropdownMenu>
-                      <DropdownMenuTrigger asChild>
-                          <Button variant="ghost" size="icon">
-                              <MoreVertical />
-                          </Button>
-                      </DropdownMenuTrigger>
-                      <DropdownMenuContent align="end">
-                          <DropdownMenuItem>
-                              <UserPlus className="mr-2 h-4 w-4" />
-                              <span>{t('follow_user')}</span>
-                          </DropdownMenuItem>
-                          <DropdownMenuItem>
-                              <UserMinus className="mr-2 h-4 w-4" />
-                              <span>{t('unfollow_user')}</span>
-                          </DropdownMenuItem>
-                           <DropdownMenuItem>
-                              <ShieldAlert className="mr-2 h-4 w-4" />
-                              <span>{t('block_user')}</span>
-                          </DropdownMenuItem>
-                          <DropdownMenuSeparator />
-                          <DropdownMenuItem onClick={handleReportUser}>
-                              <Flag className="mr-2 h-4 w-4 text-destructive" />
-                              <span className="text-destructive">{t('report_account')}</span>
-                          </DropdownMenuItem>
-                      </DropdownMenuContent>
-                  </DropdownMenu>
-                  <Button>{t('follow')}</Button>
-                </>
-              )}
-            </div>
-          </div>
-          <div className="mt-4 space-y-1">
-            <div className="flex items-center gap-2">
-                <h2 className="text-2xl font-bold">{fullName}</h2>
-                {user.isPremium && <CheckCircle className="h-5 w-5 text-primary" />}
-            </div>
-            <p className="text-muted-foreground">{user.handle}</p>
-          </div>
-          <div className="mt-4 text-foreground">
-            <p>{t('premium_user_bio')}</p>
-          </div>
-          <div className="mt-4 flex flex-wrap gap-x-4 gap-y-2 text-muted-foreground">
-            <div className="flex items-center gap-1">
-              <MapPin className="h-4 w-4" />
-              <span>{user.country || t('location_riyadh')}</span>
-            </div>
-            <div className="flex items-center gap-1">
-              <Calendar className="h-4 w-4" />
-              <span>{t('joined_at')} 2023</span>
-            </div>
-          </div>
-          <div className="mt-4 flex gap-4">
-            <p><span className="font-bold text-foreground">134</span> <span className="text-muted-foreground">{t('followers')}</span></p>
-            <p><span className="font-bold text-foreground">88</span> <span className="text-muted-foreground">{t('following')}</span></p>
-          </div>
-          
-          <Card className="mt-6">
+          <Card className="mt-2">
             <CardHeader>
                 <CardTitle className='flex items-center justify-between'>
                   <div className='flex items-center gap-2'>
@@ -187,5 +185,3 @@ export default function AccountPage() {
     </AppShell>
   );
 }
-
-    
