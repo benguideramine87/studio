@@ -3,7 +3,7 @@
 
 import { useState } from "react";
 import { Dialog, DialogContent, DialogDescription, DialogHeader, DialogTitle, DialogTrigger } from "@/components/ui/dialog";
-import { Card, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
+import { Button } from "@/components/ui/button";
 import { Edit, Megaphone } from "lucide-react";
 import { useLanguage } from "@/context/language-context";
 import { useRouter } from "next/navigation";
@@ -43,32 +43,24 @@ export default function NewPostDialog({ children }: { children: React.ReactNode 
                     <DialogTitle>{t('create_new_post')}</DialogTitle>
                     <DialogDescription>{t('new_post_dialog_desc')}</DialogDescription>
                 </DialogHeader>
-                <div className="pt-4 space-y-4">
-                     <Card 
-                        className="cursor-pointer transition-all hover:border-primary hover:bg-muted/50"
+                <div className="pt-4 grid grid-cols-1 sm:grid-cols-2 gap-4">
+                     <Button
+                        variant="outline"
+                        className="w-full h-24 flex-col gap-2"
                         onClick={() => handleLinkClick('/new/report')}
                     >
-                        <CardHeader className="p-4">
-                            <CardTitle className="flex items-center gap-3 text-lg">
-                                <Megaphone className="h-7 w-7 text-primary" />
-                                <span>{t('create_report_title')}</span>
-                            </CardTitle>
-                            <CardDescription className="pt-1">{t('create_report_desc')}</CardDescription>
-                        </CardHeader>
-                    </Card>
+                        <Megaphone className="h-8 w-8 text-primary" />
+                        <span className="font-semibold">{t('create_report_title')}</span>
+                    </Button>
 
-                     <Card 
-                        className="cursor-pointer transition-all hover:border-primary hover:bg-muted/50"
+                     <Button
+                        variant="outline"
+                        className="w-full h-24 flex-col gap-2"
                         onClick={() => handleLinkClick('/new/post')}
                     >
-                        <CardHeader className="p-4">
-                            <CardTitle className="flex items-center gap-3 text-lg">
-                                <Edit className="h-7 w-7 text-primary" />
-                                <span>{t('create_post_title')}</span>
-                            </CardTitle>
-                            <CardDescription className="pt-1">{t('create_post_desc')}</CardDescription>
-                        </CardHeader>
-                    </Card>
+                        <Edit className="h-8 w-8 text-primary" />
+                         <span className="font-semibold">{t('create_post_title')}</span>
+                    </Button>
                 </div>
             </DialogContent>
         </Dialog>
