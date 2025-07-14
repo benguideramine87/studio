@@ -38,7 +38,7 @@ export default function NewPostDialog({ children }: { children: React.ReactNode 
     return (
         <Dialog open={open} onOpenChange={setOpen}>
             <DialogTrigger asChild>{children}</DialogTrigger>
-            <DialogContent>
+            <DialogContent className="max-w-md">
                 <DialogHeader>
                     <DialogTitle>{t('create_new_post')}</DialogTitle>
                     <DialogDescription>{t('new_post_dialog_desc')}</DialogDescription>
@@ -48,12 +48,12 @@ export default function NewPostDialog({ children }: { children: React.ReactNode 
                         className="cursor-pointer transition-all hover:border-primary hover:bg-muted/50"
                         onClick={() => handleLinkClick('/new/report')}
                     >
-                        <CardHeader>
-                            <CardTitle className="flex items-center gap-3">
-                                <Megaphone className="h-8 w-8 text-primary" />
+                        <CardHeader className="p-4">
+                            <CardTitle className="flex items-center gap-3 text-lg">
+                                <Megaphone className="h-7 w-7 text-primary" />
                                 <span>{t('create_report_title')}</span>
                             </CardTitle>
-                            <CardDescription>{t('create_report_desc')}</CardDescription>
+                            <CardDescription className="pt-1">{t('create_report_desc')}</CardDescription>
                         </CardHeader>
                     </Card>
 
@@ -61,12 +61,12 @@ export default function NewPostDialog({ children }: { children: React.ReactNode 
                         className="cursor-pointer transition-all hover:border-primary hover:bg-muted/50"
                         onClick={() => handleLinkClick('/new/post')}
                     >
-                        <CardHeader>
-                            <CardTitle className="flex items-center gap-3">
-                                <Edit className="h-8 w-8 text-primary" />
+                        <CardHeader className="p-4">
+                            <CardTitle className="flex items-center gap-3 text-lg">
+                                <Edit className="h-7 w-7 text-primary" />
                                 <span>{t('create_post_title')}</span>
                             </CardTitle>
-                            <CardDescription>{t('create_post_desc')}</CardDescription>
+                            <CardDescription className="pt-1">{t('create_post_desc')}</CardDescription>
                         </CardHeader>
                     </Card>
                 </div>
