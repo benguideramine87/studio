@@ -69,6 +69,7 @@ const translations: Record<string, Record<Language, string>> = {
     // Auth Page
     'login': { arabic: 'تسجيل الدخول', english: 'Login', french: 'Connexion' },
     'register': { arabic: 'حساب جديد', english: 'New Account', french: 'Nouveau Compte' },
+    'register_new_account': { arabic: 'إنشاء حساب جديد', english: 'Create a New Account', french: 'Créer un nouveau compte' },
     'invalid_email': { arabic: 'البريد الإلكتروني غير صالح', english: 'Invalid email', french: 'Email invalide' },
     'password_required': { arabic: 'كلمة المرور مطلوبة', english: 'Password is required', french: 'Mot de passe requis' },
     'password_min_length': { arabic: 'يجب أن تكون كلمة المرور {0} أحرف على الأقل', english: 'Password must be at least {0} characters', french: 'Le mot de passe doit contenir au moins {0} caractères' },
@@ -103,6 +104,9 @@ const translations: Record<string, Record<Language, string>> = {
     'country_required': { arabic: 'الدولة مطلوبة', english: 'Country is required', french: 'Le pays est requis' },
     'city_required': { arabic: 'المدينة مطلوبة', english: 'City is required', french: 'La ville est requise' },
     'select_date': { arabic: 'اختر تاريخ', english: 'Select a date', french: 'Sélectionnez une date' },
+    'home_address': { arabic: 'عنوان السكن (إجباري)', english: 'Home Address (Required)', french: 'Adresse de domicile (Obligatoire)' },
+    'work_address': { arabic: 'عنوان العمل', english: 'Work Address', french: 'Adresse professionnelle' },
+    'optional': { arabic: 'اختياري', english: 'Optional', french: 'Optionnel' },
 
     // Location Hierarchy
     'governorate': { arabic: 'الولاية', english: 'Governorate', french: 'Gouvernorat' },
@@ -114,6 +118,7 @@ const translations: Record<string, Record<Language, string>> = {
     'select_governorate': { arabic: 'اختر الولاية', english: 'Select Governorate', french: 'Sélectionner le gouvernorat' },
     'select_delegation': { arabic: 'اختر المعتمدية', english: 'Select Delegation', french: 'Sélectionner la délégation' },
     'select_sector': { arabic: 'اختر العمادة', english: 'Select Sector', french: 'Sélectionner l\'imada' },
+    'location_required_err': { arabic: 'تحديد المكان إجباري.', english: 'Location is required.', french: 'L\'emplacement est requis.' },
 
     // New Post Flow
     'create_new_post': { arabic: 'إنشاء منشور جديد', english: 'Create New Post', french: 'Créer une nouvelle publication' },
@@ -134,7 +139,6 @@ const translations: Record<string, Record<Language, string>> = {
     'problem_type': { arabic: 'نوع البلاغ', english: 'Report Type', french: 'Type de signalement' },
     'problem_type_required_err': { arabic: 'نوع البلاغ إجباري.', english: 'Report type is required.', french: 'Le type de signalement est requis.' },
     'location_field': { arabic: 'الموقع', english: 'Location', french: 'Emplacement' },
-    'location_required_err': { arabic: 'تحديد المكان إجباري.', english: 'Location is required.', french: 'L\'emplacement est requis.' },
     'publish': { arabic: 'نشر', english: 'Publish', french: 'Publier' },
     'analyzing_report': { arabic: 'يقوم المحلل الذكي بتحليل بلاغك...', english: 'AI is analyzing your report...', french: 'L\'IA analyse votre rapport...' },
     'report_published': { arabic: 'تم نشر البلاغ بنجاح!', english: 'Report published successfully!', french: 'Signalement publié avec succès !' },
@@ -259,7 +263,6 @@ const translations: Record<string, Record<Language, string>> = {
     'rankings': { arabic: 'التصنيف', english: 'Rankings', french: 'Classements' },
     'rankings_page_desc': { arabic: 'قارن أداء المدن بناءً على المقاييس الرئيسية مثل سرعة الاستجابة وحل البلاغات.', english: 'Compare city performance based on key metrics like response speed and report resolution.', french: 'Comparez les performances des villes en fonction de métriques clés comme la vitesse de réponse et la résolution des rapports.' },
     'rankings_page_desc_citizen': { arabic: 'الترتيب يعتمد بشكل مباشر على تقييمات المواطنين لجودة الحياة في مدنهم.', english: 'Ranking is based directly on citizens\' quality of life ratings in their cities.', french: 'Le classement est basé directement sur les évaluations de la qualité de vie des citoyens dans leur villes.' },
-    'city_rankings_for_country': { arabic: 'تصنيف المدن في {0}', english: 'City Rankings for {0}', french: 'Classement des villes pour {0}' },
     'table_rank': { arabic: 'الترتيب', english: 'Rank', french: 'Rang' },
     'table_city': { arabic: 'المدينة', english: 'City', french: 'Ville' },
     'table_performance': { arabic: 'مؤشر الأداء', english: 'Performance Score', french: 'Score de Performance' },

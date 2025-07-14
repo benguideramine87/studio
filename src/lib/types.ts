@@ -1,6 +1,14 @@
 
 import type { LucideIcon } from "lucide-react";
 
+export type LocationInfo = {
+  country: string;
+  governorate?: string;
+  delegation?: string;
+  sector?: string;
+  city?: string;
+};
+
 export type User = {
   id: string;
   firstName: string;
@@ -10,13 +18,13 @@ export type User = {
   isPremium: boolean;
   isAdmin?: boolean;
   birthDate?: Date;
-  country?: string;
-  cities?: string[]; // Changed from city: string
-  governorate?: string;
-  delegation?: string;
-  sector?: string;
+  homeLocation: LocationInfo;
+  workLocation?: LocationInfo;
   occupation?: string;
   education?: string;
+  // Deprecated, use homeLocation and workLocation instead
+  country?: string; 
+  cities?: string[];
 };
 
 export type Comment = {

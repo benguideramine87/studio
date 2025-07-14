@@ -10,8 +10,14 @@ export const mockUser: User = {
   avatarUrl: 'https://placehold.co/100x100.png',
   isPremium: true,
   isAdmin: true,
-  cities: ['الرياض', 'جدة'], // Changed from city
-  country: 'المملكة العربية السعودية',
+  homeLocation: {
+    country: 'SA',
+    city: 'الرياض'
+  },
+  workLocation: {
+    country: 'SA',
+    city: 'جدة'
+  },
   birthDate: new Date('1990-05-15'),
   occupation: 'مهندس برمجيات',
   education: 'جامعة الملك سعود',
@@ -26,8 +32,7 @@ export const mockUsers: User[] = [
     handle: '@fatima_z',
     avatarUrl: 'https://placehold.co/100x100.png',
     isPremium: false,
-    cities: ['جدة'],
-    country: 'المملكة العربية السعودية',
+    homeLocation: { country: 'SA', city: 'جدة' },
     birthDate: new Date('1995-02-20'),
     occupation: 'طبيبة',
     education: 'جامعة الملك عبد العزيز'
@@ -39,8 +44,7 @@ export const mockUsers: User[] = [
     handle: '@khalid_a',
     avatarUrl: 'https://placehold.co/100x100.png',
     isPremium: false,
-    cities: ['الدمام'],
-    country: 'المملكة العربية السعودية',
+    homeLocation: { country: 'SA', city: 'الدمام' },
     birthDate: new Date('1988-11-30'),
     occupation: 'محاسب',
     education: 'جامعة الإمام عبد الرحمن بن فيصل'
@@ -52,8 +56,7 @@ export const mockUsers: User[] = [
     handle: '@RiyadhMunicipality',
     avatarUrl: 'https://placehold.co/100x100.png',
     isPremium: true,
-    cities: ['الرياض'],
-    country: 'المملكة العربية السعودية',
+    homeLocation: { country: 'SA', city: 'الرياض' },
   },
   {
     id: 'user-5',
@@ -62,8 +65,7 @@ export const mockUsers: User[] = [
     handle: '@xyz_properties',
     avatarUrl: 'https://placehold.co/100x100.png',
     isPremium: true,
-    cities: ['الرياض'],
-    country: 'المملكة العربية السعودية',
+    homeLocation: { country: 'SA', city: 'الرياض' },
   }
 ];
 
