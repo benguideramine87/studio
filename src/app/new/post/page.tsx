@@ -24,6 +24,7 @@ import { tunisiaDivisions } from "@/lib/tunisia-divisions";
 import { Tooltip, TooltipContent, TooltipProvider, TooltipTrigger } from "@/components/ui/tooltip";
 import { RadioGroup, RadioGroupItem } from "@/components/ui/radio-group";
 import { cn } from "@/lib/utils";
+import { Label } from "@/components/ui/label";
 
 type GeolocationCoords = {
   latitude: number;
