@@ -53,7 +53,7 @@ function StatusUpdate({ user, timestamp, label }: { user: User; timestamp: strin
   return (
     <div className="flex items-center gap-2 rounded-md bg-muted/50 p-2">
       <Avatar className="h-8 w-8">
-        <AvatarImage src={user.avatarUrl} alt={fullName} />
+        <AvatarImage src={user.avatarUrl} alt={fullName} data-ai-hint="person corporate" />
         <AvatarFallback>{user.firstName?.charAt(0)}{user.lastName?.charAt(0)}</AvatarFallback>
       </Avatar>
       <div className="text-sm">
