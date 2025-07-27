@@ -120,7 +120,7 @@ export default function RightSidebar() {
             <div key={user.id} className="flex items-center justify-between">
                 <div className="flex items-center gap-2 overflow-hidden">
                     <Avatar className="h-10 w-10 flex-shrink-0">
-                        <AvatarImage src={user.avatarUrl} alt={`${user.firstName} ${user.lastName}`} />
+                        <AvatarImage src={user.avatarUrl} alt={`${user.firstName} ${user.lastName}`} data-ai-hint="person avatar" />
                         <AvatarFallback>{user.firstName?.charAt(0)}{user.lastName?.charAt(0)}</AvatarFallback>
                     </Avatar>
                     <div className="flex flex-col overflow-hidden">

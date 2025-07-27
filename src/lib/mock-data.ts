@@ -155,7 +155,7 @@ export const mockPosts: Post[] = [
     id: 'post-3',
     user: mockUsers[2],
     content: 'تكدس النفايات في حديقة الياسمين منذ أسبوع. الرائحة لا تطاق والحشرات تملأ المكان. نحتاج تدخل فوري.',
-    mediaUrl: 'https://placehold.co/600x400.png',
+    mediaUrl: 'https://placehold.co/600x450.png',
     mediaType: 'image',
     type: 'problem',
     problemType: 'sanitation',

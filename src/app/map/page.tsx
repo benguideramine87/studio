@@ -48,7 +48,7 @@ function MapPostPopover({ post }: { post: Post }) {
     return (
         <div className="flex items-start gap-3">
             <Avatar className="h-10 w-10">
-                <AvatarImage src={post.user.avatarUrl} alt={postUserFullName} />
+                <AvatarImage src={post.user.avatarUrl} alt={postUserFullName} data-ai-hint="person avatar" />
                 <AvatarFallback>{post.user.firstName?.charAt(0)}{post.user.lastName?.charAt(0)}</AvatarFallback>
             </Avatar>
             <div className="space-y-1">
