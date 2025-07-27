@@ -74,7 +74,7 @@ export default function MapPage() {
     const { user } = useAuth();
     
     const [citySearch, setCitySearch] = useState("");
-    const [selectedCity, setSelectedCity] = useState(user?.city || "الرياض");
+    const [selectedCity, setSelectedCity] = useState(user?.homeLocation?.city || "تونس");
     const [timeRange, setTimeRange] = useState("all");
 
     const posts = useMemo(() => {
@@ -118,7 +118,7 @@ export default function MapPage() {
         e.preventDefault();
         // In a real app, you might have more complex logic to find a city
         // For now, we'll just set the searched city or default back.
-        setSelectedCity(citySearch || (user?.city || "الرياض"));
+        setSelectedCity(citySearch || (user?.homeLocation?.city || "تونس"));
     };
 
     return (

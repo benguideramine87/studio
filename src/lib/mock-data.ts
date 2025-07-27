@@ -11,16 +11,17 @@ export const mockUser: User = {
   isPremium: true,
   isAdmin: true,
   homeLocation: {
-    country: 'SA',
-    city: 'الرياض'
+    country: 'TN',
+    city: 'تونس'
   },
   workLocation: {
-    country: 'SA',
-    city: 'جدة'
+    country: 'TN',
+    city: 'أريانة'
   },
   birthDate: new Date('1990-05-15'),
   occupation: 'مهندس برمجيات',
-  education: 'جامعة الملك سعود',
+  education: 'جامعة تونس',
+  cities: ['تونس', 'سوسة']
 };
 
 export const mockUsers: User[] = [
@@ -32,10 +33,10 @@ export const mockUsers: User[] = [
     handle: '@fatima_z',
     avatarUrl: 'https://placehold.co/100x100.png',
     isPremium: false,
-    homeLocation: { country: 'SA', city: 'جدة' },
+    homeLocation: { country: 'TN', city: 'صفاقس' },
     birthDate: new Date('1995-02-20'),
     occupation: 'طبيبة',
-    education: 'جامعة الملك عبد العزيز'
+    education: 'جامعة صفاقس'
   },
   {
     id: 'user-3',
@@ -44,19 +45,19 @@ export const mockUsers: User[] = [
     handle: '@khalid_a',
     avatarUrl: 'https://placehold.co/100x100.png',
     isPremium: false,
-    homeLocation: { country: 'SA', city: 'الدمام' },
+    homeLocation: { country: 'TN', city: 'سوسة' },
     birthDate: new Date('1988-11-30'),
     occupation: 'محاسب',
-    education: 'جامعة الإمام عبد الرحمن بن فيصل'
+    education: 'جامعة سوسة'
   },
    {
     id: 'user-4',
     firstName: 'بلدية',
-    lastName: 'الرياض',
-    handle: '@RiyadhMunicipality',
+    lastName: 'تونس',
+    handle: '@TunisMunicipality',
     avatarUrl: 'https://placehold.co/100x100.png',
     isPremium: true,
-    homeLocation: { country: 'SA', city: 'الرياض' },
+    homeLocation: { country: 'TN', city: 'تونس' },
   },
   {
     id: 'user-5',
@@ -65,7 +66,7 @@ export const mockUsers: User[] = [
     handle: '@xyz_properties',
     avatarUrl: 'https://placehold.co/100x100.png',
     isPremium: true,
-    homeLocation: { country: 'SA', city: 'الرياض' },
+    homeLocation: { country: 'TN', city: 'تونس' },
   }
 ];
 
@@ -89,12 +90,12 @@ export const mockPosts: Post[] = [
   {
     id: 'post-1',
     user: mockUsers[1],
-    content: 'حفرة خطيرة في شارع الملك فهد، تسببت في أضرار لعدة سيارات. نرجو الإصلاح العاجل.',
+    content: 'حفرة خطيرة في شارع الحبيب بورقيبة، تسببت في أضرار لعدة سيارات. نرجو الإصلاح العاجل.',
     mediaUrl: 'https://placehold.co/600x400.png',
     mediaType: 'image',
     type: 'problem',
     problemType: 'roads',
-    location: 'الرياض, السعودية',
+    location: 'تونس, تونس',
     problemStatus: 'solved',
     receivedByInfo: { user: mockUsers[3], at: 'منذ ساعة' },
     solvedByInfo: { user: mockUsers[3], at: 'منذ 30 دقيقة' },
@@ -110,11 +111,11 @@ export const mockPosts: Post[] = [
   {
     id: 'ad-1',
     user: mockUsers[4],
-    content: 'تملك فيلا أحلامك في شمال الرياض! مساحات تبدأ من 300م وبأسعار تنافسية. تواصل معنا الآن.',
+    content: 'تملك شقة أحلامك في حدائق قرطاج! مساحات تبدأ من 120م وبأسعار تنافسية. تواصل معنا الآن.',
     mediaUrl: 'https://placehold.co/600x337.png',
     mediaType: 'image',
     type: 'ad',
-    location: 'الرياض, السعودية',
+    location: 'تونس, تونس',
     stats: {
       likes: 0,
       comments: 0,
@@ -126,9 +127,9 @@ export const mockPosts: Post[] = [
   {
     id: 'post-2',
     user: mockUsers[3],
-    content: 'تم بحمد الله إصلاح الحفرة في شارع الملك فهد. شكراً لجهود بلدية الرياض وتعاون السكان.',
+    content: 'تم بحمد الله إصلاح الحفرة في شارع الحبيب بورقيبة. شكراً لجهود بلدية تونس وتعاون السكان.',
     type: 'post',
-    location: 'الرياض, السعودية',
+    location: 'تونس, تونس',
     stats: {
       likes: 150,
       comments: 50,
@@ -139,10 +140,10 @@ export const mockPosts: Post[] = [
   },
   {
     id: 'post-5',
-    user: mockUsers[3], // بلدية الرياض (premium)
-    content: 'إعلام: سيتم قطع المياه عن حي العليا غداً من الساعة 8 صباحاً إلى 2 ظهراً لأعمال الصيانة. نرجو من السكان أخذ احتياطاتهم.',
+    user: mockUsers[3], // بلدية تونس (premium)
+    content: 'إعلام: سيتم قطع المياه عن حي المنزه غداً من الساعة 8 صباحاً إلى 2 ظهراً لأعمال الصيانة. نرجو من السكان أخذ احتياطاتهم.',
     type: 'post',
-    location: 'الرياض, السعودية',
+    location: 'تونس, تونس',
     stats: {
       likes: 200,
       comments: 30,
@@ -154,12 +155,12 @@ export const mockPosts: Post[] = [
   {
     id: 'post-3',
     user: mockUsers[2],
-    content: 'تكدس النفايات في حديقة الياسمين منذ أسبوع. الرائحة لا تطاق والحشرات تملأ المكان. نحتاج تدخل فوري.',
+    content: 'تكدس النفايات في حديقة البلفيدير منذ أسبوع. الرائحة لا تطاق والحشرات تملأ المكان. نحتاج تدخل فوري.',
     mediaUrl: 'https://placehold.co/600x450.png',
     mediaType: 'image',
     type: 'problem',
     problemType: 'sanitation',
-    location: 'جدة, السعودية',
+    location: 'تونس, تونس',
     problemStatus: 'pending',
     stats: {
       likes: 12,
@@ -172,10 +173,10 @@ export const mockPosts: Post[] = [
     {
     id: 'post-4',
     user: mockUsers[0],
-    content: 'انقطاع المياه مستمر في حي النسيم منذ الصباح الباكر. لا يوجد أي تجاوب من شركة المياه.',
+    content: 'انقطاع المياه مستمر في حي التحرير منذ الصباح الباكر. لا يوجد أي تجاوب من شركة المياه.',
     type: 'problem',
     problemType: 'other',
-    location: 'الدمام, السعودية',
+    location: 'صفاقس, تونس',
     problemStatus: 'received',
     receivedByInfo: { user: mockUsers[3], at: 'منذ ساعتين' },
     stats: {
@@ -189,10 +190,10 @@ export const mockPosts: Post[] = [
   {
     id: 'post-6',
     user: mockUsers[1],
-    content: 'شكوى بخصوص إنارة الشوارع المعطلة في حي النرجس. الظلام دامس في الليل مما يشكل خطراً على المارة.',
+    content: 'شكوى بخصوص إنارة الشوارع المعطلة في حي النصر. الظلام دامس في الليل مما يشكل خطراً على المارة.',
     type: 'problem',
     problemType: 'public_lighting',
-    location: 'الرياض, السعودية',
+    location: 'تونس, تونس',
     problemStatus: 'pending',
     stats: {
       likes: 33,
@@ -208,7 +209,7 @@ export const mockPosts: Post[] = [
     content: 'حديقة الحي بحاجة إلى صيانة عاجلة، الألعاب مكسورة والأشجار غير مهذبة.',
     type: 'problem',
     problemType: 'green_spaces',
-    location: 'الرياض, السعودية',
+    location: 'سوسة, تونس',
     problemStatus: 'received',
     receivedByInfo: { user: mockUsers[3], at: 'منذ 3 أيام' },
     stats: {
@@ -222,10 +223,10 @@ export const mockPosts: Post[] = [
   {
     id: 'post-8',
     user: mockUsers[0],
-    content: 'تأخر دائم في مواعيد حافلات النقل العام على المسار 5. نحتاج إلى حل لهذه المشكلة التي تؤثر على الكثيرين يوميًا.',
+    content: 'تأخر دائم في مواعيد حافلات النقل العام على الخط 5. نحتاج إلى حل لهذه المشكلة التي تؤثر على الكثيرين يوميًا.',
     type: 'problem',
     problemType: 'other', // This can be 'other' as it's not a direct municipal issue
-    location: 'الرياض, السعودية',
+    location: 'تونس, تونس',
     problemStatus: 'pending',
     stats: {
       likes: 28,
@@ -238,22 +239,22 @@ export const mockPosts: Post[] = [
 ];
 
 export const mockTrends: Trend[] = [
-  { category: 'trending_in_riyadh', topic: '#قطع_المياه', postsCount: 1250 },
+  { category: 'trending_in_tunis', topic: '#قطع_الماء', postsCount: 1250 },
   { category: 'roads', topic: '#حفر_الشوارع', postsCount: 874 },
   { category: 'sanitation', topic: '#نظافة_الأحياء', postsCount: 630 },
-  { category: 'other', topic: '#حديقة_الملز', postsCount: 340 },
+  { category: 'other', topic: '#حديقة_البلفيدير', postsCount: 340 },
 ];
 
 export const mockSuggestions: User[] = [
-  mockUsers[3], // بلدية الرياض
+  mockUsers[3], // بلدية تونس
   mockUsers[1], // فاطمة
 ];
 
 export const mockCityRankings: CityRanking[] = [
-  { rank: 1, city: 'الخبر', population: 600000, totalReports: 120, solvedReports: 115, performanceScore: 95.8, citizenRating: 4.8 },
-  { rank: 2, city: 'الرياض', population: 7700000, totalReports: 3500, solvedReports: 3200, performanceScore: 91.4, citizenRating: 4.5 },
-  { rank: 3, city: 'الدمام', population: 1250000, totalReports: 800, solvedReports: 710, performanceScore: 88.8, citizenRating: 4.2 },
-  { rank: 4, city: 'جدة', population: 4500000, totalReports: 2800, solvedReports: 2300, performanceScore: 82.1, citizenRating: 3.8 },
-  { rank: 5, city: 'مكة المكرمة', population: 2000000, totalReports: 1500, solvedReports: 1200, performanceScore: 80.0, citizenRating: 3.5 },
-  { rank: 6, city: 'بريدة', population: 700000, totalReports: 600, solvedReports: 450, performanceScore: 75.0, citizenRating: 4.1 },
+    { rank: 1, city: 'سوسة', population: 271428, totalReports: 120, solvedReports: 115, performanceScore: 95.8, citizenRating: 4.8 },
+    { rank: 2, city: 'تونس', population: 638845, totalReports: 3500, solvedReports: 3200, performanceScore: 91.4, citizenRating: 4.5 },
+    { rank: 3, city: 'صفاقس', population: 331800, totalReports: 800, solvedReports: 710, performanceScore: 88.8, citizenRating: 4.2 },
+    { rank: 4, city: 'القيروان', population: 186653, totalReports: 2800, solvedReports: 2300, performanceScore: 82.1, citizenRating: 3.8 },
+    { rank: 5, city: 'بنزرت', population: 142966, totalReports: 1500, solvedReports: 1200, performanceScore: 80.0, citizenRating: 3.5 },
+    { rank: 6, city: 'قابس', population: 152921, totalReports: 600, solvedReports: 450, performanceScore: 75.0, citizenRating: 4.1 },
 ];

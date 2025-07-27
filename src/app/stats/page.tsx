@@ -56,11 +56,11 @@ export default function StatsPage() {
 
   // Filter states
   const [timeRange, setTimeRange] = useState("all");
-  const [selectedCountry, setSelectedCountry] = useState<string | undefined>(user ? "SA" : undefined);
+  const [selectedCountry, setSelectedCountry] = useState<string | undefined>(user ? "TN" : undefined);
   const [citySearch, setCitySearch] = useState("");
   
   // The city that is actively being displayed
-  const [activeCity, setActiveCity] = useState(user?.city || "الرياض");
+  const [activeCity, setActiveCity] = useState(user?.homeLocation?.city || "تونس");
 
   const handleSearch = (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();

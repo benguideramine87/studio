@@ -257,6 +257,7 @@ const translations: Record<string, Record<Language, string>> = {
     'based_on_citizen_reviews': { arabic: 'بناءً على تقييمات سكان المدينة', english: 'Based on the ratings of the city\'s residents', french: 'Basé sur les évaluations des résidents de la ville' },
     'number_of_reports': { arabic: 'إجمالي عدد البلاغات', english: 'Total Reports', french: 'Total des Signalements' },
     'number_of_reports_desc': { arabic: 'توزيع إجمالي عدد البلاغات حسب النوع في مدينة {0}.', english: 'Total distribution of reports by type in {0}.', french: 'Distribution totale des signalements par type à {0}.' },
+    'trending_in_tunis': { arabic: 'الأكثر تداولا في تونس', english: 'Trending in Tunis', french: 'Tendances à Tunis' },
 
 
     // Rankings Page (now integrated into stats)

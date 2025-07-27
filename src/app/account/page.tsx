@@ -105,7 +105,7 @@ export default function AccountPage() {
             <div className="mt-4 flex flex-wrap gap-x-4 gap-y-2 text-muted-foreground">
                 <div className="flex items-center gap-1">
                 <MapPin className="h-4 w-4" />
-                <span>{user.homeLocation?.city || t('location_riyadh')}</span>
+                <span>{user.homeLocation?.city || t('location_tunis')}</span>
                 </div>
                 <div className="flex items-center gap-1">
                 <Calendar className="h-4 w-4" />
