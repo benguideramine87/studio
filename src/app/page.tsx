@@ -27,12 +27,18 @@ export default function HomePage() {
   const [allPosts] = useState<Post[]>(mockPosts);
   
   const cityPosts = useMemo(() => {
-    if (!currentUser?.cities || currentUser.cities.length === 0) {
-      return [];
+    const userCities = currentUser?.cities;
+    
+    // If user has followed cities, filter posts by those cities.
+    if (userCities && userCities.length > 0) {
+      return mockPosts.filter(p => 
+        userCities.some(city => p.location?.includes(city))
+      );
     }
-    return mockPosts.filter(p => 
-      currentUser.cities?.some(city => p.location?.includes(city))
-    );
+    
+    // If no cities are followed or user is not logged in, show posts from a default city.
+    return mockPosts.filter(p => p.location?.includes('الرياض'));
+
   }, [currentUser?.cities]);
 
   const [activeTab, setActiveTab] = useState("all");
