@@ -1,7 +1,6 @@
 
 "use client";
 
-import Image from "next/image";
 import { useState, useRef, useEffect } from "react";
 import { useRouter } from "next/navigation";
 import { MessageCircle, MoreVertical, CheckCircle2, ThumbsUp, Repeat, Upload, Flag, UserMinus, UserPlus, MapPin, Bookmark, Link as LinkIcon } from "lucide-react";
@@ -368,7 +367,7 @@ export default function PostCard({ post, currentUser, isDetailView = false }: Po
 
       {post.mediaUrl && (
         <div className="mt-2">
-          <Image
+          <img
             src={post.mediaUrl}
             alt="Post media"
             width={600}
