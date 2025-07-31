@@ -246,7 +246,7 @@ export default function PostCard({ post, currentUser, isDetailView = false }: Po
       <CardContent className="p-4 pb-4">
         <div className="flex items-start gap-3">
           <Avatar className="h-12 w-12">
-            <AvatarImage src={post.user.avatarUrl} alt={postUserFullName} data-ai-hint="person avatar" />
+            <AvatarImage src={post.user.avatarUrl} alt={postUserFullName} />
             <AvatarFallback>{post.user.firstName?.charAt(0)}{post.user.lastName?.charAt(0)}</AvatarFallback>
           </Avatar>
           <div className="flex-1 min-w-0">
