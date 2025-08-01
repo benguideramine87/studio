@@ -53,7 +53,7 @@ function StatusUpdate({ user, timestamp, label }: { user: User; timestamp: strin
   return (
     <div className="flex items-center gap-2 rounded-md bg-muted/50 p-2">
       <Avatar className="h-8 w-8">
-        <AvatarImage src={user.avatarUrl} alt={fullName} data-ai-hint="person corporate" />
+        <img src={user.avatarUrl} alt={fullName} data-ai-hint="person corporate" className="aspect-square h-full w-full" />
         <AvatarFallback>{user.firstName?.charAt(0)}{user.lastName?.charAt(0)}</AvatarFallback>
       </Avatar>
       <div className="text-sm">
@@ -247,7 +247,7 @@ export default function PostCard({ post, currentUser, isDetailView = false }: Po
       <CardContent className="p-4 pb-4">
         <div className="flex items-start gap-3">
           <Avatar className="h-12 w-12">
-            <AvatarImage src={post.user.avatarUrl} alt={postUserFullName} />
+            <img src={post.user.avatarUrl} alt={postUserFullName} className="aspect-square h-full w-full" />
             <AvatarFallback>{post.user.firstName?.charAt(0)}{post.user.lastName?.charAt(0)}</AvatarFallback>
           </Avatar>
           <div className="flex-1 min-w-0">
@@ -368,11 +368,10 @@ export default function PostCard({ post, currentUser, isDetailView = false }: Po
 
       {post.mediaUrl && (
         <div className="mt-2 relative aspect-video">
-          <Image
+          <img
             src={post.mediaUrl}
             alt="Post media"
-            fill
-            className="object-cover"
+            className="w-full h-full object-cover"
             data-ai-hint={isAd ? "advertisement house" : "pothole street"}
           />
         </div>

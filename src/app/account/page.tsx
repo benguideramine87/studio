@@ -49,7 +49,7 @@ export default function AccountPage() {
         <div className="p-4 border-b">
             <div className="flex items-start gap-4">
                 <Avatar className="h-24 w-24 md:h-32 md:w-32 border-4 border-background flex-shrink-0">
-                    <AvatarImage src={user.avatarUrl} alt={fullName} data-ai-hint="person corporate" />
+                    <img src={user.avatarUrl} alt={fullName} data-ai-hint="person corporate" className="aspect-square h-full w-full" />
                     <AvatarFallback>{user.firstName?.charAt(0)}{user.lastName?.charAt(0)}</AvatarFallback>
                 </Avatar>
                 <div className="flex-grow">

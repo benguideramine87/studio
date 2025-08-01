@@ -156,12 +156,10 @@ export default function MapPage() {
                     </div>
                 </div>
                 <div className="relative w-full h-[calc(100vh-238px)] lg:h-[calc(100vh-126px)]">
-                    <Image
+                    <img
                         src="https://placehold.co/1200x800.png"
                         alt="City Map"
-                        layout="fill"
-                        objectFit="cover"
-                        className="opacity-50"
+                        className="w-full h-full object-cover opacity-50"
                         data-ai-hint="city map"
                     />
                     <div className="absolute inset-0">
