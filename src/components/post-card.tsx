@@ -3,6 +3,7 @@
 
 import { useState, useRef, useEffect } from "react";
 import { useRouter } from "next/navigation";
+import Image from "next/image";
 import { MessageCircle, MoreVertical, CheckCircle2, ThumbsUp, Repeat, Upload, Flag, UserMinus, UserPlus, MapPin, Bookmark, Link as LinkIcon } from "lucide-react";
 import type { Post, User } from "@/lib/types";
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
@@ -366,13 +367,12 @@ export default function PostCard({ post, currentUser, isDetailView = false }: Po
       </CardContent>
 
       {post.mediaUrl && (
-        <div className="mt-2">
-          <img
+        <div className="mt-2 relative aspect-video">
+          <Image
             src={post.mediaUrl}
             alt="Post media"
-            width={600}
-            height={400}
-            className="h-auto w-full object-cover"
+            fill
+            className="object-cover"
             data-ai-hint={isAd ? "advertisement house" : "pothole street"}
           />
         </div>

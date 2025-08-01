@@ -100,14 +100,15 @@ export default function RightSidebar() {
           <CardTitle className="text-sm font-normal text-muted-foreground">{t('advertisement')}</CardTitle>
         </CardHeader>
         <CardContent>
-            <Image 
-                src="https://placehold.co/300x250.png"
-                width={300}
-                height={250}
-                alt="Advertisement"
-                className="w-full h-auto rounded-lg"
-                data-ai-hint="advertisement banner"
-            />
+            <div className="relative aspect-square w-full">
+                <Image 
+                    src="https://placehold.co/300x250.png"
+                    fill
+                    alt="Advertisement"
+                    className="w-full h-auto rounded-lg object-cover"
+                    data-ai-hint="advertisement banner"
+                />
+            </div>
         </CardContent>
       </Card>
 

@@ -112,7 +112,7 @@ export const mockPosts: Post[] = [
     id: 'ad-1',
     user: mockUsers[4],
     content: 'تملك شقة أحلامك في حدائق قرطاج! مساحات تبدأ من 120م وبأسعار تنافسية. تواصل معنا الآن.',
-    mediaUrl: undefined,
+    mediaUrl: 'https://placehold.co/600x400.png',
     mediaType: 'image',
     type: 'ad',
     location: 'تونس, تونس',
@@ -156,7 +156,7 @@ export const mockPosts: Post[] = [
     id: 'post-3',
     user: mockUsers[2],
     content: 'تكدس النفايات في حديقة البلفيدير منذ أسبوع. الرائحة لا تطاق والحشرات تملأ المكان. نحتاج تدخل فوري.',
-    mediaUrl: undefined,
+    mediaUrl: 'https://placehold.co/600x400.png',
     mediaType: 'image',
     type: 'problem',
     problemType: 'sanitation',
@@ -258,5 +258,3 @@ export const mockCityRankings: CityRanking[] = [
     { rank: 5, city: 'بنزرت', population: 142966, totalReports: 1500, solvedReports: 1200, performanceScore: 80.0, citizenRating: 3.5 },
     { rank: 6, city: 'قابس', population: 152921, totalReports: 600, solvedReports: 450, performanceScore: 75.0, citizenRating: 4.1 },
 ];
-
-    
