@@ -2,6 +2,7 @@
 "use client";
 
 import { useParams, notFound } from "next/navigation";
+import { useState, useEffect } from "react";
 import AppShell from "@/components/app-shell";
 import PostCard from "@/components/post-card";
 import { mockPosts } from "@/lib/mock-data";
@@ -17,22 +18,26 @@ import { Textarea } from "@/components/ui/textarea";
 function CommentCard({ comment }: { comment: any }) {
     const { t, language } = useLanguage();
     const fullName = `${comment.user.firstName} ${comment.user.lastName}`;
+    const [timeAgo, setTimeAgo] = useState('');
 
-    const timeAgo = (date: Date) => {
-      const now = new Date();
-      const diffInSeconds = Math.floor((now.getTime() - date.getTime()) / 1000);
-      if (diffInSeconds < 60) return t('now');
-      const diffInMinutes = Math.floor(diffInSeconds / 60);
-      if (diffInMinutes < 60) return t('minutes_short', diffInMinutes);
-      const diffInHours = Math.floor(diffInMinutes / 60);
-      return t('hours_short', diffInHours);
-    };
+    useEffect(() => {
+        const calculateTimeAgo = (date: Date) => {
+          const now = new Date();
+          const diffInSeconds = Math.floor((now.getTime() - date.getTime()) / 1000);
+          if (diffInSeconds < 60) return t('now');
+          const diffInMinutes = Math.floor(diffInSeconds / 60);
+          if (diffInMinutes < 60) return t('minutes_short', diffInMinutes);
+          const diffInHours = Math.floor(diffInMinutes / 60);
+          return t('hours_short', diffInHours);
+        };
+        setTimeAgo(calculateTimeAgo(comment.createdAt));
+    }, [comment.createdAt, t]);
 
 
     return (
         <div className="flex items-start gap-3 border-b p-4">
             <Avatar className="h-10 w-10">
-                <AvatarImage src={comment.user.avatarUrl} alt={fullName} />
+                <img src={comment.user.avatarUrl} alt={fullName} data-ai-hint="person avatar" />
                 <AvatarFallback>{comment.user.firstName?.charAt(0)}{comment.user.lastName?.charAt(0)}</AvatarFallback>
             </Avatar>
             <div className="flex-1">
@@ -40,7 +45,7 @@ function CommentCard({ comment }: { comment: any }) {
                     <span className="font-bold">{fullName}</span>
                     <span className="text-muted-foreground">{comment.user.handle}</span>
                     <span className="text-muted-foreground">·</span>
-                    <span className="text-muted-foreground">{timeAgo(comment.createdAt)}</span>
+                    <span className="text-muted-foreground">{timeAgo}</span>
                 </div>
                 <p className="mt-1">{comment.content}</p>
             </div>
@@ -83,7 +88,7 @@ export default function PostDetailPage() {
         {user && (
             <div className="flex gap-3 border-b p-4">
                  <Avatar className="h-12 w-12">
-                    <AvatarImage src={user.avatarUrl} />
+                    <img src={user.avatarUrl}  alt="User avatar" data-ai-hint="person avatar" />
                     <AvatarFallback>{user.firstName?.charAt(0)}{user.lastName?.charAt(0)}</AvatarFallback>
                 </Avatar>
                 <div className="w-full">
