@@ -1,7 +1,6 @@
 
 "use client";
 
-import Image from "next/image";
 import { useState, useMemo } from "react";
 import AppShell from "@/components/app-shell";
 import { useLanguage } from "@/context/language-context";
@@ -15,7 +14,6 @@ import { useAuth } from "@/context/auth-context";
 import { Input } from "@/components/ui/input";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import { subDays, subMonths } from "date-fns";
-
 
 function getPinColor(post: Post): string {
     if (post.type === 'problem') {
@@ -68,6 +66,35 @@ function MapPostPopover({ post }: { post: Post }) {
         </div>
     )
 }
+
+function MapPins({ posts }: { posts: Post[] }) {
+    return (
+        <div className="absolute inset-0">
+            {posts.map((post) => (
+                post.coordinates && (
+                    <Popover key={post.id}>
+                        <PopoverTrigger asChild>
+                            <button
+                                style={{
+                                    left: `${post.coordinates.x}%`,
+                                    top: `${post.coordinates.y}%`,
+                                }}
+                                className="absolute -translate-x-1/2 -translate-y-1/2 transform transition-transform hover:scale-125 focus:outline-none"
+                                aria-label={`Post by ${post.user.handle}`}
+                            >
+                                <MapPin className={cn("h-8 w-8 drop-shadow-lg", getPinColor(post))} fill="currentColor" />
+                            </button>
+                        </PopoverTrigger>
+                        <PopoverContent className="w-80">
+                            <MapPostPopover post={post} />
+                        </PopoverContent>
+                    </Popover>
+                )
+            ))}
+        </div>
+    );
+}
+
 
 export default function MapPage() {
     const { t } = useLanguage();
@@ -155,36 +182,14 @@ export default function MapPage() {
                         </Select>
                     </div>
                 </div>
-                <div className="relative w-full h-[calc(100vh-238px)] lg:h-[calc(100vh-126px)]">
+                <div className="relative w-full h-[calc(100vh-238px)] lg:h-[calc(100vh-126px)] bg-muted">
                     <img
                         src="https://placehold.co/1200x800.png"
                         alt="City Map"
-                        className="w-full h-full object-cover opacity-50"
+                        className="w-full h-full object-cover opacity-20"
                         data-ai-hint="city map"
                     />
-                    <div className="absolute inset-0">
-                        {posts.map((post) => (
-                            post.coordinates && (
-                                <Popover key={post.id}>
-                                    <PopoverTrigger asChild>
-                                        <button
-                                            style={{
-                                                left: `${post.coordinates.x}%`,
-                                                top: `${post.coordinates.y}%`,
-                                            }}
-                                            className="absolute -translate-x-1/2 -translate-y-1/2 transform transition-transform hover:scale-125 focus:outline-none"
-                                            aria-label={`Post by ${post.user.handle}`}
-                                        >
-                                            <MapPin className={cn("h-8 w-8 drop-shadow-lg", getPinColor(post))} fill="currentColor" />
-                                        </button>
-                                    </PopoverTrigger>
-                                    <PopoverContent className="w-80">
-                                        <MapPostPopover post={post} />
-                                    </PopoverContent>
-                                </Popover>
-                            )
-                        ))}
-                    </div>
+                   <MapPins posts={posts} />
                 </div>
             </main>
         </AppShell>
