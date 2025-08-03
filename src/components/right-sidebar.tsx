@@ -102,7 +102,7 @@ export default function RightSidebar() {
         <CardContent>
             <div className="relative aspect-[300/250] w-full">
                 <Image 
-                    src="https://placehold.co/300x250.png"
+                    src="https://placehold.co/300x250/E8D688/FFFFFF.png"
                     alt="Advertisement"
                     width={300}
                     height={250}
@@ -140,4 +140,3 @@ export default function RightSidebar() {
   );
 }
 
-    
