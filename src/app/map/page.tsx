@@ -48,7 +48,7 @@ function MapPostPopover({ post }: { post: Post }) {
     return (
         <div className="flex items-start gap-3">
             <Avatar className="h-10 w-10">
-                <AvatarImage src={post.user.avatarUrl} alt={postUserFullName} data-ai-hint="person avatar" />
+                <AvatarImage src={post.user.avatarUrl} alt={postUserFullName} />
                 <AvatarFallback>{post.user.firstName?.charAt(0)}{post.user.lastName?.charAt(0)}</AvatarFallback>
             </Avatar>
             <div className="space-y-1">
@@ -156,10 +156,12 @@ export default function MapPage() {
                     </div>
                 </div>
                 <div className="relative w-full h-[calc(100vh-238px)] lg:h-[calc(100vh-126px)]">
-                    <img
+                    <Image
                         src="https://placehold.co/1200x800.png"
                         alt="City Map"
-                        className="w-full h-full object-cover opacity-50"
+                        layout="fill"
+                        objectFit="cover"
+                        className="opacity-50"
                         data-ai-hint="city map"
                     />
                     <div className="absolute inset-0">
@@ -190,3 +192,5 @@ export default function MapPage() {
         </AppShell>
     );
 }
+
+    

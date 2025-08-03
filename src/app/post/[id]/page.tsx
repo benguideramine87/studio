@@ -14,6 +14,7 @@ import { useRouter } from "next/navigation";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
 import { Textarea } from "@/components/ui/textarea";
+import Image from "next/image";
 
 function CommentCard({ comment }: { comment: any }) {
     const { t, language } = useLanguage();
@@ -31,13 +32,13 @@ function CommentCard({ comment }: { comment: any }) {
           return t('hours_short', diffInHours);
         };
         setTimeAgo(calculateTimeAgo(comment.createdAt));
-    }, [comment.createdAt, t]);
+    }, [comment.createdAt, t, language]);
 
 
     return (
         <div className="flex items-start gap-3 border-b p-4">
             <Avatar className="h-10 w-10">
-                <img src={comment.user.avatarUrl} alt={fullName} data-ai-hint="person avatar" />
+                <AvatarImage src={comment.user.avatarUrl} alt={fullName} />
                 <AvatarFallback>{comment.user.firstName?.charAt(0)}{comment.user.lastName?.charAt(0)}</AvatarFallback>
             </Avatar>
             <div className="flex-1">
@@ -88,7 +89,7 @@ export default function PostDetailPage() {
         {user && (
             <div className="flex gap-3 border-b p-4">
                  <Avatar className="h-12 w-12">
-                    <img src={user.avatarUrl}  alt="User avatar" data-ai-hint="person avatar" />
+                    <AvatarImage src={user.avatarUrl}  alt="User avatar" />
                     <AvatarFallback>{user.firstName?.charAt(0)}{user.lastName?.charAt(0)}</AvatarFallback>
                 </Avatar>
                 <div className="w-full">
@@ -110,3 +111,5 @@ export default function PostDetailPage() {
     </AppShell>
   );
 }
+
+    

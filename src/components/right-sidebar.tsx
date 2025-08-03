@@ -101,9 +101,11 @@ export default function RightSidebar() {
         </CardHeader>
         <CardContent>
             <div className="relative aspect-[300/250] w-full">
-                <img 
+                <Image 
                     src="https://placehold.co/300x250.png"
                     alt="Advertisement"
+                    width={300}
+                    height={250}
                     className="w-full h-full rounded-lg object-cover"
                     data-ai-hint="advertisement banner"
                 />
@@ -120,7 +122,7 @@ export default function RightSidebar() {
             <div key={user.id} className="flex items-center justify-between">
                 <div className="flex items-center gap-2 overflow-hidden">
                     <Avatar className="h-10 w-10 flex-shrink-0">
-                        <img src={user.avatarUrl} alt={`${user.firstName} ${user.lastName}`} data-ai-hint="person avatar" className="aspect-square h-full w-full" />
+                        <AvatarImage src={user.avatarUrl} alt={`${user.firstName} ${user.lastName}`} />
                         <AvatarFallback>{user.firstName?.charAt(0)}{user.lastName?.charAt(0)}</AvatarFallback>
                     </Avatar>
                     <div className="flex flex-col overflow-hidden">
@@ -137,3 +139,5 @@ export default function RightSidebar() {
     </>
   );
 }
+
+    

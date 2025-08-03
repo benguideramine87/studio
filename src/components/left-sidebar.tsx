@@ -93,7 +93,7 @@ export default function LeftSidebar() {
                 <Link href="/account">
                     <div className="flex flex-shrink items-center gap-3 overflow-hidden text-start">
                     <Avatar className="h-10 w-10">
-                        <AvatarImage src={user.avatarUrl} alt={`${user.firstName} ${user.lastName}`} data-ai-hint="person avatar" />
+                        <AvatarImage src={user.avatarUrl} alt={`${user.firstName} ${user.lastName}`} />
                         <AvatarFallback>{user.firstName?.charAt(0)}{user.lastName?.charAt(0)}</AvatarFallback>
                     </Avatar>
                     <div className="hidden flex-col xl:flex">
@@ -108,3 +108,5 @@ export default function LeftSidebar() {
     </div>
   );
 }
+
+    

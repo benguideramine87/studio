@@ -53,7 +53,7 @@ function StatusUpdate({ user, timestamp, label }: { user: User; timestamp: strin
   return (
     <div className="flex items-center gap-2 rounded-md bg-muted/50 p-2">
       <Avatar className="h-8 w-8">
-        <img src={user.avatarUrl} alt={fullName} data-ai-hint="person corporate" className="aspect-square h-full w-full" />
+        <Image src={user.avatarUrl} alt={fullName} width={32} height={32} data-ai-hint="person corporate" className="aspect-square h-full w-full" />
         <AvatarFallback>{user.firstName?.charAt(0)}{user.lastName?.charAt(0)}</AvatarFallback>
       </Avatar>
       <div className="text-sm">
@@ -247,7 +247,7 @@ export default function PostCard({ post, currentUser, isDetailView = false }: Po
       <CardContent className="p-4 pb-4">
         <div className="flex items-start gap-3">
           <Avatar className="h-12 w-12">
-            <img src={post.user.avatarUrl} alt={postUserFullName} className="aspect-square h-full w-full" />
+            <AvatarImage src={post.user.avatarUrl} alt={postUserFullName} />
             <AvatarFallback>{post.user.firstName?.charAt(0)}{post.user.lastName?.charAt(0)}</AvatarFallback>
           </Avatar>
           <div className="flex-1 min-w-0">
@@ -368,9 +368,11 @@ export default function PostCard({ post, currentUser, isDetailView = false }: Po
 
       {post.mediaUrl && (
         <div className="mt-2 relative aspect-video">
-          <img
+          <Image
             src={post.mediaUrl}
             alt="Post media"
+            width={600}
+            height={400}
             className="w-full h-full object-cover"
             data-ai-hint={isAd ? "advertisement house" : "pothole street"}
           />
@@ -420,3 +422,5 @@ export default function PostCard({ post, currentUser, isDetailView = false }: Po
     </CardWrapper>
   );
 }
+
+    
