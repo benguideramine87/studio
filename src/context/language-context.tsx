@@ -154,10 +154,11 @@ const translations: Record<string, Record<Language, string>> = {
     'gps_success': { arabic: 'تم تحديد الموقع بنجاح!', english: 'Location fetched successfully!', french: 'Position récupérée avec succès !' },
 
     // Municipal-specific problem types
-    'roads': { arabic: 'الطرقات', english: 'Roads', french: 'Routes' },
-    'sanitation': { arabic: 'النظافة', english: 'Sanitation', french: 'Assainissement' },
-    'public_lighting': { arabic: 'الإنارة العمومية', english: 'Public Lighting', french: 'Éclairage Public' },
-    'green_spaces': { arabic: 'المساحات الخضراء', english: 'Green Spaces', french: 'Espaces Verts' },
+    'infrastructure': { arabic: 'بنية تحتية', english: 'Infrastructure', french: 'Infrastructure' },
+    'municipal_services': { arabic: 'خدمات بلدية', english: 'Municipal Services', french: 'Services Municipaux' },
+    'health_services': { arabic: 'خدمات صحية', english: 'Health Services', french: 'Services de Santé' },
+    'administrative_services': { arabic: 'خدمات إدارية', english: 'Administrative Services', french: 'Services Administratifs' },
+    'transport_services': { arabic: 'خدمات النقل', english: 'Transport Services', french: 'Services de Transport' },
     'other': { arabic: 'أخرى', english: 'Other', french: 'Autre' },
 
 

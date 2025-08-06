@@ -316,10 +316,11 @@ export default function NewUniversalPostPage() {
                                             </SelectTrigger>
                                         </FormControl>
                                         <SelectContent>
-                                            <SelectItem value="roads">{t('roads')}</SelectItem>
-                                            <SelectItem value="sanitation">{t('sanitation')}</SelectItem>
-                                            <SelectItem value="public_lighting">{t('public_lighting')}</SelectItem>
-                                            <SelectItem value="green_spaces">{t('green_spaces')}</SelectItem>
+                                            <SelectItem value="infrastructure">{t('infrastructure')}</SelectItem>
+                                            <SelectItem value="municipal_services">{t('municipal_services')}</SelectItem>
+                                            <SelectItem value="health_services">{t('health_services')}</SelectItem>
+                                            <SelectItem value="administrative_services">{t('administrative_services')}</SelectItem>
+                                            <SelectItem value="transport_services">{t('transport_services')}</SelectItem>
                                             <SelectItem value="other">{t('other')}</SelectItem>
                                         </SelectContent>
                                         </Select>
@@ -441,5 +442,3 @@ export default function NewUniversalPostPage() {
     </AppShell>
   );
 }
-
-    

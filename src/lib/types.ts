@@ -41,7 +41,7 @@ export type Post = {
   mediaUrl?: string;
   mediaType?: 'image' | 'video';
   type: 'post' | 'problem' | 'ad'; // Simplified post types
-  problemType?: 'roads' | 'sanitation' | 'public_lighting' | 'green_spaces' | 'other';
+  problemType?: 'infrastructure' | 'municipal_services' | 'health_services' | 'administrative_services' | 'transport_services' | 'other';
   location: string;
   problemStatus?: 'pending' | 'received' | 'solved';
   receivedByInfo?: { user: User; at: string };
