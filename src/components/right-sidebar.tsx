@@ -20,12 +20,14 @@ import { useState, useEffect } from "react";
 import { useAuth } from "@/context/auth-context";
 import Link from 'next/link';
 import { useRouter } from "next/navigation";
+import SearchDialog from "./search-dialog";
 
 export default function RightSidebar() {
   const { t, language, setLanguage } = useLanguage();
   const { user, logout } = useAuth();
   const router = useRouter();
   const [isDarkMode, setIsDarkMode] = useState(false);
+  const [isSearchDialogOpen, setIsSearchDialogOpen] = useState(false);
 
   useEffect(() => {
     const savedTheme = localStorage.getItem("theme");
@@ -53,62 +55,69 @@ export default function RightSidebar() {
 
   return (
     <>
-      <div className="flex w-full items-center gap-2">
-        <div className="relative w-full">
-            <Search className="absolute left-4 rtl:right-4 rtl:left-auto top-1/2 -translate-y-1/2 h-5 w-5 text-muted-foreground" />
-            <Input 
-                placeholder={t('search') + '...'}
-                className="rounded-full pl-12 rtl:pr-12"
-            />
-        </div>
-        <div className="flex items-center gap-1">
-          <DropdownMenu>
-            <DropdownMenuTrigger asChild>
-                <Button variant="ghost" size="icon" aria-label={t('choose_language')}>
-                    <Languages className="h-5 w-5" />
+      <div className="flex w-full items-start gap-2 flex-col">
+        <div className="flex items-center w-full gap-2">
+            <div className="relative w-full">
+                <Search className="absolute left-4 rtl:right-4 rtl:left-auto top-1/2 -translate-y-1/2 h-5 w-5 text-muted-foreground" />
+                <Input 
+                    placeholder={t('search') + '...'}
+                    className="rounded-full pl-12 rtl:pr-12"
+                />
+            </div>
+            <div className="flex items-center gap-1">
+            <DropdownMenu>
+                <DropdownMenuTrigger asChild>
+                    <Button variant="ghost" size="icon" aria-label={t('choose_language')}>
+                        <Languages className="h-5 w-5" />
+                    </Button>
+                </DropdownMenuTrigger>
+                <DropdownMenuContent align="end">
+                    <DropdownMenuRadioGroup value={language} onValueChange={handleLanguageChange}>
+                    <DropdownMenuRadioItem value="arabic">{t('arabic')}</DropdownMenuRadioItem>
+                    <DropdownMenuRadioItem value="english">{t('english')}</DropdownMenuRadioItem>
+                    <DropdownMenuRadioItem value="french">{t('french')}</DropdownMenuRadioItem>
+                    </DropdownMenuRadioGroup>
+                </DropdownMenuContent>
+            </DropdownMenu>
+
+            <Button variant="ghost" size="icon" onClick={handleThemeChange} aria-label={t(isDarkMode ? 'day_mode' : 'night_mode')}>
+                {isDarkMode ? <Sun className="h-5 w-5" /> : <Moon className="h-5 w-5" />}
+            </Button>
+
+            {!user ? (
+                <Button variant="ghost" size="icon" asChild aria-label={t('login')}>
+                    <Link href="/auth">
+                        <User className="h-5 w-5" />
+                    </Link>
                 </Button>
-            </DropdownMenuTrigger>
-            <DropdownMenuContent align="end">
-                <DropdownMenuRadioGroup value={language} onValueChange={handleLanguageChange}>
-                  <DropdownMenuRadioItem value="arabic">{t('arabic')}</DropdownMenuRadioItem>
-                  <DropdownMenuRadioItem value="english">{t('english')}</DropdownMenuRadioItem>
-                  <DropdownMenuRadioItem value="french">{t('french')}</DropdownMenuRadioItem>
-                </DropdownMenuRadioGroup>
-            </DropdownMenuContent>
-          </DropdownMenu>
-
-          <Button variant="ghost" size="icon" onClick={handleThemeChange} aria-label={t(isDarkMode ? 'day_mode' : 'night_mode')}>
-             {isDarkMode ? <Sun className="h-5 w-5" /> : <Moon className="h-5 w-5" />}
-          </Button>
-
-          {!user ? (
-            <Button variant="ghost" size="icon" asChild aria-label={t('login')}>
-                <Link href="/auth">
-                    <User className="h-5 w-5" />
-                </Link>
-            </Button>
-          ) : (
-             <Button variant="ghost" size="icon" onClick={handleLogout} aria-label={t('logout')}>
-                <LogOut className="h-5 w-5" />
-            </Button>
-          )}
+            ) : (
+                <Button variant="ghost" size="icon" onClick={handleLogout} aria-label={t('logout')}>
+                    <LogOut className="h-5 w-5" />
+                </Button>
+            )}
+            </div>
         </div>
+        <Button 
+            variant="link" 
+            className="p-0 h-auto self-start"
+            onClick={() => setIsSearchDialogOpen(true)}
+        >
+            {t('search_advanced')}
+        </Button>
       </div>
+      
+      <SearchDialog open={isSearchDialogOpen} onOpenChange={setIsSearchDialogOpen} />
 
       <Card>
         <CardHeader className="pb-2">
           <CardTitle className="text-sm font-normal text-muted-foreground">{t('advertisement')}</CardTitle>
         </CardHeader>
         <CardContent>
-            <div className="relative aspect-[300/250] w-full">
-                <Image 
-                    src="https://placehold.co/300x250/E8D688/FFFFFF.png"
-                    alt="Advertisement"
-                    width={300}
-                    height={250}
-                    className="w-full h-full rounded-lg object-cover"
-                    data-ai-hint="advertisement banner"
-                />
+            <div 
+                className="relative aspect-[300/250] w-full rounded-lg"
+                style={{ backgroundColor: 'hsl(var(--accent))' }}
+            >
+                {/* Image was here, now it's a colored block */}
             </div>
         </CardContent>
       </Card>
@@ -139,4 +148,3 @@ export default function RightSidebar() {
     </>
   );
 }
-
