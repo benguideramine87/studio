@@ -204,6 +204,8 @@ const translations: Record<string, Record<Language, string>> = {
     'hours_short': { arabic: '{0}س', english: '{0}h', french: '{0}h' },
     'days_short': { arabic: '{0}ي', english: '{0}d', french: '{0}j' },
     'share_whatsapp': { arabic: 'مشاركة عبر واتساب', english: 'Share on WhatsApp', french: 'Partager sur WhatsApp' },
+    'share_twitter': { arabic: 'مشاركة على تويتر', english: 'Share on Twitter', french: 'Partager sur Twitter' },
+    'share_facebook': { arabic: 'مشاركة على فيسبوك', english: 'Share on Facebook', french: 'Partager sur Facebook' },
     'copy_link': { arabic: 'نسخ الرابط', english: 'Copy Link', french: 'Copier le lien' },
     'link_copied': { arabic: 'تم نسخ الرابط!', english: 'Link copied!', french: 'Lien copié !' },
     'copy_failed': { arabic: 'فشل نسخ الرابط', english: 'Failed to copy link', french: 'Échec de la copie du lien' },

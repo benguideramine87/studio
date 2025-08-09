@@ -4,7 +4,7 @@
 import { useState, useRef, useEffect } from "react";
 import { useRouter } from "next/navigation";
 import Image from "next/image";
-import { MessageCircle, MoreVertical, CheckCircle2, ThumbsUp, Repeat, Upload, Flag, UserMinus, UserPlus, MapPin, Bookmark, Link as LinkIcon } from "lucide-react";
+import { MessageCircle, MoreVertical, CheckCircle2, ThumbsUp, Repeat, Upload, Flag, UserMinus, UserPlus, MapPin, Bookmark, Link as LinkIcon, Twitter, Facebook } from "lucide-react";
 import type { Post, User } from "@/lib/types";
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
 import { Button } from "@/components/ui/button";
@@ -53,7 +53,7 @@ function StatusUpdate({ user, timestamp, label }: { user: User; timestamp: strin
   return (
     <div className="flex items-center gap-2 rounded-md bg-muted/50 p-2">
       <Avatar className="h-8 w-8">
-        <Image src={user.avatarUrl} alt={fullName} width={32} height={32} data-ai-hint="person corporate" className="aspect-square h-full w-full" />
+        <img src={user.avatarUrl} alt={fullName} className="aspect-square h-full w-full" />
         <AvatarFallback>{user.firstName?.charAt(0)}{user.lastName?.charAt(0)}</AvatarFallback>
       </Avatar>
       <div className="text-sm">
@@ -179,6 +179,23 @@ export default function PostCard({ post, currentUser, isDetailView = false }: Po
     window.open(whatsappUrl, '_blank');
   };
 
+  const handleShareTwitter = (e: React.MouseEvent) => {
+    e.stopPropagation();
+    e.preventDefault();
+    const postUrl = encodeURIComponent(`${window.location.origin}/post/${post.id}`);
+    const text = encodeURIComponent(post.content.substring(0, 250)); // Twitter has char limits
+    const twitterUrl = `https://twitter.com/intent/tweet?url=${postUrl}&text=${text}`;
+    window.open(twitterUrl, '_blank');
+  };
+
+  const handleShareFacebook = (e: React.MouseEvent) => {
+    e.stopPropagation();
+    e.preventDefault();
+    const postUrl = encodeURIComponent(`${window.location.origin}/post/${post.id}`);
+    const facebookUrl = `https://www.facebook.com/sharer/sharer.php?u=${postUrl}`;
+    window.open(facebookUrl, '_blank');
+  };
+
   const handleReportPost = (e: React.MouseEvent) => {
     e.stopPropagation();
     e.preventDefault();
@@ -247,7 +264,7 @@ export default function PostCard({ post, currentUser, isDetailView = false }: Po
       <CardContent className="p-4 pb-4">
         <div className="flex items-start gap-3">
           <Avatar className="h-12 w-12">
-            <AvatarImage src={post.user.avatarUrl} alt={postUserFullName} />
+            <img src={post.user.avatarUrl} alt={postUserFullName} className="aspect-square h-full w-full" />
             <AvatarFallback>{post.user.firstName?.charAt(0)}{post.user.lastName?.charAt(0)}</AvatarFallback>
           </Avatar>
           <div className="flex-1 min-w-0">
@@ -368,11 +385,9 @@ export default function PostCard({ post, currentUser, isDetailView = false }: Po
 
       {post.mediaUrl && (
         <div className="mt-2 relative aspect-video">
-          <Image
+          <img
             src={post.mediaUrl}
             alt="Post media"
-            width={600}
-            height={400}
             className="w-full h-full object-cover"
             data-ai-hint={isAd ? "advertisement house" : "pothole street"}
           />
@@ -404,6 +419,14 @@ export default function PostCard({ post, currentUser, isDetailView = false }: Po
                 </Button>
               </DropdownMenuTrigger>
               <DropdownMenuContent align="end" onClick={(e) => { e.stopPropagation(); e.preventDefault(); }}>
+                  <DropdownMenuItem onClick={handleShareTwitter}>
+                      <Twitter className="mr-2 h-4 w-4" />
+                      <span>{t('share_twitter')}</span>
+                  </DropdownMenuItem>
+                  <DropdownMenuItem onClick={handleShareFacebook}>
+                      <Facebook className="mr-2 h-4 w-4" />
+                      <span>{t('share_facebook')}</span>
+                  </DropdownMenuItem>
                   <DropdownMenuItem onClick={handleShareWhatsApp}>
                       <WhatsAppIcon />
                       <span>{t('share_whatsapp')}</span>
@@ -422,5 +445,3 @@ export default function PostCard({ post, currentUser, isDetailView = false }: Po
     </CardWrapper>
   );
 }
-
-    
