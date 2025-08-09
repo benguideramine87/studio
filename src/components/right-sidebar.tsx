@@ -21,6 +21,7 @@ import { useAuth } from "@/context/auth-context";
 import Link from 'next/link';
 import { useRouter } from "next/navigation";
 import SearchDialog from "./search-dialog";
+import SearchPopover from "./search-popover";
 
 export default function RightSidebar() {
   const { t, language, setLanguage } = useLanguage();
@@ -57,14 +58,12 @@ export default function RightSidebar() {
     <>
       <div className="flex w-full items-start gap-2 flex-col">
         <div className="flex items-center w-full gap-2">
-            <div className="relative w-full">
-                <Search className="absolute left-4 rtl:right-4 rtl:left-auto top-1/2 -translate-y-1/2 h-5 w-5 text-muted-foreground" />
-                <Input 
-                    placeholder={t('search') + '...'}
-                    className="rounded-full pl-12 rtl:pr-12"
-                />
-            </div>
-            <div className="flex items-center gap-1">
+            <SearchPopover>
+                <Button variant="ghost" size="icon" aria-label="Search">
+                    <Search className="h-5 w-5" />
+                </Button>
+            </SearchPopover>
+            <div className="flex items-center gap-1 ml-auto">
             <DropdownMenu>
                 <DropdownMenuTrigger asChild>
                     <Button variant="ghost" size="icon" aria-label={t('choose_language')}>
@@ -97,13 +96,6 @@ export default function RightSidebar() {
             )}
             </div>
         </div>
-        <Button 
-            variant="link" 
-            className="p-0 h-auto self-start"
-            onClick={() => setIsSearchDialogOpen(true)}
-        >
-            {t('search_advanced')}
-        </Button>
       </div>
       
       <SearchDialog open={isSearchDialogOpen} onOpenChange={setIsSearchDialogOpen} />
@@ -131,7 +123,7 @@ export default function RightSidebar() {
             <div key={user.id} className="flex items-center justify-between">
                 <div className="flex items-center gap-2 overflow-hidden">
                     <Avatar className="h-10 w-10 flex-shrink-0">
-                        <AvatarImage src={user.avatarUrl} alt={`${user.firstName} ${user.lastName}`} />
+                        <img src={user.avatarUrl} alt={`${user.firstName} ${user.lastName}`} />
                         <AvatarFallback>{user.firstName?.charAt(0)}{user.lastName?.charAt(0)}</AvatarFallback>
                     </Avatar>
                     <div className="flex flex-col overflow-hidden">
